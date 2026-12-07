@@ -1,0 +1,7 @@
+node_modules/
+dist/
+# Job data lives on the separate `data` branch (checked out into ./data by the workflow).
+data/
+.wrangler/
+*.log
+.DS_Store

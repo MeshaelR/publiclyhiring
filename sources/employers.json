@@ -1,0 +1,7 @@
+{
+ "employers": [
+  {"id":"city-of-brampton","name":"City of Brampton","sector":"municipal","kind":"City","place":"brampton","careersUrl":"https://careers.brampton.ca/","adapter":"successfactors","params":{"base":"https://careers.brampton.ca"}},
+  {"id":"town-of-milton","name":"Town of Milton","sector":"municipal","kind":"Town","place":"milton","careersUrl":"https://milton.wd10.myworkdayjobs.com/TownOfMilton","adapter":"workday","params":{"host":"milton.wd10.myworkdayjobs.com","tenant":"milton","site":"TownOfMilton"}},
+  {"id":"hydro-one","name":"Hydro One","sector":"utility","kind":"Electricity utility","place":"toronto","careersUrl":"https://jobs.hydroone.com/","adapter":"successfactors","params":{"base":"https://jobs.hydroone.com"},"wide":true}
+ ]
+}
