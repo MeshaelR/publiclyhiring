@@ -26,7 +26,8 @@ const isoOrParse = (value: string | undefined | null, today: string) => (value ?
 /** Returns null when the posting falls outside the coverage area or has no usable title. */
 export function normalizeJob(raw: RawJob, employer: Employer, gaz: Gazetteer, today: string): Normalized | null {
   const titleRaw = String(raw.title ?? '').replace(/\s+/g, ' ').trim();
-  const title = cleanTitle(titleRaw);
+  // The employer's own initials stay capitalised in a shouted title ("BDC ADVISORY SERVICES").
+  const title = cleanTitle(titleRaw, [employer.short ?? '', ...employer.name.split(/[\s,()]+/).filter((word) => /^[A-Z]{2,6}$/.test(word))]);
   if (!title || !raw.sourceId || !raw.url) return null;
 
   const place = resolvePlace(raw.locationRaw, employer, gaz);

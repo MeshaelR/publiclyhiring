@@ -67,7 +67,8 @@ ${crumbs.nav}
 <p class="hub-actions"><a class="btn btn-primary" href="${options.searchHref}">Search and filter these jobs</a>${feedPath ? html` <a class="btn" href="${feedPath}">RSS feed</a>` : ''}</p>
 </header>
 <div class="hub-body">
-<section aria-label="Latest postings">
+<section>
+<h2 class="list-title">${options.jobs.length > HUB_LIMIT ? `Latest ${HUB_LIMIT} of ${num(options.jobs.length)} postings` : 'Open postings'}</h2>
 ${options.jobs.length ? cards(options.jobs, HUB_LIMIT) : html`<p class="empty">${options.emptyText ?? 'Nothing open right now. New postings are picked up four times a day.'}</p>`}
 ${more > 0 ? html`<p class="more"><a class="btn" href="${options.searchHref}">See all ${num(options.jobs.length)} jobs</a></p>` : ''}
 </section>
@@ -232,7 +233,9 @@ ${crumbs.nav}
 ${status}
 </header>
 <div class="hub-body">
-<section aria-label="Open postings">
+<section>
+<h2 class="list-title">${linkOnly ? 'Where to look' : 'Open postings'}</h2>
+${linkOnly ? html`<p class="empty">Current openings are listed on <a href="${employer.careersUrl}" rel="noopener">${host}</a>.</p>` : ''}
 ${jobs.length ? cards(jobs, 60) : linkOnly ? '' : html`<p class="empty">Nothing open right now. We check four times a day.</p>`}
 ${jobs.length > 60 ? html`<details class="all-jobs" open><summary>All other open postings (${num(jobs.length - 60)})</summary>${compactList(jobs.slice(60))}</details>` : ''}
 </section>
@@ -461,7 +464,8 @@ ${placeOptions(model)}
 </div>
 </div>
 <div class="split">
-<section class="results" aria-label="Results">
+<section class="results">
+<h2 class="visually-hidden">Results</h2>
 <div data-results>${cards(model.jobs, 30)}</div>
 <p class="more"><button class="btn" type="button" data-more hidden>Show more</button></p>
 <noscript><p class="notice">Search and filters need JavaScript. Without it you can still browse by <a href="/locations/">location</a>, <a href="/categories/">category</a> or <a href="/employers/">employer</a>.</p></noscript>

@@ -125,6 +125,8 @@ export class Http {
    */
   private groupOf(host: string): string {
     const labels = host.toLowerCase().split('.');
+    // Workday runs separate clusters (wd3, wd10…) that throttle independently: one queue per cluster.
+    if (/^wd\d+$/.test(labels.at(-3) ?? '') && labels.at(-2) === 'myworkdayjobs') return labels.slice(-3).join('.');
     const twoPartSuffix = /^(on|qc|bc|ab|gc|co|com|org|net|gov|ac)\.[a-z]{2}$/.test(labels.slice(-2).join('.'));
     return labels.slice(twoPartSuffix ? -3 : -2).join('.');
   }

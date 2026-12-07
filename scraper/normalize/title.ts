@@ -2,7 +2,7 @@
 
 const ACRONYMS = new Set(
   ('IT HR GIS RN RPN NP PSW ECE RECE CAO CEO CFO CIO COO EA HVAC ERP SAP CAD GM VP PM QA UX UI OT PT SLP MRI CT ICU ER NICU OR ED EMS ' +
-    'LTC OPS OPP TTC GO II III IV VI VII AP AR AZ DZ CPA CUPE OPSEU ONA FT PTE EDI IDEA FOI MFIPPA POA BIA DC AV SQL AI ML API PLC ' +
+    'LTC OPP TTC GO II III IV VI VII AP AR AZ DZ CPA CUPE OPSEU ONA FT PTE EDI IDEA FOI MFIPPA POA BIA DC AV SQL AI ML API PLC ' +
     'SCADA P&C O&M R&D A/P A/R CSR EFAP WSIB OHIP MDRD CCAC LHIN IPAC HRIS BI ITS ISO PEO CET P.ENG').split(' '),
 );
 const SMALL = new Set('a an and as at by for from in of on or the to with de des du la le et'.split(' '));
@@ -14,16 +14,17 @@ function isShouting(text: string): boolean {
   return upper / letters.length > 0.8;
 }
 
-function titleCaseWord(word: string, index: number): string {
+function titleCaseWord(word: string, index: number, extra: Set<string>): string {
   const bare = word.replace(/[^A-Za-z&/.]/g, '');
-  if (ACRONYMS.has(bare.toUpperCase())) return word.toUpperCase();
+  if (ACRONYMS.has(bare.toUpperCase()) || extra.has(bare.toUpperCase())) return word.toUpperCase();
   const lower = word.toLowerCase();
   if (index > 0 && SMALL.has(lower)) return lower;
   // Capitalise after hyphens and slashes too: "PART-TIME" → "Part-Time".
   return lower.replace(/(^|[-/(])([a-z])/g, (_, lead: string, ch: string) => lead + ch.toUpperCase());
 }
 
-export function cleanTitle(raw: string): string {
+/** `acronyms`: extra all-capital words to keep when a shouted title is calmed down (e.g. the employer's short name). */
+export function cleanTitle(raw: string, acronyms: string[] = []): string {
   let title = String(raw ?? '').replace(/\s+/g, ' ').trim();
 
   // Requisition / competition numbers in brackets or tacked on the end.
@@ -36,7 +37,10 @@ export function cleanTitle(raw: string): string {
     .replace(/\s*\((?:internal|external)(?:\s*(?:\/|and|&)\s*(?:internal|external))?\)\s*$/i, '')
     .replace(/\s*[-–—|]\s*(?:internal|external)(?:\s*(?:\/|and|&)\s*(?:internal|external))?(?:\s+posting)?\s*$/i, '');
 
-  if (isShouting(title)) title = title.split(' ').map(titleCaseWord).join(' ');
+  if (isShouting(title)) {
+    const extra = new Set(acronyms.map((word) => word.toUpperCase()));
+    title = title.split(' ').map((word, index) => titleCaseWord(word, index, extra)).join(' ');
+  }
 
   return title
     .replace(/\s+([,;:])/g, '$1')

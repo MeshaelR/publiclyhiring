@@ -6,6 +6,10 @@ import type { Sector } from '../types.ts';
 const TOP_EXECUTIVE = /\b(chief administrative officer|cao|chief executive|ceo|city manager|deputy city manager|commissioner|deputy minister|assistant deputy minister|general manager|vice president|vp|president|chief (?:financial|information|operating|technology|digital|people|nursing|medical) officer|executive director|deputy chief administrative)\b/;
 
 const RULES: [string, RegExp][] = [
+  // Narrow titles that the broader rules below would misfile.
+  ['health-care', /\b(discharge planner|patient flow|bed (?:allocation|flow)|care coordinator|clinical (?:planner|informatics))\b/],
+  ['finance', /\b(stores? ?keepers?|storeskeepers?|stock ?keepers?|inventory (?:clerk|control|analyst|coordinator)|warehouse\w*|shipper|receiver|shipping and receiving|materials? handler)\b/],
+  ['customer-service', /\b(concessions?|snack bar|cafeteria|barista)\b/],
   ['fire-emergency', /\b(fire ?fighters?|fire (?:prevention|inspector|chief|captain|training|services?|safety|suppression|marshal|investigat\w+|department|and emergency)|emergency (?:management|preparedness|communications?|dispatch\w*|response)|dispatchers?|911|communicators?|deputy chief fire)\b/],
   ['paramedics-public-health', /\b(paramedics?|paramedicine|ems|public health|health promot\w+|epidemiolog\w+|health inspectors?|immuniz\w+|vaccin\w+|infection (?:prevention|control)|tobacco|harm reduction|healthy (?:babies|families|communities))\b/],
   ['police-security', /\b(police|constables?|cadets?|security (?:guards?|officers?|services|supervisor|operations)|court (?:officers?|security)|forensic\w*|correction\w+|probation|parole|crime|investigators?|intelligence analyst|detention|offender|protective services)\b/],

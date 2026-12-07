@@ -101,8 +101,8 @@ ${job.closesAt ? html`<button class="btn" type="button" data-ics="${job.closesAt
 </header>
 <dl class="facts">${facts.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
 ${full
-    ? html`<section class="desc prose" aria-label="Posting">${raw(desc)}</section>`
-    : html`<section class="desc"><p class="notice">${job.excerpt ? html`${job.excerpt} ` : ''}The full posting is on the employer’s site.</p></section>`}
+    ? html`<section class="desc prose"><h2 class="desc-title">About this job</h2>${raw(desc)}</section>`
+    : html`<section class="desc"><h2 class="desc-title">About this job</h2><p class="notice">${job.excerpt ? html`${job.excerpt} ` : ''}The full posting is on the employer’s site.</p></section>`}
 <footer class="job-foot">
 <p><a class="btn btn-primary apply" href="${job.url}" rel="noopener nofollow">Read the original and apply on ${host}</a></p>
 <p class="muted small">Collected from ${employer.name}’s career site${job.checked ? html`, last read ${formatDate(job.checked)}` : ''}. You apply on the employer’s own site, and its posting is the final word on pay, dates and requirements. <a href="/about/#corrections">Report a problem</a>.</p>

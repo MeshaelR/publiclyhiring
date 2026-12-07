@@ -63,6 +63,9 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fo
 table { border-collapse: collapse; width: 100%; }
 
 .wrap { width: min(100% - 2rem, var(--wrap)); margin-inline: auto; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.list-title { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin-bottom: .75rem; }
+.desc-title { font-size: 1.15rem; margin-top: 0 !important; }
 .muted { color: var(--muted); }
 .small { font-size: .875rem; }
 .lead { font-size: 1.1rem; color: var(--muted); max-width: 68ch; }

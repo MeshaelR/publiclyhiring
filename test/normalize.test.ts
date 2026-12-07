@@ -165,9 +165,18 @@ test('regressions from live data', () => {
   assert.equal(parseSalary('Hiring salary range: $4,102.00 - $5,508 / Bi-weekly')?.annualMax, 143208);
   assert.equal(parseSalary('$25 - 35 hours per week'), null);
   assert.equal(categorize('Senior Specialist, HVAC'), 'facilities-trades');
-  assert.equal(categorize('Concessions Attendant'), 'facilities-trades');
+  assert.equal(categorize('Concessions Attendant'), 'customer-service');
   assert.equal(categorize('Aquafit Instructor (Part-time)'), 'recreation');
   assert.deepEqual(detectType({ title: 'Manager, Internal Audit', typeRaw: 'Full-Time' }).types, ['full-time']);
   assert.deepEqual(detectType({ title: 'Contracts Specialist' }).types, []);
   assert.equal(htmlToText('<p>Rate:</p>$31.94<p>Close Date:</p>'), 'Rate:\n$31.94\nClose Date:');
+});
+
+test('rules tuned after the wider scrape', () => {
+  assert.equal(categorize('Discharge Planner', [], 'health'), 'health-care');
+  assert.equal(categorize('Storeskeeper'), 'finance');
+  assert.equal(cleanTitle('BUSINESS ADVISOR, BDC ADVISORY SERVICES (OPS EFFICIENCY)', ['BDC']), 'Business Advisor, BDC Advisory Services (Ops Efficiency)');
+  assert.deepEqual(parseSalary('83093.00 to 104793.00 (CAD) Annually', true), { min: 83093, max: 104793, unit: 'year', annualMin: 83093, annualMax: 104793 });
+  assert.equal(parseSalary('32.72', true)?.unit, 'hour');
+  assert.equal(parseSalary('Reports to 3 managers and 12 staff'), null);
 });
