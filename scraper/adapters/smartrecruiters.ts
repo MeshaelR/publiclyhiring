@@ -1,13 +1,13 @@
-// SmartRecruiters career pages: https://careers.smartrecruiters.com/<company>. An employer shows its postings
-// either grouped by location (the first few of each group in the page, the rest behind the group's "more jobs"
-// link, <company>/api/more?page=N&location=…) or as one list that grows the same way (api/more?page=N).
+// SmartRecruiters career pages: https://careers.smartrecruiters.com/<company>. The page shows the first few
+// postings, as one list or grouped by location, and loads the rest from <company>/api/more?page=N — the same
+// list items, about fifty at a time, starting again from the top at page 0.
 // Each posting has a public page on jobs.smartrecruiters.com with the text and structured pay and dates.
 // The SmartRecruiters API host is not used: its robots.txt disallows it.
 //
 // params: { company: "WilliamOslerHealthSystem1" }
 
 import { instantToDate } from '../normalize/dates.ts';
-import type { Adapter, AdapterContext, RawJob } from '../types.ts';
+import type { Adapter, RawJob } from '../types.ts';
 import { clean, loadHtml, structureChanged } from './util.ts';
 
 const ORIGIN = 'https://careers.smartrecruiters.com';
@@ -22,8 +22,6 @@ export interface Group {
   /** How many postings the page says the group holds; undefined for a plain list, which does not say. */
   total?: number;
   jobs: RawJob[];
-  /** The group's "more jobs" link: path and the filter it carries. */
-  more?: { path: string; type: string; value: string };
 }
 
 /** Postings in a run of list items: a group on the page, or what a "more jobs" request returns. */
@@ -57,9 +55,7 @@ export function parseItems(html: string, place?: string): RawJob[] {
 
 export interface CareersPage {
   groups: Group[];
-  /** How many pages of groups there are (the first is in the page itself). */
-  groupPages: number;
-  /** Where further pages of groups come from. */
+  /** Where the rest of the list comes from, when the page does not show everything. */
   morePath?: string;
   /** The page's own wording when nothing is posted. */
   emptyNotice?: string;
@@ -68,28 +64,20 @@ export interface CareersPage {
 export function parsePage(html: string): CareersPage {
   const $ = loadHtml(html);
   const groups: Group[] = [];
+  let morePath: string | undefined;
   $('section.js-group').each((_, node) => {
     const section = $(node);
     const place = clean(section.find('.opening-title').first().text());
-    const more = section.find('a.js-more[data-more]').first();
     const jobs = parseItems($.html(section), place || undefined);
-    groups.push({
-      place,
-      total: Number(section.attr('data-qty')) || jobs.length,
-      jobs,
-      more: more.length
-        ? { path: String(more.attr('data-more')), type: String(more.attr('data-type') ?? 'location'), value: decodeURIComponent(String(more.attr('data-value') ?? '')) }
-        : undefined,
-    });
+    groups.push({ place, total: Number(section.attr('data-qty')) || jobs.length, jobs });
+    morePath ??= section.find('a.js-more[data-more]').first().attr('data-more');
   });
-  const loader = $('.js-openings-load').first();
   // The plain layout: one list, itself the thing that loads more.
   $('section.opening--listed ul.js-openings-load').each((_, node) => {
     const list = $(node);
-    const path = list.attr('data-more');
-    groups.push({ place: '', jobs: parseItems($.html(list)), more: path ? { path, type: '', value: '' } : undefined });
+    groups.push({ place: '', jobs: parseItems($.html(list)) });
+    morePath ??= list.attr('data-more');
   });
-  if (groups.length && groups.every((group) => group.total === undefined)) return { groups, groupPages: 1 };
   let emptyNotice: string | undefined;
   if (!groups.length) {
     // Posting links without recognisable groups mean the layout changed, not that nothing is posted.
@@ -97,7 +85,7 @@ export function parsePage(html: string): CareersPage {
     emptyNotice = EMPTY.exec(clean($('body').text()))?.[0];
     if (!emptyNotice) structureChanged('smartrecruiters: page has no postings and does not say that none are open');
   }
-  return { groups, groupPages: Number(loader.attr('data-groups-pages')) || 1, morePath: loader.attr('data-more') || undefined, emptyNotice };
+  return { groups, morePath: morePath && /\/api\/more$/.test(morePath) ? morePath : undefined, emptyNotice };
 }
 
 /** A posting's public page. */
@@ -134,45 +122,29 @@ export function parsePosting(html: string, job: RawJob): RawJob {
   };
 }
 
-/** Follows a group's "more jobs" link until the group is complete. */
-async function restOf(ctx: AdapterContext, group: Group): Promise<RawJob[]> {
-  const found: RawJob[] = [];
-  const seen = new Set(group.jobs.map((job) => job.sourceId));
-  for (let page = 1; group.more && seen.size < (group.total ?? Infinity) && page <= 80; page++) {
-    const query = new URLSearchParams({ search: '', page: String(page), ...(group.more.type ? { [group.more.type]: group.more.value } : {}) });
-    const res = await ctx.http.get(`${ORIGIN}${group.more.path}?${query}`);
-    const fresh = parseItems(res.text, group.place || undefined).filter((job) => !seen.has(job.sourceId));
-    if (!fresh.length) break;
-    for (const job of fresh) seen.add(job.sourceId);
-    found.push(...fresh);
-  }
-  return found;
-}
-
 export const adapter: Adapter = {
   name: 'smartrecruiters',
   async list(ctx) {
     const company = encodeURIComponent(String(ctx.params.company));
-    const first = parsePage((await ctx.http.get(`${ORIGIN}/${company}`)).text);
-    const groups = [...first.groups];
-    for (let page = 1; page < first.groupPages && first.morePath && page <= 40; page++) {
-      const res = await ctx.http.get(`${ORIGIN}${first.morePath}?page=${page}`);
-      groups.push(...parsePage(`<body>${res.text}</body>`).groups);
-    }
-    const jobs: RawJob[] = [];
-    const seen = new Set<string>();
+    const page = parsePage((await ctx.http.get(`${ORIGIN}/${company}`)).text);
+    const jobs = new Map<string, RawJob>();
     let stated: number | undefined = 0;
-    for (const group of groups) {
+    for (const group of page.groups) {
       stated = stated === undefined || group.total === undefined ? undefined : stated + group.total;
-      for (const job of [...group.jobs, ...(await restOf(ctx, group))]) {
-        if (seen.has(job.sourceId)) continue;
-        seen.add(job.sourceId);
-        jobs.push(job);
-      }
+      for (const job of group.jobs) if (!jobs.has(job.sourceId)) jobs.set(job.sourceId, job);
     }
-    if (first.emptyNotice) return { jobs, evidence: `page says "${first.emptyNotice}"` };
-    if (stated === undefined) return { jobs, evidence: `page lists ${jobs.length} posting(s)` };
-    return { jobs, reportedTotal: stated, evidence: `page lists ${stated} posting(s) in ${groups.length} location group(s)` };
+    // The full list, a page at a time, until a page brings nothing new.
+    for (let n = 0; page.morePath && n <= 80 && (stated === undefined || jobs.size < stated); n++) {
+      const res = await ctx.http.get(`${ORIGIN}${page.morePath}?search=&page=${n}`);
+      const items = parseItems(res.text);
+      const fresh = items.filter((job) => !jobs.has(job.sourceId));
+      for (const job of fresh) jobs.set(job.sourceId, job);
+      if (!items.length || (n > 0 && !fresh.length)) break;
+    }
+    const list = [...jobs.values()];
+    if (page.emptyNotice) return { jobs: list, evidence: `page says "${page.emptyNotice}"` };
+    if (stated === undefined) return { jobs: list, evidence: `page lists ${list.length} posting(s)` };
+    return { jobs: list, reportedTotal: stated, evidence: `page lists ${stated} posting(s) in ${page.groups.length} location group(s)` };
   },
   async detail(ctx, job) {
     return parsePosting((await ctx.http.get(job.url)).text, job);

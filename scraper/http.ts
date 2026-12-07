@@ -194,8 +194,9 @@ export class Http {
   async request(url: string, options: RequestOptions = {}, hops = 0): Promise<HttpResponse> {
     const u = new URL(url);
     let crawlDelayMs = 0;
+    let rules: RobotsRules | null = null;
     if (this.respectRobots) {
-      const rules = await this.rulesFor(u.origin);
+      rules = await this.rulesFor(u.origin);
       if (rules.unavailable) {
         throw new ScrapeError(rules.unavailable === 'status 429' ? 'Blocked' : 'HttpError', `robots.txt on ${u.host} could not be read (${rules.unavailable}); skipped for this run`);
       }
@@ -208,12 +209,31 @@ export class Http {
     let lastError: unknown;
     for (let attempt = 0; attempt <= this.retries; attempt++) {
       try {
-        const res = await this.schedule(u.host, crawlDelayMs, () => this.fetchOnce(url, options));
+        const res = await this.schedule(u.host, crawlDelayMs, async () => {
+          // A redirect within the same site is followed in this same turn of the site's queue, after the usual
+          // pause. Some sites hand out a session address this way, and another request slipping in between
+          // (several employers share one career system) sends the visitor round again.
+          let current = await this.fetchOnce(url, options);
+          while (hops < MAX_REDIRECTS && (options.method ?? 'GET') === 'GET') {
+            const target = current.status >= 300 && current.status < 400 ? current.headers.get('location') : null;
+            const next = target ? new URL(target, current.url) : null;
+            if (!next || next.origin !== u.origin) break;
+            if (rules && !isAllowed(rules, next.pathname + next.search)) {
+              throw new ScrapeError('RobotsDisallowed', `robots.txt disallows ${next.pathname} on ${next.host}`);
+            }
+            hops++;
+            const group = this.groupOf(u.host);
+            await sleep(Math.max(this.pace.get(group) ?? this.minDelayMs, crawlDelayMs));
+            this.lastStart.set(group, Date.now());
+            current = await this.fetchOnce(next.href, options);
+          }
+          return current;
+        });
         if ((res.status >= 200 && res.status < 300) || options.okStatuses?.includes(res.status)) return res;
         const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
         if (location) {
           if (hops >= MAX_REDIRECTS) throw new ScrapeError('HttpError', `too many redirects from ${u.host}${u.pathname}`);
-          const next = new URL(location, url);
+          const next = new URL(location, res.url);
           if (next.protocol !== 'https:' && next.protocol !== 'http:') throw new ScrapeError('HttpError', `redirect to ${next.protocol} from ${u.host}${u.pathname}`);
           // As a browser does: a redirected form post becomes a plain GET, except for 307/308.
           const keepMethod = res.status === 307 || res.status === 308;

@@ -57,6 +57,7 @@ test('robots: longest match wins, own group preferred', () => {
 test('fetch layer: redirects are followed hop by hop, checked against robots.txt and paced', async () => {
   const { createServer } = await import('node:http');
   const seen: { path: string; at: number; method: string }[] = [];
+  let token = 0;
   const server = createServer((req, res) => {
     seen.push({ path: req.url!, at: Date.now(), method: req.method! });
     if (req.url === '/robots.txt') return void res.end('User-agent: *\nDisallow: /private/\n');
@@ -65,6 +66,12 @@ test('fetch layer: redirects are followed hop by hop, checked against robots.txt
     if (req.url === '/to-private') return void res.writeHead(302, { location: '/private/page' }).end();
     if (req.url === '/loop') return void res.writeHead(302, { location: '/loop' }).end();
     if (req.url === '/form') return void res.writeHead(303, { location: '/landed?session=1' }).end();
+    // A session handshake that only works when nothing else is requested in between.
+    if (req.url === '/session-start') return void res.writeHead(302, { location: `/session?t=${++token}` }).end();
+    if (req.url?.startsWith('/session?t=')) {
+      const previous = seen.at(-2)?.path;
+      return void (previous === '/session-start' && req.url === `/session?t=${token}` ? res.end('in') : res.writeHead(302, { location: '/session-start' }).end());
+    }
     if (req.url === '/latin') return void res.writeHead(200, { 'content-type': 'text/xml' }).end(Buffer.from('<?xml version="1.0" encoding="windows-1252"?><t>Montr\xe9al \x96 caf\xe9</t>', 'latin1'));
     res.writeHead(404).end();
   });
@@ -88,6 +95,9 @@ test('fetch layer: redirects are followed hop by hop, checked against robots.txt
     const posted = await http.postForm(base + '/form', { a: '1' });
     assert.equal(posted.text, 'arrived');
     assert.equal(seen.at(-1)!.method, 'GET', 'a redirected form post becomes a GET');
+
+    const together = await Promise.all([http.get(base + '/session-start'), http.get(base + '/session-start'), http.get(base + '/session-start')]);
+    assert.deepEqual(together.map((answer) => answer.text), ['in', 'in', 'in'], 'a same-site redirect is finished before the next request to that site');
 
     assert.equal((await http.get(base + '/latin')).text, '<?xml version="1.0" encoding="windows-1252"?><t>Montréal – café</t>');
   } finally {

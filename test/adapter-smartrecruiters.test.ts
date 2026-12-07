@@ -17,10 +17,7 @@ test('smartrecruiters: careers page is read group by group', () => {
     ['Etobicoke, Canada', 12, 9],
     ['Toronto, Canada', 5, 5],
   ]);
-  assert.equal(page.groupPages, 1);
-  const brampton = page.groups[1];
-  assert.deepEqual(brampton.more, { path: '/WilliamOslerHealthSystem1/api/more', type: 'location', value: 'Brampton, CA' });
-  assert.equal(page.groups[0].more, undefined, 'a complete group has no "more jobs" link');
+  assert.equal(page.morePath, '/WilliamOslerHealthSystem1/api/more');
 
   const first = page.groups[0].jobs[0];
   assert.equal(first.sourceId, '744000144361864');
@@ -32,10 +29,10 @@ test('smartrecruiters: careers page is read group by group', () => {
   assert.equal(first.partial, true);
 });
 
-test('smartrecruiters: "more jobs" answer and the full list', async () => {
-  const more = parseItems(fixture('smartrecruiters-more.html'), 'Brampton, Canada');
-  assert.equal(more.length, 18);
-  assert.equal(more[0].title, 'Registered Technologist - CT & X-Ray - Peel Memorial Centre');
+test('smartrecruiters: the rest of the list is read a page at a time', async () => {
+  const more = parseItems(fixture('smartrecruiters-more.html'));
+  assert.equal(more.length, 49);
+  assert.equal(more[0].title, 'Building Equipment Operator - Etobicoke - Plant Maintenance');
   assert.equal(more[0].reqId, undefined, 'a missing reference is not stored as "undefined"');
 
   const requested: string[] = [];
@@ -45,17 +42,21 @@ test('smartrecruiters: "more jobs" answer and the full list', async () => {
       get: async (url: string) => {
         requested.push(url);
         if (url.endsWith('/WilliamOslerHealthSystem1')) return { text: fixture('smartrecruiters-page.html') };
-        // Only the first extra page of the Brampton group was saved; every other request finds nothing new.
-        return { text: url.includes('page=1&location=Brampton') ? fixture('smartrecruiters-more.html') : '' };
+        if (url.endsWith('page=0')) return { text: fixture('smartrecruiters-more.html') };
+        if (url.endsWith('page=1')) return { text: fixture('smartrecruiters-more-2.html') };
+        return { text: '' };
       },
     },
   };
   const result = await adapter.list(ctx);
   assert.equal(result.reportedTotal, 67);
-  assert.equal(result.jobs.length, 38, 'postings the extra page repeats are counted once');
-  assert.equal(new Set(result.jobs.map((job) => job.sourceId)).size, result.jobs.length);
-  assert.ok(requested.includes('https://careers.smartrecruiters.com/WilliamOslerHealthSystem1/api/more?search=&page=1&location=Brampton%2C+CA'));
-  assert.equal(requested.some((url) => url.includes('api.smartrecruiters.com')), false);
+  assert.equal(result.jobs.length, 67, 'postings shown on the page and again in the list are counted once');
+  assert.deepEqual(requested, [
+    'https://careers.smartrecruiters.com/WilliamOslerHealthSystem1',
+    'https://careers.smartrecruiters.com/WilliamOslerHealthSystem1/api/more?search=&page=0',
+    'https://careers.smartrecruiters.com/WilliamOslerHealthSystem1/api/more?search=&page=1',
+  ]);
+  assert.equal(result.jobs[0].locationRaw, 'Brampton & Etobicoke, Canada', 'the place a group names is kept');
 });
 
 test('smartrecruiters: a careers page shown as one plain list', () => {
@@ -64,7 +65,7 @@ test('smartrecruiters: a careers page shown as one plain list', () => {
   const [list] = page.groups;
   assert.equal(list.total, undefined, 'a plain list does not state its size');
   assert.equal(list.jobs.length, 49);
-  assert.deepEqual(list.more, { path: '/HaltonHealthcare1/api/more', type: '', value: '' });
+  assert.equal(page.morePath, '/HaltonHealthcare1/api/more');
   assert.equal(list.jobs[0].title, 'Pharmacist');
   assert.equal(list.jobs[0].reqId, 'REF4442Y');
   assert.equal(list.jobs[0].locationRaw, 'Oakville, Canada');

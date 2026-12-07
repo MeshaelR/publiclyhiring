@@ -84,6 +84,7 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
     const current: Job[] = [];
     const descriptions = new Map<string, string>();
     let detailFailures = 0;
+    let lastDetailError: unknown;
     let detailBudget = deps.maxDetails;
     const seen = new Set<string>();
     for (let raw of result.jobs) {
@@ -116,9 +117,11 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
               ctx.log(`stopped reading postings in full after ${outcome.fetched}: ${error.message}`);
               if (!old) continue;
             } else {
-            detailFailures++;
-            if (detailFailures > 5 && detailFailures > outcome.fetched) throw error;
-            if (!old) continue;
+              // One posting page failing is not a reason to hide the posting: it is listed from what the
+              // list gave, and read in full on a later run.
+              detailFailures++;
+              lastDetailError = error;
+              if (detailFailures > 5 && detailFailures > outcome.fetched) throw error;
             }
           }
         }
@@ -152,6 +155,11 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
       current.push(normalized.job);
       descriptions.set(normalized.job.sourceId, normalized.descHtml);
     }
+
+    // Every posting page failing means the pages have changed or the site is unwell: say so rather than
+    // quietly publishing a list of titles.
+    if (detailFailures && !outcome.fetched) throw lastDetailError;
+    if (detailFailures) ctx.log(`${detailFailures} posting page(s) could not be read; listed from the list alone for now`);
 
     // Bilingual employers list every job twice. Where a real share of the list is in each language,
     // the French postings are copies of English ones and only the English ones are kept.
