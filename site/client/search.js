@@ -200,7 +200,8 @@ document.addEventListener('keydown', (event) => {
 window.addEventListener('pagehide', () => history.replaceState({ shown, y: scrollY }, ''));
 
 fillForm();
-if (countFilters(state)) form.querySelector('details.filters').open = true;
+// Arriving with filters set: show them on a wide screen; on a phone the results come first and the count says how many are on.
+if (countFilters(state) && window.matchMedia('(min-width: 700px)').matches) form.querySelector('details.filters').open = true;
 
 fetch(root.dataset.index)
   .then((response) => {
