@@ -2,10 +2,10 @@
 
 import type { Salary } from '../types.ts';
 
-const AMOUNT = String.raw`\$\s?(\d{1,3}(?:[,\s]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)\s?([kK]\b)?`;
+const AMOUNT = String.raw`\$\s?(\d{1,3}(?:[,\s]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,4})?)\s?([kK]\b)?`;
 const UNIT = String.raw`(?:(?:per|an?|each|\/)\s*(hour|hr|year|yr|annum|week|month)\b|(hourly|annually|annual|yearly|per annum|bi-?weekly|weekly|monthly|\/\s?h\b|p\.?\s?h\.?\b|p\.?\s?a\.?\b))`;
 // The second figure sometimes has no dollar sign ("$60,350.00-78,100.00"); then it must look like money.
-const AMOUNT_2 = String.raw`(?:\$\s?(\d{1,3}(?:[,\s]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,2})?)|(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{2}))\s?([kK]\b)?`;
+const AMOUNT_2 = String.raw`(?:\$\s?(\d{1,3}(?:[,\s]\d{3})+(?:\.\d{1,2})?|\d+(?:\.\d{1,4})?)|(\d{1,3}(?:,\d{3})+(?:\.\d{1,2})?|\d+\.\d{2,4}))\s?([kK]\b)?`;
 const RANGE = new RegExp(`${AMOUNT}\\s*(?:-|–|—|to|and|à)\\s*${AMOUNT_2}`, 'gi');
 const SINGLE = new RegExp(AMOUNT, 'gi');
 const UNIT_AFTER = new RegExp(`^[^$\\n]{0,45}?${UNIT}`, 'i');

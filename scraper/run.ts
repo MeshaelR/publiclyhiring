@@ -13,7 +13,7 @@ import { adapters } from './adapters/index.ts';
 import { Http } from './http.ts';
 import { torontoToday } from './normalize/dates.ts';
 import { normalizeJob } from './normalize/index.ts';
-import { loadGazetteer } from './normalize/place.ts';
+import { loadGazetteer, resolvePlace } from './normalize/place.ts';
 import { reconcile } from './reconcile.ts';
 import { Store, type JobEvent } from './store.ts';
 import { ScrapeError, type Employer, type Job, type RawJob, type SourceHealth } from './types.ts';
@@ -92,6 +92,12 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
       seen.add(raw.sourceId);
       const old = before.get(raw.sourceId);
       let fetched = raw.descriptionHtml !== undefined && !raw.partial;
+
+      // A new posting whose list entry already places it outside the area is not worth reading in full.
+      if (!old && !fetched && adapter.detail && raw.locationRaw && !resolvePlace(raw.locationRaw, employer, gaz)) {
+        outcome.dropped++;
+        continue;
+      }
 
       if (adapter.detail && !fetched && !isKnown(raw.sourceId)) {
         if (detailBudget <= 0) {

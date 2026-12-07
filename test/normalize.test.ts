@@ -228,6 +228,31 @@ test('fixes from the second batch of career systems', () => {
   assert.equal(resolvePlace('Calgary, Alberta', bank, gaz), null);
 });
 
+test('fixes from the last batch of career systems', () => {
+  const wage = parseSalary('$34.325 to $36.132 per hour')!;
+  assert.equal(wage.unit, 'hour');
+  assert.ok(Math.abs(wage.min - 34.325) < 0.01 && Math.abs(wage.max - 36.132) < 0.01, 'three-decimal wages keep their upper figure');
+  assert.equal(detectType({ title: 'Powerline Technician Apprentice', text: '' }).student, false);
+  assert.equal(detectType({ title: 'Powerline Technician Apprentice', text: '' }).types.includes('student' as any), false);
+  assert.equal(categorize('Senior Analyst, Global Mobility', [], 'provincial'), 'data-policy');
+  assert.equal(categorize('Indigenous Recruitment and Relationship Development Coordinator', [], 'education'), 'human-resources');
+  assert.equal(categorize('Development Planner', [], 'municipal'), 'building-planning');
+  assert.equal(categorize('Manager, Development Engineering', [], 'municipal'), 'building-planning');
+  assert.equal(categorize('Community Development Worker', [], 'municipal'), 'social-services');
+});
+
+test('workplaces named after a community, and an employer\'s own name, resolve sensibly', () => {
+  const agency = { id: 'ocwa', name: 'Ontario Clean Water Agency', sector: 'provincial', place: 'toronto', wide: true } as any;
+  assert.equal(resolvePlace('OCWA - Paris WWT', agency, gaz)?.placeId, 'county-of-brant');
+  assert.equal(resolvePlace('OCWA - Clarkson WWT', agency, gaz)?.placeId, 'mississauga');
+  assert.equal(resolvePlace('OCWA - Corporate Office', agency, gaz)?.placeId, 'toronto');
+  assert.equal(resolvePlace('OCWA - Geraldton WWT', agency, gaz), null, 'a place outside the area is still dropped');
+  assert.equal(resolvePlace('OCWA - Arthur P.Kennedy WT', agency, gaz), null, 'a plant named after a person is not guessed at');
+  const federal = { id: 'bank', name: 'Bank', sector: 'federal', place: 'toronto', wide: true } as any;
+  assert.equal(resolvePlace('Vienna Office', federal, gaz), null, 'a federal employer\'s "Vienna" need not be the Ontario village');
+  assert.equal(resolvePlace('Vienna Plant', agency, gaz)?.placeId, 'bayham');
+});
+
 test('a contract end date is not a closing date', () => {
   assert.equal(findClosingDate('Contract End Date: March 31, 2027\nHours: 35', '2026-12-07'), null);
   assert.equal(findClosingDate('Posting End Date: December 18, 2026', '2026-12-07'), '2026-12-18');

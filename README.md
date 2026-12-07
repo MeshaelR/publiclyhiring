@@ -84,6 +84,9 @@ If the site address is not `https://publiclyhiring.ca`, set the `SITE_URL` varia
 - **Careful about silence.** An empty result is only believed when the source positively says so. A source that
   errors keeps its previous list. A posting must be missing on two runs in a row before it is treated as closed,
   and a sudden large drop at one employer is held back for one run.
+- **One posting, one page.** Bilingual employers (City of Ottawa, Canada Post) list every job twice, once in
+  each language. Where a real share of an employer's list is in French and the rest in English, the French
+  copies are skipped. An employer that posts only in French is left alone.
 - **Run-level safety.** `scripts/gate.ts` refuses to save or publish a run in which more than a quarter of
   sources failed or the total fell by more than 40%.
 - **Failing sources.** A source that fails four runs in a row is listed in a GitHub issue labelled

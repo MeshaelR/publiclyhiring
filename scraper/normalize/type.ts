@@ -9,7 +9,7 @@ const TYPE_RULES: [JobType, RegExp][] = [
   ['temporary', /\b(temporary|temp|temporaire|interim)\b/i],
   ['seasonal', /\b(seasonal|summer|winter (?:season|maintenance|control)|saisonnier)\b/i],
   ['casual', /\b(casual|on[\s-]call|relief|occasional|supply|as needed)\b/i],
-  ['student', /\b(students?|co[\s-]?op|interns?|internship|etudiante?s?|stagiaires?|apprentice)\b/i],
+  ['student', /\b(students?|co[\s-]?op|interns?|internship|etudiante?s?|stagiaires?)\b/i],
   ['volunteer', /\b(volunteers?|benevoles?)\b/i],
 ];
 
