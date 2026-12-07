@@ -8,20 +8,28 @@ const TOP_EXECUTIVE = /\b(chief administrative officer|cao|chief executive|ceo|c
 const RULES: [string, RegExp][] = [
   // Narrow titles that the broader rules below would misfile.
   ['health-care', /\b(discharge planner|patient flow|bed (?:allocation|flow)|care coordinator|clinical (?:planner|informatics))\b/],
-  ['finance', /\b(stores? ?keepers?|storeskeepers?|stock ?keepers?|inventory (?:clerk|control|analyst|coordinator)|warehouse\w*|shipper|receiver|shipping and receiving|materials? handler)\b/],
+  ['finance', /\b(stores? ?keepers?|storeskeepers?|stock ?keepers?|stores? (?:clerk|person|attendant)|inventory (?:clerk|control|analyst|coordinator)|warehouse\w*|shipper|receiver|shipping and receiving|materials? handler|logistics|financial (?:planning|analyst|analysis|reporting|services|officer|advisor|controller))\b/],
+  ['facilities-trades', /\benvironmental (?:services?|attendant|aide|assistant|associate|worker|support)\b/],
+  ['education', /\b(professors?|lecturers?|sessional|tenure\w*|post ?doctoral|faculty (?:member|position|of))\b/],
+  ['human-resources', /\bpeople (?:and )?culture\b/],
+  ['recreation', /\b(aqua\w*|lifeguards?|swim\w*|fitness instructors?|water (?:fitness|safety|park|slide)|instructor guard|program (?:monitor|site leader)|convenor|(?:head|assistant) coach)\b/],
+  ['roads-operations', /\b(letter carriers?|mail (?:carriers?|handlers?|service couriers?|processing)|delivery agents?|parcel delivery|rural and suburban|postal (?:workers?|operations)|(?:side|front|rear) loader)\b/],
+  ['water', /\bw (?:and )?ww\b/],
+  ['transit', /\bbus control\b/],
+  ['customer-service', /\b(postal clerk|post office (?:assistant|clerk))\b/],
   ['customer-service', /\b(concessions?|snack bar|cafeteria|barista)\b/],
   ['fire-emergency', /\b(fire ?fighters?|fire (?:prevention|inspector|chief|captain|training|services?|safety|suppression|marshal|investigat\w+|department|and emergency)|emergency (?:management|preparedness|communications?|dispatch\w*|response)|dispatchers?|911|communicators?|deputy chief fire)\b/],
   ['paramedics-public-health', /\b(paramedics?|paramedicine|ems|public health|health promot\w+|epidemiolog\w+|health inspectors?|immuniz\w+|vaccin\w+|infection (?:prevention|control)|tobacco|harm reduction|healthy (?:babies|families|communities))\b/],
   ['police-security', /\b(police|constables?|cadets?|security (?:guards?|officers?|services|supervisor|operations)|court (?:officers?|security)|forensic\w*|correction\w+|probation|parole|crime|investigators?|intelligence analyst|detention|offender|protective services)\b/],
   ['long-term-care', /\b(personal support workers?|psw|long term care|ltc|resident (?:care|aide|attendant|services|support)|dietary aides?|food service workers?|seniors|senior services|older adults?|life enrichment|activation|activity aide|retirement home|nursing home|adult day)\b/],
-  ['health-care', /\b(nurses?|nursing|rn|rpn|np|registered practical|physicians?|hospitalist|clinical|clinicians?|therap\w+|physio\w*|pharmac\w+|medical|sonograph\w+|radiolog\w+|radiation|technologists? (?:mri|ct|x ray)|mri|ultrasound|x ray|patients?|dental|dentist|hygienist|psycholog\w+|psychiatr\w+|dietitians?|respiratory|midwi\w+|surg\w+|anesthe\w+|health records|ward clerk|unit clerk|porter|phlebotom\w+|laborator\w+|lab (?:tech\w*|assistant)|pathology|cardio\w+|oncolog\w+|mental health|addictions?|perfusion\w*|audiolog\w+|speech language|occupational therap\w+|kinesiolog\w+|orthop\w+|sterile|medical device reprocessing|mdr|cytolog\w+|histolog\w+|genetic\w*|neuro\w+|dialysis|icu|emergency department|operating room|hospital|care coordinator|health care aide|rehabilitation|chiropod\w+|optomet\w+|echocardiograph\w*|ecg|eeg)\b/],
+  ['health-care', /\b(nurses?|nursing|rn|rpn|np|registered practical|physicians?|hospitalist|clinical|clinicians?|therap\w+|physio\w*|pharmac\w+|medical|sonograph\w+|radiolog\w+|radiation|technologists? (?:mri|ct|x ray)|mri|ultrasound|x ray|patients?|dental|dentist|hygienist|psycholog\w+|psychiatr\w+|dietitians?|respiratory|midwi\w+|surg\w+|anesthe\w+|health records|ward clerk|unit clerk|porter|phlebotom\w+|laborator\w+|lab (?:tech\w*|assistant)|pathology|cardio\w+|oncolog\w+|mental health|addictions?|perfusion\w*|audiolog\w+|speech language|occupational therap\w+|kinesiolog\w+|orthop\w+|sterile|medical device reprocessing|mdr|cytolog\w+|histolog\w+|genetic\w*|neuro\w+|dialysis|icu|emergency department|operating room|hospital|care coordinator|health care aide|rehabilitation|chiropod\w+|optomet\w+|echocardiograph\w*|ecg|eeg|medicine|electrophysiolog\w*|(?:medical|diagnostic) imaging|mammograph\w*|angiograph\w*|polysomnograph\w*|hematolog\w*|haematolog\w*|microbiolog\w*|transfusion|cath lab|vascular|pulmonary|palliative|obstetric\w*|paediatric\w*|pediatric\w*|geriatric\w*|maternal|newborn|nicu|stroke|trauma|wound|diabetes|renal|endoscop\w+|ophthalm\w+|dermatolog\w+|urolog\w+|inpatient|outpatient|ambulatory)\b/],
   ['water', /\b(waste ?water|water (?:and wastewater )?(?:operators?|treatment|distribution|quality|meter\w*|systems?|services|resources? operator|supply|plant|works)|drinking water|sewers?|storm ?water|pumping station|sewage|water operations|operator in training|oit|water)\b/],
   ['transit', /\b(transit|bus (?:operators?|drivers?|cleaner|mechanic)|transportation|traffic|crossing guards?|subway|streetcar|rail\w*|train\w* (?:operator|crew)|locomotive|go transit|para ?transit|mobility|active transportation|cycling|airport|ferry|marine|station (?:attendant|ambassador|operations)|fare|signal)\b/],
   ['roads-operations', /\b(roads?|public works|equipment operators?|labourers?|laborers?|snow|winter (?:maintenance|control|operations)|fleet|mechanics?|truck drivers?|waste|landfill|recycling|sanitation|operations (?:supervisor|manager|foreperson|lead hand|technician|coordinator|worker)|patrol\w*|heavy equipment|dz|az|sign (?:shop|technician|maker)|forepersons?|foreman|lead hands?|grader|plow|operator [ivx1-4]+|yard|works (?:operator|yard|department)|drivers?|warehouse|stores? ?(?:keeper|person|clerk)|inventory|courier)\b/],
   ['parks-forestry', /\b(parks?|arborists?|forestry|forest|horticultur\w+|gardeners?|greenhouse|turf|cemeter\w+|trails?|landscap\w+|tree|urban forest\w*|grounds ?(?:keeper|person|maintenance)?|sports ?fields?|playground)\b/],
   ['recreation', /\b(recreation\w*|aquatics?|aqua\w+|lifeguards?|swim\w*|camp\w*|fitness|arenas?|rink|skat\w+|program (?:leader|instructor|staff|assistant|facilitator)|day camp|youth (?:leader|worker|program)|sports?|pool|instructor guard|deck attendant|golf|ski|community centre|facility (?:attendant|monitor|booking)|after school|inclusion (?:support|facilitator)|leisure|gym\w*|wellness (?:centre|attendant))\b/],
   ['libraries-culture', /\b(librar\w+|museum\w*|heritage|archiv\w+|curator\w*|cultur\w+|arts?|theatre|gallery|page|events?|tourism|visitor (?:services|experience)|exhibit\w*|collections? (?:manager|technician|assistant)|historic\w*|interpret(?:er|ive)|box office|usher|stage\w*|festival|film|music)\b/],
-  ['building-planning', /\b(planners?|planning|building (?:inspectors?|officials?|code|permits?|services)|chief building|plans? exam\w+|zoning|development|urban design\w*|economic development|real estate|realty|land (?:use|development|surveyor|acquisition)|committee of adjustment|property (?:agent|appraiser|assessor|valuation)|appraiser|assessment|assessor|growth management|site plan|housing development)\b/],
+  ['building-planning', /\b(planners?|(?<!\b(?:financial|workforce|capacity|discharge|event|equipment|succession|business|strategic|capital|production|program|care|emergency|estate|retirement|resource|maintenance|project|service|operational|corporate|budget|demand|supply|materials?|health|clinical|academic|institutional|enrolment|enrollment|career|continuity|work|tax|pension|system|systems|menu|meal|treatment|radiation|surgical|financial and|integrated|advance care) (?:and )?)planning|building (?:inspectors?|officials?|code|permits?|services)|chief building|plans? exam\w+|zoning|development|urban design\w*|economic development|real estate|realty|land (?:use|development|surveyor|acquisition)|committee of adjustment|property (?:agent|appraiser|assessor|valuation)|appraiser|(?:property|tax|municipal|current value) assessment|assessment (?:officer|analyst|review|roll|clerk|technician|services)|(?<!risk )assessors?|growth management|site plan|housing development)\b/],
   ['bylaw-enforcement', /\b(by ?laws?|licen[cs]ing|enforcement|animal (?:control|services|care|shelter)|property standards|provincial offences|compliance (?:officer|inspector)|municipal law|parking (?:control|officer|attendant|services|operations)|standards officer|weed inspector|inspector)\b/],
   ['engineering', /\b(engineers?|engineering|capital (?:projects?|works|planning|delivery)|project manager (?:construction|capital|infrastructure|design)|construction|infrastructure|survey\w*|drafts\w+|cad|design technologist|asset management|technologist|inspector construction|contract administrator|project engineer|utilities coordinator|municipal services|corridor)\b/],
   ['environment', /\b(environment\w*|conservation|ecolog\w+|biolog\w+|climate|sustainab\w+|energy|watershed|natural (?:heritage|resources|areas)|wildlife|forester|hydrogeolog\w+|water resources|naturalist|stewardship|restoration|aquatic (?:biologist|ecologist)|fisheries|geoscien\w+|flood\w*|wetlands?|species|invasive|outdoor education|nature|hydrolog\w+|air quality|remediation|nuclear|radiation protection)\b/],
@@ -48,15 +56,14 @@ const SECTOR_FALLBACK: Partial<Record<Sector, string>> = {
   police: 'police-security',
 };
 
-function match(input: string): string | null {
+function match(input: string, sector?: Sector): string | null {
   // Rules are written in the singular; also test the title with simple plurals removed ("Concessions").
   const text = `${input} | ${input.replace(/\b(\w{4,}?)s\b/g, '$1')}`;
+  // In a hospital a "forensic unit" is a ward and a "secure unit" is a locked one; only guards are security.
+  const skipPolice = sector === 'health' && !/\b(security|guards?|protection services|police)\b/.test(text);
   for (const [id, pattern] of RULES) {
-    if (pattern.test(text)) {
-      // "Environmental Services Aide" (hospital housekeeping) belongs with facilities, not ecology.
-      if (id === 'environment' && /\benvironmental services\b/.test(text)) return 'facilities-trades';
-      return id;
-    }
+    if (skipPolice && id === 'police-security') continue;
+    if (pattern.test(text)) return id;
   }
   return null;
 }
@@ -66,12 +73,12 @@ export function categorize(title: string, hints: (string | undefined)[] = [], se
   // "Executive Assistant, Office of the CAO" works for an executive; it is not one.
   const supporting = /\b(assistant|office of|coordinator|analyst|clerk|secretary|advisor to|student|intern)\b/.test(text);
   if (!supporting && TOP_EXECUTIVE.test(text)) return 'leadership';
-  const byTitle = match(text);
+  const byTitle = match(text, sector);
   // A generic management title says less than the department it sits in.
   if (byTitle && byTitle !== 'leadership' && byTitle !== 'administration' && byTitle !== 'data-policy') return byTitle;
   for (const hint of hints) {
     if (!hint) continue;
-    const byHint = match(normalizeText(hint));
+    const byHint = match(normalizeText(hint), sector);
     if (byHint && byHint !== 'leadership' && byHint !== 'administration' && byHint !== 'data-policy') return byHint;
   }
   return byTitle ?? (sector && SECTOR_FALLBACK[sector]) ?? 'other';

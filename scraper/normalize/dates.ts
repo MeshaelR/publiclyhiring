@@ -36,12 +36,22 @@ const PATTERNS: [RegExp, (m: RegExpExecArray, today: string) => string | null][]
   [/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/, (m) => iso(+m[1], +m[2], +m[3])],
   [new RegExp(`\\b(${MONTH_NAMES})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?,?\\s+(20\\d{2})\\b`), (m) => iso(+m[3], MONTHS[m[1]], +m[2])],
   [new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th|er)?[\\s-]+(?:of\\s+)?(${MONTH_NAMES})\\.?,?[\\s-]+(20\\d{2}|\\d{2})\\b`), (m) => iso(+m[3], MONTHS[m[2]], +m[1])],
-  // North American month/day/year, unless the first number cannot be a month.
-  [/\b(\d{1,2})[/.](\d{1,2})[/.](20\d{2})\b/, (m) => (+m[1] > 12 ? iso(+m[3], +m[2], +m[1]) : iso(+m[3], +m[1], +m[2]))],
+  // Numeric day/month/year or month/day/year: Ontario employers use both.
+  [/\b(\d{1,2})[/.](\d{1,2})[/.](20\d{2})\b/, (m, today) => numericDate(+m[1], +m[2], +m[3], today)],
   // No year: take the next occurrence on or after roughly a month ago.
   [new RegExp(`\\b(${MONTH_NAMES})\\.?\\s+(\\d{1,2})(?:st|nd|rd|th)?\\b`), (m, today) => nearest(MONTHS[m[1]], +m[2], today)],
   [new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th|er)?\\s+(?:of\\s+)?(${MONTH_NAMES})\\b`), (m, today) => nearest(MONTHS[m[2]], +m[1], today)],
 ];
+
+/** "08/01/2027" could be 8 January or 1 August. Taken only when one reading is impossible or implausibly far off. */
+function numericDate(a: number, b: number, year: number, today: string): string | null {
+  const monthFirst = iso(year, a, b);
+  const dayFirst = iso(year, b, a);
+  if (!monthFirst || !dayFirst || monthFirst === dayFirst) return monthFirst ?? dayFirst;
+  const near = (date: string) => Math.abs(Date.parse(date) - Date.parse(today)) <= 120 * 86400000;
+  if (near(monthFirst) !== near(dayFirst)) return near(monthFirst) ? monthFirst : dayFirst;
+  return null;
+}
 
 function nearest(month: number, day: number, today: string): string | null {
   const year = Number(today.slice(0, 4));
@@ -69,9 +79,13 @@ const CLOSING_LABEL = /(closing date(?: and time)?|closing|closes?(?: on)?|close
 const POSTED_LABEL = /(date posted|posted(?: on| date)?|posting date|open date|opening date|posting (?:start|open)(?: date)?|date d'affichage)\b[^\n]{0,40}/gi;
 const OPEN_UNTIL_FILLED = /open until filled|until (?:the position is |the role is )?filled|ongoing recruitment|continuous(?: recruitment| posting)/i;
 
+/** "Contract end date" and the like say when the job ends, not when applications close. */
+const NOT_A_DEADLINE = /\b(contract|term|assignment|employment|project|placement|secondment|program|anticipated|expected)\s*$/i;
+
 function labelled(text: string, label: RegExp, today: string): string | null {
   const source = strip(text.slice(0, 40000));
   for (const m of source.matchAll(label)) {
+    if (/^end date/i.test(m[1]) && NOT_A_DEADLINE.test(source.slice(Math.max(0, m.index - 24), m.index))) continue;
     const tail = m[0].slice(m[1].length);
     const value = parseDate(tail, today);
     if (value) return value;

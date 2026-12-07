@@ -49,7 +49,7 @@ export function loadEmployers(path: string | URL = new URL('../sources/employers
 const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
 const emptyHealth = (): SourceHealth => ({ status: 'never-run', lastAttempt: null, lastOk: null, open: 0, failures: 0, history: [] });
 
-interface Outcome { employer: Employer; status: string; open: number; opened: number; closed: number; dropped: number; fetched: number; ms: number; error?: string }
+interface Outcome { employer: Employer; status: string; open: number; opened: number; closed: number; dropped: number; fetched: number; ms: number; copies?: number; error?: string }
 
 async function runEmployer(employer: Employer, deps: { http: Http; store: Store; today: string; now: string; gaz: ReturnType<typeof loadGazetteer>; health: Record<string, SourceHealth>; maxDetails: number; dryRun: boolean }): Promise<Outcome> {
   const started = Date.now();
@@ -123,10 +123,12 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
         raw = {
           ...raw,
           descriptionHtml: raw.descriptionHtml ?? stored ?? undefined,
-          locationRaw: raw.locationRaw ?? (old.placeRaw || undefined),
-          typeRaw: raw.typeRaw ?? old.typeRaw,
-          salaryRaw: raw.salaryRaw ?? old.salaryRaw,
-          categoryRaw: raw.categoryRaw ?? old.catRaw,
+          // Where the full posting was read earlier, its richer fields stand until the next full read;
+          // otherwise a posting would flip between the list's wording and the posting's on alternate runs.
+          locationRaw: (adapter.detail && old.placeRaw) || raw.locationRaw || old.placeRaw || undefined,
+          typeRaw: (adapter.detail && old.typeRaw) || raw.typeRaw || old.typeRaw,
+          salaryRaw: (adapter.detail && old.salaryRaw) || raw.salaryRaw || old.salaryRaw,
+          categoryRaw: (adapter.detail && old.catRaw) || raw.categoryRaw || old.catRaw,
           closesAt: raw.closesAt ?? old.closesAt ?? undefined,
           postedAt: raw.postedAt ?? old.postedAt ?? undefined,
           reqId: raw.reqId ?? old.reqId ?? undefined,
@@ -145,14 +147,30 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
       descriptions.set(normalized.job.sourceId, normalized.descHtml);
     }
 
+    // Bilingual employers list every job twice. Where a real share of the list is in each language,
+    // the French postings are copies of English ones and only the English ones are kept.
+    const copies = new Set<string>();
+    const frenchCount = current.filter((job) => job.lang === 'fr').length;
+    if (current.length >= 4 && frenchCount >= current.length * 0.25 && frenchCount <= current.length * 0.75) {
+      for (let i = current.length - 1; i >= 0; i--) {
+        if (current[i].lang !== 'fr') continue;
+        copies.add(current[i].sourceId);
+        descriptions.delete(current[i].sourceId);
+        current.splice(i, 1);
+      }
+      outcome.copies = frenchCount;
+    }
+    // Copies stored by an earlier run go at once; they were never separate jobs, so they are not "closed".
+    const earlier = previous ? previous.jobs.filter((job) => !copies.has(job.sourceId)) : null;
+
     // A sudden collapse is held for one run in case the source is having a bad moment.
-    const previousOpen = (previous?.jobs ?? []).filter((job) => !job.miss).length;
+    const previousOpen = (earlier ?? []).filter((job) => !job.miss).length;
     if (previousOpen >= 8 && current.length < previousOpen * 0.4 && health.heldDrop === undefined) {
       health.heldDrop = current.length;
       throw new ScrapeError('Suspect', `postings fell from ${previousOpen} to ${current.length}; keeping the previous list until the next run confirms it`);
     }
 
-    const merged = reconcile(previous ? previous.jobs : null, current);
+    const merged = reconcile(earlier, current);
     outcome.open = merged.jobs.length;
     outcome.opened = merged.opened.length;
     outcome.closed = merged.closed.length;
@@ -218,7 +236,7 @@ async function main() {
       outcomes.push(outcome);
       if (outcome.status !== 'link-only') {
         const detail = outcome.status === 'ok'
-          ? `${outcome.open} open (+${outcome.opened} −${outcome.closed}${outcome.dropped ? `, ${outcome.dropped} out of area` : ''}${outcome.fetched ? `, ${outcome.fetched} read in full` : ''})`
+          ? `${outcome.open} open (+${outcome.opened} −${outcome.closed}${outcome.dropped ? `, ${outcome.dropped} out of area` : ''}${outcome.copies ? `, ${outcome.copies} French copies skipped` : ''}${outcome.fetched ? `, ${outcome.fetched} read in full` : ''})`
           : outcome.error;
         console.log(`${outcome.status === 'ok' ? '✓' : '✗'} ${employer.id} [${employer.adapter}] ${detail} ${(outcome.ms / 1000).toFixed(1)}s`);
       }

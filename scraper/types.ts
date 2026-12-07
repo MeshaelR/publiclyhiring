@@ -100,6 +100,8 @@ export interface Job {
   types: JobType[];
   student: boolean;
   french: boolean;
+  /** Set when the posting itself is written in French. */
+  lang?: 'fr';
   salary: Salary | null;
   category: string;
   reqId: string | null;

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { categorize } from '../scraper/normalize/category.ts';
 import { findClosingDate, parseDate } from '../scraper/normalize/dates.ts';
+import { isFrench } from '../scraper/normalize/language.ts';
 import { normalizeJob } from '../scraper/normalize/index.ts';
 import { loadGazetteer, resolvePlace } from '../scraper/normalize/place.ts';
 import { parseSalary } from '../scraper/normalize/salary.ts';
@@ -108,7 +109,7 @@ test('categories: representative titles', () => {
     ['Civil Engineer', 'engineering'],
     ['Ecologist', 'environment'],
     ['Communications Advisor', 'communications'],
-    ['Professor, Nursing', 'health-care'],
+    ['Professor, Nursing', 'education'],
   ];
   for (const [title, expected] of cases) assert.equal(categorize(title), expected, title);
   assert.equal(categorize('Manager', ['Finance Department']), 'finance');
@@ -179,4 +180,55 @@ test('rules tuned after the wider scrape', () => {
   assert.deepEqual(parseSalary('83093.00 to 104793.00 (CAD) Annually', true), { min: 83093, max: 104793, unit: 'year', annualMin: 83093, annualMax: 104793 });
   assert.equal(parseSalary('32.72', true)?.unit, 'hour');
   assert.equal(parseSalary('Reports to 3 managers and 12 staff'), null);
+});
+
+test('hospital titles, mail carriers and other misreads from the wider scrape', () => {
+  const cases: [string, string, any?][] = [
+    ['Registered Nurse - Women’s Secure Forensic Unit', 'health-care', 'health'],
+    ['Social Worker 2 - Women\'s General Forensic Unit', 'social-services', 'health'],
+    ['Security Guard, Forensic Unit', 'police-security', 'health'],
+    ['Forensic Identification Officer', 'police-security', 'police'],
+    ['Nuclear Medicine Technologist CAS 2026', 'health-care', 'health'],
+    ['Environmental Attendant (Finch RCC)', 'facilities-trades', 'health'],
+    ['Environmental Planner', 'building-planning', 'municipal'],
+    ['Senior Financial Analyst – Financial Planning & Analysis', 'finance', 'health'],
+    ['Stores Clerk', 'finance', 'health'],
+    ['Planner II, Development Review', 'building-planning', 'municipal'],
+    ['Manager, Workforce Planning', 'human-resources', 'municipal'],
+    ['Property Assessor', 'building-planning', 'provincial'],
+    ['Letter Carrier - Delivery Agent - Guelph', 'roads-operations', 'federal'],
+    ['Rural and Suburban Mail Carrier, On-call Relief', 'roads-operations', 'federal'],
+    ['Assistant Professor - Academic Dermatologist', 'education', 'education'],
+    ['Director, People & Culture', 'human-resources', 'municipal'],
+    ['Fitness Instructor II (Water Fitness)', 'recreation', 'municipal'],
+    ['Water Treatment Operator', 'water', 'municipal'],
+  ];
+  for (const [title, expected, sector] of cases) assert.equal(categorize(title, [], sector), expected, title);
+});
+
+test('a posting written in French is recognised', () => {
+  assert.equal(isFrench('Analyste de soutien du SIG', 'Le titulaire du poste est responsable de la planification et de la coordination des activités pour les services de la Ville. Vous devez avoir une connaissance des systèmes.'), true);
+  assert.equal(isFrench('Analyst, GIS Support', 'The successful candidate is responsible for the planning and coordination of activities for City services. Bilingual (English and French) is required.'), false);
+  assert.equal(isFrench('Facteur - Agent de livraison'), true);
+  assert.equal(isFrench('Planner II'), false);
+  assert.equal(isFrench('Commis-dactylo'), true);
+  assert.equal(isFrench('Agent, Customer Service'), false);
+});
+
+test('fixes from the second batch of career systems', () => {
+  assert.equal(cleanTitle('SPH2026-22 Registered Nurse (RN) - Part Time'), 'Registered Nurse (RN) - Part Time');
+  assert.equal(cleanTitle('26-123 - Planner II'), 'Planner II');
+  assert.equal(parseDate('08/01/2027', '2026-12-07'), '2027-01-08', 'the reading close to today wins');
+  assert.equal(parseDate('12/18/2026', '2026-12-07'), '2026-12-18');
+  assert.equal(parseDate('18/12/2026', '2026-12-07'), '2026-12-18');
+  assert.equal(parseDate('01/02/2027', '2026-12-07'), null, 'both readings are plausible, so neither is trusted');
+  const bank = { id: 'bank', name: 'Bank', sector: 'federal', place: 'toronto', wide: true } as any;
+  assert.equal(resolvePlace('Toronto, Ontario; Montréal, Quebec; Calgary, Alberta', bank, gaz)?.placeId, 'toronto');
+  assert.equal(resolvePlace('Montréal, Quebec; Calgary, Alberta', bank, gaz), null);
+  assert.equal(resolvePlace('Calgary, Alberta', bank, gaz), null);
+});
+
+test('a contract end date is not a closing date', () => {
+  assert.equal(findClosingDate('Contract End Date: March 31, 2027\nHours: 35', '2026-12-07'), null);
+  assert.equal(findClosingDate('Posting End Date: December 18, 2026', '2026-12-07'), '2026-12-18');
 });

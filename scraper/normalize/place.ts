@@ -43,7 +43,7 @@ export interface PlaceResult { placeId: string; placeRaw: string }
 export function resolvePlace(raw: string | undefined, employer: Employer, gaz: Gazetteer): PlaceResult | null {
   const home = gaz.byId.get(employer.place);
   if (!home) throw new Error(`employer ${employer.id}: unknown home place "${employer.place}"`);
-  const placeRaw = String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  let placeRaw = String(raw ?? '').replace(/\s+/g, ' ').trim().slice(0, 120);
   const fallback = (): PlaceResult => ({ placeId: home.id, placeRaw });
   if (!placeRaw) return fallback();
 
@@ -51,7 +51,13 @@ export function resolvePlace(raw: string | undefined, employer: Employer, gaz: G
   const acceptable = (place: Place) => !municipal || employer.wide || place.region === home.region;
 
   // A province-wide employer naming a place outside the area: drop before a same-named hamlet can match.
-  if (employer.wide && ELSEWHERE.test(normalizeText(placeRaw))) return null;
+  if (employer.wide && ELSEWHERE.test(normalizeText(placeRaw))) {
+    // "Toronto, Ontario; Montréal, Quebec; Calgary, Alberta": several offices, and one of them may be ours.
+    const offices = placeRaw.split(/\s*(?:;|\||•|\bor\b)\s*/).filter(Boolean);
+    const inProvince = offices.filter((office) => !ELSEWHERE.test(normalizeText(office)));
+    if (offices.length < 2 || !inProvince.length) return null;
+    placeRaw = inProvince.join('; ');
+  }
 
   const found: Place[] = [];
   const segments = placeRaw.split(/[,;|/()\[\]•·:]|\s[-–—]\s|\d+\s*-\s*/).map((part) => normalizeText(part).replace(PREFIX, '').trim()).filter(Boolean);

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { Http } from '../scraper/http.ts';
 import { reconcile } from '../scraper/reconcile.ts';
 import { isAllowed, parseRobots } from '../scraper/robots.ts';
 import type { Job } from '../scraper/types.ts';
@@ -51,4 +52,45 @@ test('robots: longest match wins, own group preferred', () => {
   const hr = parseRobots('User-agent: *\nAllow: /hr/ats/Posting/view/*\nDisallow: /', 'PubliclyHiringBot');
   assert.equal(isAllowed(hr, '/hr/ats/JobSearch/viewAll'), false);
   assert.equal(isAllowed(hr, '/hr/ats/Posting/view/123'), true);
+});
+
+test('fetch layer: redirects are followed hop by hop, checked against robots.txt and paced', async () => {
+  const { createServer } = await import('node:http');
+  const seen: { path: string; at: number; method: string }[] = [];
+  const server = createServer((req, res) => {
+    seen.push({ path: req.url!, at: Date.now(), method: req.method! });
+    if (req.url === '/robots.txt') return void res.end('User-agent: *\nDisallow: /private/\n');
+    if (req.url === '/start') return void res.writeHead(302, { location: '/landed?session=1' }).end();
+    if (req.url === '/landed?session=1') return void res.end('arrived');
+    if (req.url === '/to-private') return void res.writeHead(302, { location: '/private/page' }).end();
+    if (req.url === '/loop') return void res.writeHead(302, { location: '/loop' }).end();
+    if (req.url === '/form') return void res.writeHead(303, { location: '/landed?session=1' }).end();
+    if (req.url === '/latin') return void res.writeHead(200, { 'content-type': 'text/xml' }).end(Buffer.from('<?xml version="1.0" encoding="windows-1252"?><t>Montr\xe9al \x96 caf\xe9</t>', 'latin1'));
+    res.writeHead(404).end();
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${(server.address() as any).port}`;
+  try {
+    const http = new Http({ minDelayMs: 120, retries: 0 });
+    const res = await http.get(base + '/start');
+    assert.equal(res.text, 'arrived');
+    assert.equal(res.url, base + '/landed?session=1', 'the final address is reported');
+    const [first, second] = [seen.find((hit) => hit.path === '/start')!, seen.find((hit) => hit.path.startsWith('/landed'))!];
+    assert.ok(second.at - first.at >= 100, 'the second hop waits its turn like any other request');
+
+    await assert.rejects(http.get(base + '/to-private'), /robots\.txt disallows \/private\/page/);
+    assert.equal(seen.some((hit) => hit.path === '/private/page'), false, 'a disallowed redirect target is never requested');
+
+    const before = seen.length;
+    await assert.rejects(http.get(base + '/loop'), /too many redirects/);
+    assert.equal(seen.length - before, 6, 'a redirect loop stops after five hops');
+
+    const posted = await http.postForm(base + '/form', { a: '1' });
+    assert.equal(posted.text, 'arrived');
+    assert.equal(seen.at(-1)!.method, 'GET', 'a redirected form post becomes a GET');
+
+    assert.equal((await http.get(base + '/latin')).text, '<?xml version="1.0" encoding="windows-1252"?><t>Montréal – café</t>');
+  } finally {
+    server.close();
+  }
 });

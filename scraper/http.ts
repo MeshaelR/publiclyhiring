@@ -35,6 +35,24 @@ export interface HttpResponse {
 }
 
 const MAX_BODY_BYTES = 40 * 1024 * 1024;
+const MAX_REDIRECTS = 5;
+
+/** Text of a response body, in the encoding the response (or the document's own first lines) declares. */
+export function decodeBody(buffer: ArrayBuffer, contentType: string | null): string {
+  const head = new TextDecoder('latin1').decode(buffer.slice(0, 1024));
+  const declared =
+    /charset\s*=\s*"?([\w-]+)/i.exec(contentType ?? '')?.[1] ??
+    /^\s*<\?xml[^>]*\bencoding\s*=\s*["']([\w-]+)/i.exec(head)?.[1] ??
+    /<meta[^>]+charset\s*=\s*["']?([\w-]+)/i.exec(head)?.[1];
+  if (declared && !/^utf-?8$/i.test(declared)) {
+    try {
+      return new TextDecoder(declared.toLowerCase()).decode(buffer);
+    } catch {
+      // An encoding name this runtime does not know: fall through to UTF-8.
+    }
+  }
+  return new TextDecoder('utf-8').decode(buffer);
+}
 const sleep = (ms: number) => new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 export class Http {
@@ -157,7 +175,8 @@ export class Http {
     const res = await fetch(url, {
       method: options.method ?? 'GET',
       body: options.body,
-      redirect: 'follow',
+      // Redirects are followed by request(), so each hop is checked against robots.txt and paced like any other.
+      redirect: 'manual',
       signal: AbortSignal.timeout(options.timeoutMs ?? this.timeoutMs),
       headers: {
         'user-agent': this.userAgent,
@@ -168,11 +187,11 @@ export class Http {
     });
     const buffer = await res.arrayBuffer();
     if (buffer.byteLength > MAX_BODY_BYTES) throw new ScrapeError('HttpError', `response too large from ${url}`);
-    const text = new TextDecoder('utf-8').decode(buffer);
-    return { status: res.status, url: res.url || url, text, headers: res.headers, json: () => JSON.parse(text) };
+    const text = decodeBody(buffer, res.headers.get('content-type'));
+    return { status: res.status, url, text, headers: res.headers, json: () => JSON.parse(text) };
   }
 
-  async request(url: string, options: RequestOptions = {}): Promise<HttpResponse> {
+  async request(url: string, options: RequestOptions = {}, hops = 0): Promise<HttpResponse> {
     const u = new URL(url);
     let crawlDelayMs = 0;
     if (this.respectRobots) {
@@ -191,6 +210,18 @@ export class Http {
       try {
         const res = await this.schedule(u.host, crawlDelayMs, () => this.fetchOnce(url, options));
         if ((res.status >= 200 && res.status < 300) || options.okStatuses?.includes(res.status)) return res;
+        const location = res.status >= 300 && res.status < 400 ? res.headers.get('location') : null;
+        if (location) {
+          if (hops >= MAX_REDIRECTS) throw new ScrapeError('HttpError', `too many redirects from ${u.host}${u.pathname}`);
+          const next = new URL(location, url);
+          if (next.protocol !== 'https:' && next.protocol !== 'http:') throw new ScrapeError('HttpError', `redirect to ${next.protocol} from ${u.host}${u.pathname}`);
+          // As a browser does: a redirected form post becomes a plain GET, except for 307/308.
+          const keepMethod = res.status === 307 || res.status === 308;
+          if (keepMethod) return this.request(next.href, options, hops + 1);
+          const { body, method, headers, ...rest } = options;
+          const kept = Object.fromEntries(Object.entries(headers ?? {}).filter(([name]) => name.toLowerCase() !== 'content-type'));
+          return this.request(next.href, { ...rest, method: 'GET', headers: kept }, hops + 1);
+        }
         if (res.status === 401 || res.status === 403) {
           throw new ScrapeError('Blocked', `${res.status} from ${u.host}${u.pathname}`);
         }
