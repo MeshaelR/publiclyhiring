@@ -149,8 +149,9 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
         outcome.dropped++;
         continue;
       }
-      // A closing date already in the past when we first meet a posting is more likely a misread than news.
-      if (!old && normalized.job.closesAt && normalized.job.closesAt < today) normalized.job.closesAt = null;
+      // A closing date in the past on a posting the employer still lists is a misread or a deadline the
+      // employer has let run on; either way it is not a date to show.
+      if (normalized.job.closesAt && normalized.job.closesAt < today) normalized.job.closesAt = null;
       normalized.job.checked = fetched ? today : old?.checked ?? today;
       current.push(normalized.job);
       descriptions.set(normalized.job.sourceId, normalized.descHtml);

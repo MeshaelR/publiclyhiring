@@ -127,7 +127,13 @@ ${job.category !== 'other' ? html`<li><a href="/categories/${job.category}/">${c
     job.closesAt ? `closes ${formatDate(job.closesAt)}` : '',
   ].filter(Boolean).join(' · ');
   const description = clip(`${bits}. ${job.excerpt}`.trim(), 165);
-  const titleBits = [job.salary ? formatSalary(job.salary, true) : '', job.closesAt ? `closes ${formatDate(job.closesAt, false)}` : ''].filter(Boolean).join(', ');
+  // Several postings with the same title at one employer (a hospital's nurses) each need a page title of their own.
+  const twin = (model.byEmployer.get(employer.id) ?? []).some((other) => other !== job && other.title === job.title && other.placeId === job.placeId);
+  const titleBits = [
+    twin ? `posting ${job.reqId ?? job.sourceId}` : '',
+    job.salary ? formatSalary(job.salary, true) : '',
+    job.closesAt ? `closes ${formatDate(job.closesAt, false)}` : '',
+  ].filter(Boolean).join(', ');
 
   return {
     path: job.path,

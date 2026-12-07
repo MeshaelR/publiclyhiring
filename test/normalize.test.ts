@@ -218,6 +218,8 @@ test('a posting written in French is recognised', () => {
 test('fixes from the second batch of career systems', () => {
   assert.equal(cleanTitle('SPH2026-22 Registered Nurse (RN) - Part Time'), 'Registered Nurse (RN) - Part Time');
   assert.equal(cleanTitle('26-123 - Planner II'), 'Planner II');
+  assert.equal(cleanTitle('Adult Sport Program Instructor-NC408'), 'Adult Sport Program Instructor');
+  assert.equal(cleanTitle('Truck Driver - AZ'), 'Truck Driver - AZ');
   assert.equal(parseDate('08/01/2027', '2026-12-07'), '2027-01-08', 'the reading close to today wins');
   assert.equal(parseDate('12/18/2026', '2026-12-07'), '2026-12-18');
   assert.equal(parseDate('18/12/2026', '2026-12-07'), '2026-12-18');

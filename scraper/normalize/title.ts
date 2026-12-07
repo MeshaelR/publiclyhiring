@@ -33,6 +33,7 @@ export function cleanTitle(raw: string, acronyms: string[] = []): string {
     .replace(/\s*[-–—|,]\s*(?:req(?:uisition)?|job|posting|competition|comp|ref|file)\.?\s*(?:id|no|number)?\.?\s*[:#]?\s*[A-Z]{0,4}[-\s]?\d[\w-]*\s*$/i, '')
     .replace(/\s*[-–—|]\s*[A-Z]{0,3}-?\d{2,4}-\d{2,}\s*$/, '') // "… - 2026-19511", "… - J1226-0412"
     .replace(/\s*[-–—|]\s*#?\d{4,}\s*$/, '') // "… - 104523"
+    .replace(/\s*[-–—]\s*[A-Z]{2,3}\d{3,5}\s*$/, '') // "…Instructor-NC408"
     .replace(/^\s*[A-Z]{2,5}\d{2,4}-\d{1,4}\s+(?=[A-Z])/, '') // leading "SPH2026-22 Title"
     .replace(/^\s*(?:[A-Z]{1,4}-?\d{2,}[\w-]*|\d{2,4}-\d{2,}[\w-]*|#?\d{4,})\s*[-–—:|](?!\d)\s*/, '') // leading "26-123 - Title"
     .replace(/\s*\((?:internal|external)(?:\s*(?:\/|and|&)\s*(?:internal|external))?\)\s*$/i, '')
