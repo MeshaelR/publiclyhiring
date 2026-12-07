@@ -4,7 +4,7 @@
 //   node scraper/run.ts --only city-of-x,y    just these employers
 //   node scraper/run.ts --adapter workday     just one career system
 //   options: --data <dir> (default ./data)  --max-details <n> (per employer, default 600)
-//            --concurrency <n> (default 10)  --dry-run (read and report, write nothing)
+//            --concurrency <n> (default 12)  --dry-run (read and report, write nothing)
 //
 // One source failing never blocks the others: its previous postings are kept and it is marked failed.
 
@@ -31,7 +31,7 @@ function args() {
     adapter: value('adapter'),
     data: value('data') ?? 'data',
     maxDetails: Number(value('max-details') ?? 600),
-    concurrency: Number(value('concurrency') ?? 10),
+    concurrency: Number(value('concurrency') ?? 12),
     dryRun: argv.includes('--dry-run'),
   };
 }
@@ -103,10 +103,17 @@ async function runEmployer(employer: Employer, deps: { http: Http; store: Store;
             fetched = true;
             outcome.fetched++;
           } catch (error) {
-            if (error instanceof ScrapeError && (error.kind === 'Blocked' || error.kind === 'RobotsDisallowed')) throw error;
+            if (error instanceof ScrapeError && (error.kind === 'Blocked' || error.kind === 'RobotsDisallowed')) {
+              // Told to stop part-way through: keep what was read, leave the rest for the next run.
+              if (!outcome.fetched) throw error;
+              detailBudget = 0;
+              ctx.log(`stopped reading postings in full after ${outcome.fetched}: ${error.message}`);
+              if (!old) continue;
+            } else {
             detailFailures++;
             if (detailFailures > 5 && detailFailures > outcome.fetched) throw error;
             if (!old) continue;
+            }
           }
         }
       }
@@ -200,7 +207,11 @@ async function main() {
   console.log(`Reading ${employers.length} employer(s) — ${today}`);
 
   const outcomes: Outcome[] = [];
-  const queue = [...employers];
+  // Interleave career systems so workers are not all waiting on the same vendor's queue.
+  const byAdapter = new Map<string, Employer[]>();
+  for (const employer of employers) byAdapter.set(employer.adapter, [...(byAdapter.get(employer.adapter) ?? []), employer]);
+  const queue: Employer[] = [];
+  for (let i = 0; queue.length < employers.length; i++) for (const list of byAdapter.values()) if (list[i]) queue.push(list[i]);
   await Promise.all(Array.from({ length: Math.max(1, options.concurrency) }, async () => {
     for (let employer = queue.shift(); employer; employer = queue.shift()) {
       const outcome = await runEmployer(employer, { http, store, today, now, gaz, health, maxDetails: options.maxDetails, dryRun: options.dryRun });

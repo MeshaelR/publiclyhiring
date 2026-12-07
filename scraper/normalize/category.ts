@@ -59,7 +59,9 @@ function match(input: string): string | null {
 
 export function categorize(title: string, hints: (string | undefined)[] = [], sector?: Sector): string {
   const text = normalizeText(title);
-  if (TOP_EXECUTIVE.test(text)) return 'leadership';
+  // "Executive Assistant, Office of the CAO" works for an executive; it is not one.
+  const supporting = /\b(assistant|office of|coordinator|analyst|clerk|secretary|advisor to|student|intern)\b/.test(text);
+  if (!supporting && TOP_EXECUTIVE.test(text)) return 'leadership';
   const byTitle = match(text);
   // A generic management title says less than the department it sits in.
   if (byTitle && byTitle !== 'leadership' && byTitle !== 'administration' && byTitle !== 'data-policy') return byTitle;

@@ -1,4 +1,4 @@
-// Polite fetch layer: one request at a time per host with a minimum gap, robots.txt obeyed,
+// Polite fetch layer: one request at a time per site with a minimum gap, robots.txt obeyed,
 // an honest User-Agent, timeouts, and a small number of retries for transient failures.
 
 import { ALLOW_ALL, DISALLOW_ALL, isAllowed, parseRobots, type RobotsRules } from './robots.ts';
@@ -46,6 +46,8 @@ export class Http {
   private chains = new Map<string, Promise<unknown>>();
   private lastStart = new Map<string, number>();
   private robots = new Map<string, Promise<RobotsRules>>();
+  private pausedUntil = new Map<string, number>();
+  private pace = new Map<string, number>();
   requests = 0;
 
   constructor(options: HttpOptions = {}) {
@@ -95,31 +97,56 @@ export class Http {
   }
 
   private async fetchRobots(origin: string): Promise<RobotsRules> {
-    try {
-      const res = await this.schedule(new URL(origin).host, 0, () =>
-        this.fetchOnce(origin + '/robots.txt', { method: 'GET', timeoutMs: 15000 }),
-      );
-      if (res.status >= 200 && res.status < 300) {
-        // A 200 that is really an HTML page (login screen, "come back soon") carries no rules.
-        if (/^\s*</.test(res.text)) return ALLOW_ALL;
-        return parseRobots(res.text, BOT_TOKEN);
+    const host = new URL(origin).host;
+    let problem = 'unreachable';
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await this.schedule(host, 0, () => this.fetchOnce(origin + '/robots.txt', { method: 'GET', timeoutMs: 15000 }));
+        if (res.status >= 200 && res.status < 300) {
+          // A 200 that is really an HTML page (login screen, "come back soon") carries no rules.
+          if (/^\s*</.test(res.text)) return ALLOW_ALL;
+          return parseRobots(res.text, BOT_TOKEN);
+        }
+        if (res.status !== 429 && res.status < 500) return ALLOW_ALL; // 4xx: no robots file, so no restrictions (RFC 9309).
+        problem = `status ${res.status}`;
+        if (res.status === 429) this.slowDown(host, 20000);
+      } catch (error) {
+        problem = (error as Error)?.name === 'TimeoutError' ? 'timeout' : 'unreachable';
       }
-      if (res.status === 429 || res.status >= 500) return DISALLOW_ALL;
-      return ALLOW_ALL; // 4xx: no robots file, so no restrictions (RFC 9309).
-    } catch {
-      return DISALLOW_ALL; // Unreachable: do not crawl this run.
+      await sleep(4000 * (attempt + 1));
     }
+    // Could not read the rules: leave the host alone for this run (RFC 9309 treats this as "disallow").
+    return { ...DISALLOW_ALL, unavailable: problem };
+  }
+
+  /**
+   * Requests are spaced per site, not per hostname: every tenant of a hosted career system
+   * (x.wd3.myworkdayjobs.com, y.wd3.myworkdayjobs.com…) shares one queue, so the vendor sees one polite visitor.
+   */
+  private groupOf(host: string): string {
+    const labels = host.toLowerCase().split('.');
+    const twoPartSuffix = /^(on|qc|bc|ab|gc|co|com|org|net|gov|ac)\.[a-z]{2}$/.test(labels.slice(-2).join('.'));
+    return labels.slice(twoPartSuffix ? -3 : -2).join('.');
+  }
+
+  /** After a "too many requests" answer: pause the site's queue and halve its pace for the rest of the run. */
+  private slowDown(host: string, pauseMs: number): void {
+    const group = this.groupOf(host);
+    this.pausedUntil.set(group, Math.max(this.pausedUntil.get(group) ?? 0, Date.now() + pauseMs));
+    this.pace.set(group, Math.min((this.pace.get(group) ?? this.minDelayMs) * 2, 8000));
   }
 
   private schedule<T>(host: string, extraDelayMs: number, task: () => Promise<T>): Promise<T> {
-    const previous = this.chains.get(host) ?? Promise.resolve();
+    const group = this.groupOf(host);
+    const previous = this.chains.get(group) ?? Promise.resolve();
     const run = previous.then(async () => {
-      const wait = (this.lastStart.get(host) ?? 0) + Math.max(this.minDelayMs, extraDelayMs) - Date.now();
+      const gap = Math.max(this.pace.get(group) ?? this.minDelayMs, extraDelayMs);
+      const wait = Math.max((this.lastStart.get(group) ?? 0) + gap, this.pausedUntil.get(group) ?? 0) - Date.now();
       if (wait > 0) await sleep(wait);
-      this.lastStart.set(host, Date.now());
+      this.lastStart.set(group, Date.now());
       return task();
     });
-    this.chains.set(host, run.then(() => undefined, () => undefined));
+    this.chains.set(group, run.then(() => undefined, () => undefined));
     return run;
   }
 
@@ -148,6 +175,9 @@ export class Http {
     let crawlDelayMs = 0;
     if (this.respectRobots) {
       const rules = await this.rulesFor(u.origin);
+      if (rules.unavailable) {
+        throw new ScrapeError(rules.unavailable === 'status 429' ? 'Blocked' : 'HttpError', `robots.txt on ${u.host} could not be read (${rules.unavailable}); skipped for this run`);
+      }
       if (!isAllowed(rules, u.pathname + u.search)) {
         throw new ScrapeError('RobotsDisallowed', `robots.txt disallows ${u.pathname} on ${u.host}`);
       }
@@ -165,7 +195,9 @@ export class Http {
         if (res.status === 429 || res.status >= 500) {
           lastError = new ScrapeError(res.status === 429 ? 'Blocked' : 'HttpError', `${res.status} from ${u.host}${u.pathname}`);
           const retryAfter = Number(res.headers.get('retry-after'));
-          await sleep(Math.min(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 2000 * (attempt + 1), 30000));
+          const pause = Math.min(Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter * 1000 : 5000 * (attempt + 1), 60000);
+          if (res.status === 429) this.slowDown(u.host, pause);
+          else await sleep(pause);
           continue;
         }
         throw new ScrapeError('HttpError', `${res.status} from ${u.host}${u.pathname}`);

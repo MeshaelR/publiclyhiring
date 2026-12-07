@@ -4,6 +4,8 @@ export interface RobotsRules {
   /** Rules for the best-matching user-agent group. */
   rules: { allow: boolean; pattern: string }[];
   crawlDelay: number | null;
+  /** Set when robots.txt could not be read (server error, rate limit): the host is left alone for this run. */
+  unavailable?: string;
 }
 
 export const ALLOW_ALL: RobotsRules = { rules: [], crawlDelay: null };

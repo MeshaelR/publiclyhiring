@@ -1,6 +1,7 @@
 // Workday career sites: the same public JSON the site's own pages use.
 //
 // params: { host: "milton.wd10.myworkdayjobs.com", tenant: "milton", site: "TownOfMilton" }
+//         (or host "wd10.myworkdaysite.com" for tenants on the shared host)
 
 import { torontoToday } from '../normalize/dates.ts';
 import type { Adapter, RawJob } from '../types.ts';
@@ -55,12 +56,19 @@ export function parseDetail(data: any, job: RawJob): RawJob {
   };
 }
 
+/** Public address of the career site. Tenants on the shared myworkdaysite.com host live under /recruiting/. */
+export function siteBase(params: Record<string, any>): string {
+  return /myworkdaysite\.com$/.test(params.host)
+    ? `https://${params.host}/recruiting/${params.tenant}/${params.site}`
+    : `https://${params.host}/${params.site}`;
+}
+
 export const adapter: Adapter = {
   name: 'workday',
   async list(ctx) {
     const { host, tenant, site } = ctx.params;
     const api = `https://${host}/wday/cxs/${tenant}/${site}/jobs`;
-    const base = `https://${host}/${site}`;
+    const base = siteBase(ctx.params);
     const today = torontoToday();
     const jobs: RawJob[] = [];
     let total = 0;
@@ -76,7 +84,7 @@ export const adapter: Adapter = {
   },
   async detail(ctx, job) {
     const { host, tenant, site } = ctx.params;
-    const path = new URL(job.url).pathname.slice(`/${site}`.length);
+    const path = job.url.slice(siteBase(ctx.params).length);
     const res = await ctx.http.get(`https://${host}/wday/cxs/${tenant}/${site}${path}`, { headers: { accept: 'application/json' } });
     return parseDetail(parseJson(res.text, 'workday detail'), job);
   },
