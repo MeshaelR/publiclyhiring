@@ -56,7 +56,8 @@ interface HubOptions {
 
 function hub(model: Model, shell: Shell, options: HubOptions): Built {
   const crumbs = breadcrumbs(model, options.trail);
-  const feedPath = options.feedTitle ? `/feeds${options.path.replace(/\/$/, '')}.xml` : undefined;
+  // An empty page has no feed (there is nothing to put in it).
+  const feedPath = options.feedTitle && options.jobs.length ? `/feeds${options.path.replace(/\/$/, '')}.xml` : undefined;
   const more = options.jobs.length - HUB_LIMIT;
   const body = html`<div class="wrap hub">
 ${crumbs.nav}
@@ -77,10 +78,10 @@ ${more > 0 ? html`<p class="more"><a class="btn" href="${options.searchHref}">Se
     path: options.path,
     indexable: options.indexable,
     lastmod: newest(options.jobs) || undefined,
-    feed: feedPath && options.jobs.length ? { path: feedPath, title: options.feedTitle!, jobs: options.jobs.slice(0, 40) } : undefined,
+    feed: feedPath ? { path: feedPath, title: options.feedTitle!, jobs: options.jobs } : undefined,
     html: page(model, shell, {
       path: options.path, title: options.title, description: options.description, section: options.section, noindex: !options.indexable,
-      structured: [crumbs.ld], feed: feedPath && options.jobs.length ? { path: feedPath, title: options.feedTitle! } : undefined,
+      structured: [crumbs.ld], feed: feedPath ? { path: feedPath, title: options.feedTitle! } : undefined,
     }, body),
   };
 }
@@ -241,7 +242,7 @@ ${jobs.length > 60 ? html`<details class="all-jobs" open><summary>All other open
   const indexable = !linkOnly && jobs.length > 0;
   return {
     path, indexable, lastmod: newest(jobs) || undefined,
-    feed: jobs.length ? { path: `/feeds/employers/${employer.id}.xml`, title: `${employer.name} jobs`, jobs: jobs.slice(0, 40) } : undefined,
+    feed: jobs.length ? { path: `/feeds/employers/${employer.id}.xml`, title: `${employer.name} jobs`, jobs } : undefined,
     html: page(model, shell, {
       path, section: 'employers', noindex: !indexable,
       title: `${employer.name} jobs${jobs.length ? ` (${num(jobs.length)} open)` : ''}`,
@@ -360,6 +361,10 @@ export function homePage(model: Model, shell: Shell): Built {
   const sectors = model.sectors.filter((sector) => model.bySector.has(sector.id)).map((sector) => ({ name: sector.name, count: model.bySector.get(sector.id)!.length, path: `/sectors/${sector.id}/` }));
   const employers = topCounts(model.jobs, (job) => job.employerId, 12).map(([id, count]) => ({ name: model.employerById.get(id)!.name, count, path: `/employers/${id}/` }));
   const latest = model.jobs.filter((job) => job.dateKnown).slice(0, 8);
+  // Postings first seen on each of the last 45 days, so a returning visitor can be told how many are new to them.
+  const monthAgo = new Date(Date.parse(model.today + 'T00:00:00Z') - 45 * 86400000).toISOString().slice(0, 10);
+  const addedByDay: Record<string, number> = {};
+  for (const job of model.jobs) if (!job.bootstrap && job.firstSeen >= monthAgo) addedByDay[job.firstSeen] = (addedByDay[job.firstSeen] ?? 0) + 1;
   const body = html`<section class="hero">
 <div class="wrap">
 <h1>Public-sector jobs across southern Ontario</h1>
@@ -375,7 +380,7 @@ ${placeOptions(model)}
 <li><a href="/new/">New this week <span class="count">${num(fresh)}</span></a></li>
 <li><a href="/closing-soon/">Closing soon <span class="count">${num(closing)}</span></a></li>
 <li><a href="/students/">Students &amp; co-op <span class="count">${num(students)}</span></a></li>
-<li data-since hidden><a href="/jobs/">New since your last visit <span class="count" data-since-count></span></a></li>
+<li data-since data-added="${JSON.stringify(addedByDay)}" hidden><a href="/jobs/">New since your last visit <span class="count" data-since-count></span></a></li>
 </ul>
 </div>
 </section>

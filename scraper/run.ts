@@ -234,7 +234,8 @@ async function main() {
   const open = Object.values(health).reduce((sum, h) => sum + (h.status === 'link-only' ? 0 : h.open), 0);
   if (!options.dryRun) {
     store.writeHealth(health);
-    store.writeMeta({ ...store.readMeta(), lastRun: now, openJobs: open, sources: all.length, collected: all.filter((e) => e.adapter !== 'link-only').length });
+    const before = store.readMeta();
+    store.writeMeta({ ...before, lastRun: now, openJobs: open, prevOpenJobs: before.openJobs ?? null, sources: all.length, collected: all.filter((e) => e.adapter !== 'link-only').length, failed: failed.length });
   }
   console.log(`\n${collected.length - failed.length} sources read, ${failed.length} failed, ${outcomes.length - collected.length} link-only · ${open} open postings · ${http.requests} requests`);
   if (failed.length) {

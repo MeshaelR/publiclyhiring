@@ -56,7 +56,9 @@ function build(min: number, max: number, unit: ReturnType<typeof unitFrom>): Sal
 /** `trusted` is true for a dedicated salary field, where no keyword or unit is needed to believe the number. */
 export function parseSalary(text: string | undefined, trusted = false): Salary | null {
   if (!text) return null;
-  const source = text.replace(/ /g, ' ').slice(0, 60000);
+  let source = text.replace(/\u00a0/g, ' ').slice(0, 60000);
+  // A dedicated pay field often leaves the dollar sign out ("83093.00 to 104793.00 Annually", "32.72").
+  if (trusted && !source.includes('$')) source = source.replace(/(^|[^\d.,])(\d[\d,]*(?:\.\d+)?)/g, '$1$$$2');
 
   for (const m of source.matchAll(RANGE)) {
     const before = source.slice(Math.max(0, m.index - 90), m.index);

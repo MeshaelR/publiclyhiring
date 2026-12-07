@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html class='cp-color-background' lang='en'>
+	<head>
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4" />
+		<link rel="icon" type="image/png" href="/favicon-32x32.png?v=4" sizes="32x32" />
+		<link rel="icon" type="image/png" href="/favicon-16x16.png?v=4" sizes="16x16" />
+		<link rel="manifest" href="/manifest.json?v=4" />
+		<link rel="mask-icon" href="/safari-pinned-tab.svg?v=4" color="#5bbad5" />
+		<link rel="shortcut icon" href="/favicon.ico?v=4" />
+		<meta name="apple-mobile-web-app-title" content="NetHire" />
+		<meta name="application-name" content="NetHire" />
+		<meta name="theme-color" content="#ffffff" />
+				<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta charset="UTF-8" />
+		<meta http-equiv="Content-Language" content="en">
+		<title>Public Career Page jobs</title>
+		<link rel="stylesheet" href="/../css/reset.css" />
+		<link rel="stylesheet" href="/../css/noty.css" />
+		<link rel="stylesheet" href="/../css/ats_style.css" />
+		<link rel="stylesheet" href="/career_pages/lib/css/cp_style.css" />
+		<link rel="stylesheet" href="/../css/angular-moment-picker.css" />
+		<link href="/../css/fonts/fontawesome/css/fontawesome.min.css" rel="stylesheet" />
+		<link href="/../css/fonts/fontawesome/css/brands.min.css" rel="stylesheet" />
+		<link href="/../css/fonts/fontawesome/css/solid.min.css" rel="stylesheet" />
+	</head>
+	<body ng-app='cpApp'>
+		<div class='cp-prod cp-container' ng-controller='careerPageController as cpCtrl' ng-init="cpCtrl.cea = ''; cpCtrl.confirmation = ''; cpCtrl.email = '';">
+			<div class='cp-header cp-widget cp-color-background'  onclick="window.location.assign('https://cityofwaterloo.talentpoolbuilder.com')">
+			<div class="cp-header-image-container">
+    	<img src="https://s3.ca-central-1.amazonaws.com/images938/career_page_headers/328.jpeg" class='cp-header-image' alt="Public Career Page header background" />
+    </div>
+		<div class='cp-widget-content  has-header-image ' id='header-background'>
+		<div class='cp-header-container'>
+						<div class='cp-header-social'>
+							</div>
+		</div>
+			</div>
+</div>
+						<div class='cp-layout cp-layout-3 cp-color-background'>
+<div class='cp-widget cp-widget-jobs'><script id='json-data' type='application/json'>
+{"cpId":328,"brands":"2395, 2417","type":"Public","jobDistributionSiteId":"","showBrandLogo":"No","showCompanyName":"No","showJobLocation":"No","showCampaignStartEnd":"No","timezone":"America\/Chicago","companyId":1809,"filterEmploymentStatuses":"No","filterDepartments":"No","filterUnions":"No","showEmploymentStatus":"Yes","showDepartment":"No","showUnion":"No","showStartDate":"No","showEndDate":"No","showJobCode":"No","showPay":"No","showPositionsAvailable":"No","showDuration":"No","showHoursWeek":"No","jobFields":"","keywordSearch":""}</script>
+<div class='cp-widget-content ng-cloak' ng-controller='jobsController as jCtrl'
+	ng-init="
+		jCtrl.init();
+	"
+>
+		<div class='cp-jobs-title-container'>
+		<span class='glyphicon glyphicon-briefcase cp-jobs-icon cp-color-brand-text'></span>
+		<h2 class='cp-jobs-title cp-color-sub-headings'>Current Job Openings</h2>
+	</div>
+	<div class="loader-container" ng-show="jCtrl.searching"><span class="css-loader5"></span></div>
+		<ul ng-if='!jCtrl.searching && jCtrl.jobs.length > 0'>
+		<li class='cp-job-row' ng-repeat='j in jCtrl.jobs'>
+			<a ng-href='{{jCtrl.descriptionUrl(j)}}' class='cp-jobs-link cp-color-text'>
+				<div class='inner'>
+					<img ng-if="jCtrl.showBrandLogo === 'Yes'" ng-src="{{'https://s3.ca-central-1.amazonaws.com/images938/brand_logos/' + (j.brand_logo === 'Yes' ? j.brand_id + '.jpg' : 'default.jpg')}}" width='120' height='90' class='cp-jobs-logo' alt='{{::j.brand_name}} logo' />
+					<div class='inner2'>
+						<span class='job-title'>{{::j.job_title}}<span ng-if="jCtrl.showCompanyName === 'Yes'" class='job-company'>, {{::j.brand_name}}</span></span>
+						<div class='job-location-campaign-dates' ng-if="jCtrl.showJobLocation === 'Yes' || jCtrl.showJobLocation === 'Location' || jCtrl.showJobLocation === 'Address' || jCtrl.showCampaignStartEnd === 'Yes'">
+							<span class='job-location' ng-if="jCtrl.showJobLocation === 'Yes' || jCtrl.showJobLocation === 'Location'">{{::j.location}}</span>
+							<span class='job-location' ng-if="jCtrl.showJobLocation === 'Address' && j.address_display">{{::j.address_display}}</span>
+							<span class='job-campaign-dates' ng-if="jCtrl.showCampaignStartEnd === 'Yes'">{{::j.campaign_start}} - {{::j.campaign_end}}</span>
+						</div>
+					</div>
+				</div>
+				<div class='cp-statuses' ng-if="(jCtrl.showEmploymentStatus === 'Yes' && j.employment_status_name) || (jCtrl.showDepartment === 'Yes' && j.department_name) || (jCtrl.showUnion === 'Yes' && j.union_name) || (jCtrl.showStartDate === 'Yes' && j.start_date_display) || (jCtrl.showEndDate === 'Yes' && j.end_date_display) || (jCtrl.showJobCode === 'Yes' && j.job_code) || (jCtrl.showPay === 'Yes' && j.wage) || j.showJobFields">
+					<span class='cp-status' ng-if="jCtrl.showEmploymentStatus === 'Yes' && j.employment_status_name"><span class='name'>Employment Status</span><span class='value'>{{::j.employment_status_name}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showDepartment === 'Yes' && j.department_name"><span class='name'>Department</span><span class='value'>{{::j.department_name}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showUnion === 'Yes' && j.union_name"><span class='name'>Union</span><span class='value'>{{::j.union_name}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showJobCode === 'Yes' && j.job_code"><span class='name'>Job Code</span><span class='value'>{{::j.job_code}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showPay === 'Yes' && j.wage"><span class='name'>Pay</span><span class='value'>{{::j.wage}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showHoursWeek === 'Yes' && j.hours_per_week"><span class='name'>Hours/Week</span><span class='value'>{{::j.hours_per_week}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showPositionsAvailable === 'Yes' && j.progress"><span class='name'>Positions Available</span><span class='value'>{{::j.progress}}</span></span>
+					<span class='cp-status' ng-if="jCtrl.showDuration === 'Yes' && j.duration_display"><span class='name'>Duration</span><span class='value'>{{::j.duration_display}}</span></span>
+					<span class='cp-status' ng-repeat='jf in j.job_fields' ng-if="jCtrl.jobFieldIds.includes(jf.job_field_id) && jf.answer"><span class='name'>{{::jf.question}}</span><span class='value'>{{::jf.answer}}</span></span>
+				</div>
+			</a>
+		</li>
+	</ul>
+	<div ng-show='!jCtrl.searching && (!jCtrl.jobs || jCtrl.jobs.length === 0)' class='loader-container'>No jobs</div>
+	<div class='cp-pagination' ng-show='jCtrl.pagination.show'>
+		<div class='results'>
+			<select class='no-style pagination-result-options' ng-model='jCtrl.pagination.numberOfResults' ng-options='n for n in jCtrl.pagination.resultOptions' ng-change='jCtrl.initPagination()'></select> results per page		</div>
+		<a class='cp-pagination-button previous' ng-click='jCtrl.previousPage()'>&Lang;</a>
+		<a class='cp-pagination-button' ng-class="{'cp-current-page': jCtrl.pagination.page == i}" ng-repeat='i in jCtrl.pagination.pages' ng-click='jCtrl.showPage(i)'>{{i}}</a>
+		<a class='cp-pagination-button next' ng-click='jCtrl.nextPage()'>&Rang;</a>
+		<div class='showing'>
+			Showing page <select class='no-style pagination-page-options' ng-model='jCtrl.pagination.page' ng-options='p for p in jCtrl.pagination.pageOptions' ng-change='jCtrl.showPageSelect(jCtrl.pagination.page)'></select> of {{jCtrl.pagination.numberOfPages}}		</div>
+	</div>
+</div></div><div class='cp-widget cp-widget-html'><div class='cp-widget-content'>
+	<div class='cp-html-content'><h3 class="cp-color-sub-headings">About us</h3>
+<p>Thanks for your interest in working with the City of Waterloo. We are an equal opportunity employer and encourage applications from all qualified individuals.</p>
+<p><a title="Employment page" href="https://www.waterloo.ca/en/government/employment.aspx">Find out more about working with us through the Employment page on our website.</a></p></div>
+</div></div><div class='cp-widget cp-widget-email_alert'><div class='cp-widget-content cp-ea-container' ng-controller='emailAlertController as eaCtrl' ng-cloak>
+	<form></form>
+	<form name='eaCtrl.cpEmailAlertForm' class='relative cp-email-alert-form' novalidate='true'>
+		<div class='loading-overlay' ng-show='eaCtrl.submitting'><span class='css-loader5'></span></div>
+		<fieldset ng-disabled='eaCtrl.submitting' class='cp-ea-fieldset'>
+						<h3 class='cp-color-sub-headings cp-ea-title'>Email Alert</h3>
+			<input type='hidden' ng-model='eaCtrl.career_page_id' ng-init="eaCtrl.career_page_id = '328'" value='328' />
+			<div class='input-wrapper'>
+				<input type='email' id='cp-ea-email' ng-model='eaCtrl.emailAlert.email_address' ng-model-options="{'allowInvalid': true}" nh-placeholder required />
+				<label for='cp-ea-email' class='placeholder'>Email Address</label>
+			</div>
+			<div class='input-wrapper'>
+				<input type='email' id='cp-ea-email-confirm' ng-model='eaCtrl.emailAlert.email_address_confirm' ng-model-options="{'allowInvalid': true}" nh-placeholder required />
+				<label for='cp-ea-email-confirm' class='placeholder'>Re-type Your Email Address</label>
+			</div>
+			<div class='input-wrapper'>
+				<input type='text' id='cp-ea-keywords' ng-model='eaCtrl.emailAlert.keywords' nh-placeholder />
+				<label for='cp-ea-keywords' class='placeholder'>Job Title(s) (comma separate)</label>
+			</div>
+			<div class='input-wrapper location-suggestion'>
+				<input type='hidden' ng-model='eaCtrl.emailAlert.location.id' />
+				<input type='text' id='cp-ea-l' ng-model='eaCtrl.emailAlert.location.display' ng-model-options="{'debounce':250}" ng-change='eaCtrl.locationSearch(eaCtrl.emailAlert.location.display)' autocomplete='city' spellcheck='false' nh-placeholder />
+				<label for='cp-ea-l' class='placeholder'>Location</label>
+				<ul class="ajax-search-results location-results" ng-show="eaCtrl.showLocationResults">
+					<li class="ajax-search-result location-result" ng-repeat="l in eaCtrl.locationResults" ng-click="eaCtrl.selectLocation(l)">{{::l._source.city}}, {{::l._source.state}}, {{::l._source.country}}</li>
+				</ul>
+			</div>
+			<div class='input-wrapper'>
+				<select id='cp-ea-radius' ng-model='eaCtrl.emailAlert.radius' ng-options='ea.val as ea.display for ea in eaCtrl.emailAlertOptions' nh-placeholder>
+					<option value=''>Anywhere</option>
+				</select>
+				<label for='cp-ea-radius'>Radius</label>
+			</div>
+			<div class='g-recaptcha' vc-recaptcha key="eaCtrl.recaptchaKey" on-create="eaCtrl.setWidgetId(widgetId)" on-success="eaCtrl.setResponse(response)" on-expire="eaCtrl.cbExpiration()" data-size="invisible" required='false'></div>
+			<button class='button cp-button cp-color-button-background cp-color-button-text cp-submit-email-alert' ng-click='eaCtrl.vcSubmit()' ng-disabled='eaCtrl.cpEmailAlertForm.$invalid'>Email Me Jobs</button>
+		</fieldset>
+	</form>
+</div></div>						</div>
+<div class='powered-by-container cp-color-background'>
+		<div id="google_translate_element"></div>
+	<a href='https://www.talentpoolbuilder.com' class='cp-powered-by-link'>
+			<img class='cp-powered-by-image' src='https://s3.ca-central-1.amazonaws.com/career-page-custom/powered_by_logos/powered_by_talent_pool_builder_vertical_color.png' alt='Powered by Talent Pool Builder' width='116' height='64' />
+		</a></div>		</div>
+	</body>
+</html>
