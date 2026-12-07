@@ -216,7 +216,7 @@ test('a posting written in French is recognised', () => {
 });
 
 test('fixes from the second batch of career systems', () => {
-  assert.equal(cleanTitle('SPH2026-22 Registered Nurse (RN) - Part Time'), 'Registered Nurse (RN) - Part Time');
+  assert.equal(cleanTitle('SPH2026-22 Registered Nurse (RN) - Part Time'), 'Registered Nurse (RN)');
   assert.equal(cleanTitle('26-123 - Planner II'), 'Planner II');
   assert.equal(cleanTitle('Adult Sport Program Instructor-NC408'), 'Adult Sport Program Instructor');
   assert.equal(cleanTitle('Truck Driver - AZ'), 'Truck Driver - AZ');
@@ -258,4 +258,34 @@ test('workplaces named after a community, and an employer\'s own name, resolve s
 test('a contract end date is not a closing date', () => {
   assert.equal(findClosingDate('Contract End Date: March 31, 2027\nHours: 35', '2026-12-07'), null);
   assert.equal(findClosingDate('Posting End Date: December 18, 2026', '2026-12-07'), '2026-12-18');
+});
+
+test('hospital titles that borrow words from other fields', () => {
+  assert.equal(categorize('Drug Access Facilitator', ['Pharmacy'], 'health'), 'health-care');
+  assert.equal(categorize('IR Technologist', ['Diagnostic Imaging'], 'health'), 'health-care');
+  assert.equal(categorize('Clinic Secretary - High Risk Antepartum', [], 'health'), 'administration');
+  assert.equal(categorize('Improvement Consultant (Operational Excellence)', ['Operational Excellence & Sustainability'], 'health'), 'data-policy');
+  assert.equal(categorize('Project Manager, Community Integration', ['Sub Regional Planning'], 'health'), 'data-policy');
+  assert.equal(categorize('PT/OT Assistant - Professional Practice', [], 'health'), 'health-care');
+  assert.equal(categorize('Security Guard - Fire and Security Services', [], 'health'), 'police-security');
+  assert.equal(categorize('Manager, Energy & Sustainability', [], 'health'), 'environment');
+  assert.equal(categorize('3rd Class Operating Engineer', [], 'health'), 'facilities-trades');
+  assert.equal(categorize('Ambulance Communications Officer I'), 'fire-emergency');
+  assert.equal(categorize('Research Associate - Biological Sciences', [], 'health'), 'data-policy');
+  assert.equal(categorize('Post-Doctoral Fellow, Physics'), 'data-policy');
+  assert.equal(categorize('Digital Communications Student'), 'communications');
+  assert.equal(categorize('Facilities Manager'), 'facilities-trades');
+  assert.equal(categorize('Risk Analyst'), 'finance');
+});
+
+test('the job type and codes tacked onto a title are removed', () => {
+  assert.equal(cleanTitle('Registered Nurse - Emergency Department - Temporary Full-Time'), 'Registered Nurse - Emergency Department');
+  assert.equal(cleanTitle('Environmental Services Partner - Environmental Services - Regular Part-Time 2025-13764ESP'), 'Environmental Services Partner - Environmental Services');
+  assert.equal(cleanTitle('Application Administrator, HIS - Project REACH - Temporary Full-Time 2025-14684 (REVISED)'), 'Application Administrator, HIS - Project REACH');
+  assert.equal(cleanTitle('Post-Doctoral Fellow (SRI) - Evaluative Clinical Sciences - Temporary Full-Time (Renewable)'), 'Post-Doctoral Fellow (SRI) - Evaluative Clinical Sciences');
+  assert.equal(cleanTitle('Director - Community Services - Temporary Full-time - 2025-DCS'), 'Director - Community Services');
+  assert.equal(cleanTitle('Receiver - Supply Chain Services - Casual'), 'Receiver - Supply Chain Services');
+  assert.equal(cleanTitle('Part-Time Lifeguard'), 'Part-Time Lifeguard');
+  assert.equal(cleanTitle('Program Analyst, Budget 2026-2027'), 'Program Analyst, Budget 2026-2027');
+  assert.equal(cleanTitle('Business Intelligence Consultant - Temporary Full-Time - Project REACH'), 'Business Intelligence Consultant - Temporary Full-Time - Project REACH');
 });
