@@ -1,0 +1,26 @@
+# Publicly Hiring on a home server:   docker compose up -d
+# Settings go in a .env file next to this one (copy .env.example). See "Running it at home" in README.md.
+services:
+  publiclyhiring:
+    build: .
+    image: publiclyhiring:local
+    container_name: publiclyhiring
+    restart: unless-stopped
+    ports:
+      - "${PORT:-4173}:${PORT:-4173}"
+    environment:
+      PORT: ${PORT:-4173}
+      SITE_URL: ${SITE_URL:-http://localhost:4173}
+      UPDATE_HOURS: ${UPDATE_HOURS:-6}
+    volumes:
+      - jobs-data:/app/data
+    # Picked up by the Homepage dashboard (gethomepage.dev) when it watches Docker; ignored otherwise.
+    labels:
+      homepage.group: ${HOMEPAGE_GROUP:-Services}
+      homepage.name: Publicly Hiring
+      homepage.icon: mdi-briefcase-search
+      homepage.href: ${SITE_URL:-http://localhost:4173}
+      homepage.description: Public-sector jobs in southern Ontario
+
+volumes:
+  jobs-data:

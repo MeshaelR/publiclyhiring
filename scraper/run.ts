@@ -9,6 +9,8 @@
 // One source failing never blocks the others: its previous postings are kept and it is marked failed.
 
 import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { adapters } from './adapters/index.ts';
 import { Http } from './http.ts';
 import { torontoToday } from './normalize/dates.ts';
@@ -278,7 +280,7 @@ async function main() {
   }
 }
 
-if (import.meta.url === `file://${process.argv[1]}` || process.argv[1]?.endsWith('scraper/run.ts')) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   main().catch((error) => {
     console.error(error);
     process.exit(1);

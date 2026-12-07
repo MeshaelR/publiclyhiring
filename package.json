@@ -11,6 +11,7 @@
     "verify": "node scripts/verify-dist.ts",
     "update": "node scraper/run.ts && node site/build.ts && node scripts/verify-dist.ts",
     "preview": "node scripts/preview.ts",
+    "homelab": "node scripts/homelab.ts",
     "probe": "node scripts/probe-employer.ts",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"

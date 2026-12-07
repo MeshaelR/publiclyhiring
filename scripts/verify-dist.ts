@@ -4,6 +4,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { gzipSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 
 /** The free hosting plan allows 20,000 files per site; stop a little short of it. */
 export const MAX_FILES = 19000;
@@ -130,7 +131,7 @@ export function verify(root: string): Report {
   return { files: files.length, pages: htmlFiles.length, jobPages, sitemapUrls, indexGzip, duplicateTitles, problems };
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const at = process.argv.indexOf('--dir');
   const root = resolve(at >= 0 ? process.argv[at + 1] : 'dist');
   if (!existsSync(root)) {

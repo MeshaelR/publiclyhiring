@@ -24,6 +24,7 @@ GitHub Actions, 4× a day
 | `scripts/` | Publish checks, local preview, a tool for trying out a new employer |
 | `test/` | Tests (`npm test`), using saved real responses in `scraper/fixtures/` |
 | `.github/workflows/` | `update.yml` (collect → build → publish), `ci.yml` (tests), `compact-data.yml` (monthly tidy-up) |
+| `Dockerfile`, `docker-compose.yml` | Running it on your own server instead (see "Running it at home") |
 
 Node 22 runs the TypeScript directly; there is no compile step. The only runtime dependency is `cheerio` (HTML parsing).
 
@@ -40,6 +41,64 @@ npm run preview       # http://localhost:4173
 
 Useful options: `npm run scrape -- --only city-of-brampton,lcbo` reads just those employers;
 `--dry-run` reads without saving.
+
+## Running it at home
+
+One long-running process does everything the GitHub workflow does: it serves the site, re-reads the career
+sites every 6 hours, checks the run, rebuilds in a side folder and swaps the new site in. A run that looks
+wrong is undone, and the site keeps its last good postings. No GitHub, Cloudflare or domain needed.
+
+**With Docker** (any home server, NAS, or Docker Desktop):
+
+```bash
+cp .env.example .env      # then set SITE_URL to the address you will open it at
+docker compose up -d
+```
+
+Open `http://<server-address>:4173`. Postings are kept in the `jobs-data` volume, which starts with the
+postings shipped in `data/`. Logs: `docker compose logs -f`. After changing the code: `docker compose up -d --build`.
+
+**Without Docker** (Node 22.18 or later): `npm ci --omit=dev`, then `npm run homelab`. Settings come from the
+environment, for example `SITE_URL=http://192.168.1.20:4173 npm run homelab` (PowerShell:
+`$env:SITE_URL="http://192.168.1.20:4173"; npm run homelab`).
+
+| Setting | Default | |
+|---|---|---|
+| `SITE_URL` | `http://localhost:4173` | The address you open it at. Used in feeds, calendar files and share links; page links work at any address. |
+| `PORT` | `4173` | |
+| `UPDATE_HOURS` | `6` | Hours between collections; `0` serves the saved postings without collecting. |
+| `COLLECT_ARGS` | | Extra collector options, e.g. `--only city-of-brampton,lcbo`. |
+
+**On a dashboard.** `/status.json` reports open postings, failing sources, the last and next update, and any
+problem; it doubles as a health check. The compose file carries labels for [Homepage](https://gethomepage.dev),
+which adds the site by itself when Homepage watches Docker. To add it by hand with a live count, put this in
+Homepage's `services.yaml`:
+
+```yaml
+- Publicly Hiring:
+    href: http://192.168.1.20:4173
+    icon: mdi-briefcase-search
+    description: Public-sector jobs in southern Ontario
+    widget:
+      type: customapi
+      url: http://192.168.1.20:4173/status.json
+      mappings:
+        - field: openJobs
+          label: Open jobs
+          format: number
+        - field: failedSources
+          label: Failing sources
+          format: number
+        - field: lastUpdate
+          label: Updated
+          format: relativeDate
+```
+
+Other dashboards (Homarr, Dashy, Heimdall and the like) take a plain link to `SITE_URL`, with `/status.json`
+as the health check.
+
+Browsers only allow "Use my location" on HTTPS or `localhost`; over a plain `http://` network address, search by
+place name instead, or put the site behind your reverse proxy with a certificate.
 
 ## Going live — one-time setup
 
