@@ -48,6 +48,18 @@ One long-running process does everything the GitHub workflow does: it serves the
 sites every 6 hours, checks the run, rebuilds in a side folder and swaps the new site in. A run that looks
 wrong is undone, and the site keeps its last good postings. No GitHub, Cloudflare or domain needed.
 
+**Get it onto the machine** with the postings collected so far (without the last line, the first start
+collects from scratch, which takes about half an hour):
+
+```bash
+git clone https://github.com/<owner>/<repository> publiclyhiring
+cd publiclyhiring
+git worktree add data data
+```
+
+To update the code later: `git pull`, then `docker compose up -d --build`. The running copy keeps its own
+postings; it does not need the GitHub workflow.
+
 **With Docker** (any home server, NAS, or Docker Desktop):
 
 ```bash
@@ -102,52 +114,55 @@ place name instead, or put the site behind your reverse proxy with a certificate
 
 ## Going live — one-time setup
 
-### Quickest: GitHub Pages (free, nothing else to sign up for)
+Pick where the public site lives. Until one of these is set up, runs on GitHub only test and build (on a push
+or a manual run) and the scheduled collections are skipped, so a private repository's free Actions minutes are
+not used up. [Running it at home](#running-it-at-home) works either way.
 
-1. In this repository: *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
-2. *Actions → Update jobs and publish → Run workflow* (a push to `main` does the same, from the saved postings).
-   The site appears at `https://<owner>.github.io/<repository>/`; the address is shown on the run's `pages` job.
-3. Keep the repository **public**: Pages on a private repository needs a paid GitHub plan, and four runs a day
-   use more than the 2,000 free Actions minutes a private repository gets.
+### Cloudflare (free, works with a private repository)
+
+1. **Account.** Create a free Cloudflare account. No domain is needed to start.
+2. **API token.** In Cloudflare: *My Profile → API Tokens → Create Token → “Edit Cloudflare Workers”
+   template*. Copy the token. Copy your **Account ID** from the account overview page.
+3. **GitHub secrets.** In this repository: *Settings → Secrets and variables → Actions → New repository
+   secret*. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
+4. **First run.** *Actions → Update jobs and publish → Run workflow* (tick “Rebuild and publish from the saved
+   data” for a two-minute first publish). The site goes to a `https://publiclyhiring.<your-subdomain>.workers.dev`
+   address, shown at the end of the “Publish to Cloudflare” step.
+5. **Its address.** Under *Settings → Secrets and variables → Actions → Variables*, add `SITE_URL` with that
+   address, so feeds, sitemaps and share links point to it. From then on it updates four times a day.
+6. **Your domain, later.** Register `publiclyhiring.ca`, add it to Cloudflare (set the two nameservers it shows
+   at your registrar), then *Workers & Pages → publiclyhiring → Settings → Domains & Routes → Add → Custom
+   domain*. Uncomment the `routes` line in `wrangler.jsonc` and change `SITE_URL` to `https://publiclyhiring.ca`.
+   To redirect `publiclyhiring.com`, add it to Cloudflare with a redirect rule to `https://publiclyhiring.ca`.
+
+### GitHub Pages (free for public repositories)
+
+1. Make the repository public, then *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+2. Under *Settings → Secrets and variables → Actions → Variables*, add `PUBLISH_TO_PAGES` = `true`.
+3. *Actions → Update jobs and publish → Run workflow*. The site appears at `https://<owner>.github.io/<repository>/`;
+   links work under that path because the build reads the address GitHub Pages reports.
 4. **Your own domain later:** *Settings → Pages → Custom domain*, add the DNS records GitHub shows at your
    registrar, and tick *Enforce HTTPS*. The next run rebuilds the site for that address by itself.
 
-Links work under the `/<repository>/` path because the build reads the address GitHub Pages reports and puts
-its path in front of every link.
+If both are set up, Cloudflare wins.
 
-### Or Cloudflare (the original plan)
+### After it is live
 
-Once the two Cloudflare secrets below are set, runs publish there instead of to GitHub Pages.
-
-1. **Domain.** Register `publiclyhiring.ca` (and `publiclyhiring.com` if you want it to redirect).
-2. **Cloudflare.** Create a free account and add the domain to it (Cloudflare shows you two nameservers to
-   set at your registrar).
-3. **API token.** In Cloudflare: *My Profile → API Tokens → Create Token → “Edit Cloudflare Workers”
-   template*. Copy the token. Copy your **Account ID** from the account overview page.
-4. **GitHub secrets.** In this repository: *Settings → Secrets and variables → Actions → New repository
-   secret*. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-5. **First run.** *Actions → Update jobs and publish → Run workflow*. It collects, builds and publishes to a
-   `*.workers.dev` address shown at the end of the “Publish” step. Check the site there.
-6. **Attach the domain.** In Cloudflare: *Workers & Pages → publiclyhiring → Settings → Domains & Routes →
-   Add → Custom domain → `publiclyhiring.ca`*. Then uncomment the `routes` line in `wrangler.jsonc`.
-7. **Redirect the .com** (optional). Add `publiclyhiring.com` to Cloudflare and create a redirect rule sending
-   everything to `https://publiclyhiring.ca`.
-8. **Contact address.** Pages show `hello@publiclyhiring.ca` for corrections and employer requests. Set up
-   that mailbox (Cloudflare Email Routing can forward it for free), or set a different address under
-   *Settings → Secrets and variables → Actions → Variables → `CONTACT_EMAIL`*.
-9. **Search engines.** Add the site to Google Search Console and Bing Webmaster Tools and submit
-   `https://publiclyhiring.ca/sitemap.xml`.
-
-If the site address is not `https://publiclyhiring.ca`, set the `SITE_URL` variable in the same place.
+- **Default branch.** Make `main` the repository's default branch (*Settings → General*): scheduled runs only
+  start from the default branch.
+- **Contact address.** Pages show `hello@publiclyhiring.ca` for corrections and employer requests. Set up that
+  mailbox (Cloudflare Email Routing forwards it for free), or set a `CONTACT_EMAIL` variable.
+- **Search engines.** Add the site to Google Search Console and Bing Webmaster Tools and submit its `/sitemap.xml`.
 
 ### Costs and limits to know about
 
-- **GitHub Pages:** free for public repositories; sites up to 1 GB (this one is about 120 MB) and about 100 GB
-  of traffic a month.
 - **Cloudflare:** free up to 20,000 files per site. The build prints the file count and the publish check
   stops at 19,000 so it can never half-publish. Past that, the paid Workers plan (about US$5 a month) allows 100,000.
+- **GitHub Pages:** free for public repositories; sites up to 1 GB (this one is about 120 MB) and about 100 GB
+  of traffic a month.
 - **GitHub Actions:** free and unlimited for a public repository. A private repository gets 2,000 minutes a
-  month, which four runs a day may exceed — keep the repository public, or reduce the schedule in `update.yml`.
+  month; a full collection takes 20–30 minutes, so four a day can run past that. Make the repository public,
+  reduce the schedule in `update.yml`, or collect at home instead.
 - GitHub pauses scheduled workflows in repositories with no activity for 60 days and emails you first;
   re-enable it from the Actions tab if that happens.
 

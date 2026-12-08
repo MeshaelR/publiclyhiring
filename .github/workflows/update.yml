@@ -1,7 +1,11 @@
 name: Update jobs and publish
 
-# Reads every career site, saves what changed to the `data` branch, rebuilds the site and publishes it:
-# to Cloudflare when its secrets are set, otherwise to GitHub Pages (Settings → Pages → Source: GitHub Actions).
+# Reads every career site, saves what changed to the `data` branch, rebuilds the site and publishes it.
+# Where it publishes is decided by what is set up (see "Going live" in README.md):
+#   - Cloudflare, when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are set;
+#   - otherwise GitHub Pages, when the repository variable PUBLISH_TO_PAGES is "true" (public repositories);
+#   - otherwise nowhere: pushes and manual runs still test and build, and the scheduled collections are skipped
+#     so a private repository's free Actions minutes are not spent (run it at home instead).
 # A push of new code rebuilds from the saved postings without reading the career sites again.
 
 on:
@@ -30,13 +34,34 @@ permissions:
   id-token: write
 
 jobs:
+  # Works out where the site goes. Secrets cannot be read in a job's `if`, so this small job reads them.
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      target: ${{ steps.target.outputs.target }}
+    steps:
+      - name: See what publishing is set up
+        id: target
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PAGES: ${{ vars.PUBLISH_TO_PAGES }}
+        run: |
+          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then target=cloudflare
+          elif [ "$PAGES" = "true" ]; then target=pages
+          else target=none; fi
+          echo "target=$target" >> "$GITHUB_OUTPUT"
+          echo "Publishing to: $target"
+
   update:
+    needs: plan
+    if: needs.plan.outputs.target != 'none' || github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    outputs:
-      pages: ${{ steps.pages.outcome == 'success' }}
     env:
       CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'hello@publiclyhiring.ca' }}
+      TARGET: ${{ needs.plan.outputs.target }}
     steps:
       - uses: actions/checkout@v4
 
@@ -81,16 +106,11 @@ jobs:
             git push origin data
           fi
 
-      - name: See whether Cloudflare publishing is set up
-        id: cloudflare
-        run: echo "ready=${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}" >> "$GITHUB_OUTPUT"
-
-      # Without Cloudflare the site goes to GitHub Pages, whose address (https://<owner>.github.io/<repo>, or a
-      # custom domain set in Settings → Pages) the site is built for. Fails harmlessly while Pages is off.
+      # GitHub Pages reports its address (https://<owner>.github.io/<repo>, or a custom domain set in
+      # Settings → Pages); the site is built for it so links work under the /<repo>/ path.
       - name: Find the GitHub Pages address
         id: pages
-        if: steps.cloudflare.outputs.ready != 'true'
-        continue-on-error: true
+        if: env.TARGET == 'pages'
         uses: actions/configure-pages@v5
 
       - name: Build the site
@@ -103,22 +123,22 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
         run: npm run verify
 
-      - name: Publish
-        if: steps.cloudflare.outputs.ready == 'true'
+      - name: Publish to Cloudflare
+        if: env.TARGET == 'cloudflare'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy
 
       - name: Hand the site to GitHub Pages
-        if: steps.pages.outcome == 'success'
+        if: env.TARGET == 'pages'
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
-      - name: Publishing is not set up yet
-        if: steps.cloudflare.outputs.ready != 'true' && steps.pages.outcome != 'success'
-        run: echo "::warning::The site was built but not published. Turn on GitHub Pages (Settings → Pages → Source → GitHub Actions) and run this again, or add the Cloudflare secrets (see README)."
+      - name: Not published
+        if: env.TARGET == 'none'
+        run: echo "::notice::Built and checked, not published - no hosting is set up. See \"Going live\" in README.md, or run it at home."
 
       - name: Open or update the issue for sources that keep failing
         if: steps.collect.outcome == 'success'
@@ -137,8 +157,8 @@ jobs:
 
   # Puts the site built above live on GitHub Pages.
   pages:
-    needs: update
-    if: needs.update.outputs.pages == 'true'
+    needs: [plan, update]
+    if: needs.plan.outputs.target == 'pages'
     runs-on: ubuntu-latest
     permissions:
       pages: write
