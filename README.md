@@ -130,7 +130,8 @@ not used up. [Running it at home](#running-it-at-home) works either way.
 3. **First run.** *Actions → Update jobs and publish → Run workflow* (tick “Rebuild and publish from the saved
    data” for a two-minute first publish). The site goes to `https://publiclyhiring.<your-subdomain>.workers.dev`;
    the run finds that address by itself and builds feeds, sitemaps and share links for it. From then on it
-   updates four times a day.
+   updates four times a day. If your Cloudflare account has never had a workers.dev name, the run says so: run it
+   again with a name (lowercase) in the “workers.dev name” box and it registers it.
 4. **Your domain, later.** Register `publiclyhiring.ca`, add it to Cloudflare (set the two nameservers it shows
    at your registrar), then *Workers & Pages → publiclyhiring → Settings → Domains & Routes → Add → Custom
    domain*. Uncomment the `routes` line in `wrangler.jsonc`, and under *Settings → Secrets and variables → Actions →

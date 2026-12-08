@@ -18,6 +18,10 @@ on:
         description: Rebuild and publish from the saved data without reading the career sites
         type: boolean
         default: false
+      workers_subdomain:
+        description: Only once, if your Cloudflare account has no workers.dev name yet - the name to register (lowercase, e.g. your name)
+        type: string
+        default: ''
   push:
     branches: [main]
     paths-ignore: ['**.md']
@@ -114,11 +118,12 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SITE_URL_SET: ${{ vars.SITE_URL }}
+          NEW_SUBDOMAIN: ${{ inputs.workers_subdomain }}
         run: |
           api() { curl -fsS --retry 3 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$1"; }
           if [ -z "$ACCOUNT" ]; then
             if ! accounts=$(api accounts); then
-              echo "::error::Cloudflare did not accept the CLOUDFLARE_API_TOKEN secret. Make a new token from the \"Edit Cloudflare Workers\" template."
+              echo "::error::Cloudflare did not accept the CLOUDFLARE_API_TOKEN secret. Make a new token with the link in README.md (Going live → Cloudflare)."
               exit 1
             fi
             count=$(jq '.result | length' <<< "$accounts")
@@ -131,11 +136,26 @@ jobs:
           echo "account=$ACCOUNT" >> "$GITHUB_OUTPUT"
           name=$(sed -n 's/^[[:space:]]*"name":[[:space:]]*"\([^"]*\)".*/\1/p' wrangler.jsonc | head -n 1)
           subdomain=$(api "accounts/$ACCOUNT/workers/subdomain" | jq -r '.result.subdomain // empty' || true)
+          if [ -z "$subdomain" ] && [ -n "$NEW_SUBDOMAIN" ]; then
+            if ! printf '%s' "$NEW_SUBDOMAIN" | grep -Eq '^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?$'; then
+              echo "::error::\"$NEW_SUBDOMAIN\" cannot be a workers.dev name: use lowercase letters, digits and hyphens."
+              exit 1
+            fi
+            reply=$(curl -sS --retry 3 -X PUT -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" \
+              --data "{\"subdomain\":\"$NEW_SUBDOMAIN\"}" "https://api.cloudflare.com/client/v4/accounts/$ACCOUNT/workers/subdomain")
+            if [ "$(jq -r '.success' <<< "$reply" 2> /dev/null)" = true ]; then
+              subdomain=$(jq -r '.result.subdomain' <<< "$reply")
+              echo "Registered the workers.dev name: $subdomain"
+            else
+              echo "::error::Cloudflare would not register \"$NEW_SUBDOMAIN\": $(jq -r '[.errors[]?.message] | join("; ")' <<< "$reply" 2> /dev/null || echo "$reply")"
+              exit 1
+            fi
+          fi
           if [ -n "$subdomain" ]; then
             echo "url=https://$name.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
             echo "Cloudflare address: https://$name.$subdomain.workers.dev"
           elif [ -z "$SITE_URL_SET" ]; then
-            echo "::error::This Cloudflare account has no workers.dev subdomain yet. Open Workers & Pages in the Cloudflare dashboard once to choose one, then run this again."
+            echo "::error::This Cloudflare account has no workers.dev name yet. Run this workflow by hand and fill in the workers.dev name box, or pick one under Workers & Pages in the Cloudflare dashboard."
             exit 1
           fi
 
