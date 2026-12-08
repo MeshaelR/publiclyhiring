@@ -2,7 +2,7 @@ name: Update jobs and publish
 
 # Reads every career site, saves what changed to the `data` branch, rebuilds the site and publishes it.
 # Where it publishes is decided by what is set up (see "Going live" in README.md):
-#   - Cloudflare, when the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets are set;
+#   - Cloudflare, when the CLOUDFLARE_API_TOKEN secret is set (its workers.dev address is found by itself);
 #   - otherwise GitHub Pages, when the repository variable PUBLISH_TO_PAGES is "true" (public repositories);
 #   - otherwise nowhere: pushes and manual runs still test and build, and the scheduled collections are skipped
 #     so a private repository's free Actions minutes are not spent (run it at home instead).
@@ -45,10 +45,9 @@ jobs:
         id: target
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           PAGES: ${{ vars.PUBLISH_TO_PAGES }}
         run: |
-          if [ -n "$CF_TOKEN" ] && [ -n "$CF_ACCOUNT" ]; then target=cloudflare
+          if [ -n "$CF_TOKEN" ]; then target=cloudflare
           elif [ "$PAGES" = "true" ]; then target=pages
           else target=none; fi
           echo "target=$target" >> "$GITHUB_OUTPUT"
@@ -106,6 +105,40 @@ jobs:
             git push origin data
           fi
 
+      # The Cloudflare account behind the token, and the site's workers.dev address
+      # (https://<worker name>.<account subdomain>.workers.dev). A SITE_URL variable, e.g. your own domain, wins.
+      - name: Find the Cloudflare account and address
+        id: cloudflare
+        if: env.TARGET == 'cloudflare'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SITE_URL_SET: ${{ vars.SITE_URL }}
+        run: |
+          api() { curl -fsS --retry 3 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$1"; }
+          if [ -z "$ACCOUNT" ]; then
+            if ! accounts=$(api accounts); then
+              echo "::error::Cloudflare did not accept the CLOUDFLARE_API_TOKEN secret. Make a new token from the \"Edit Cloudflare Workers\" template."
+              exit 1
+            fi
+            count=$(jq '.result | length' <<< "$accounts")
+            if [ "$count" != 1 ]; then
+              echo "::error::The token reaches $count Cloudflare accounts. Add a CLOUDFLARE_ACCOUNT_ID secret to say which one to use."
+              exit 1
+            fi
+            ACCOUNT=$(jq -r '.result[0].id' <<< "$accounts")
+          fi
+          echo "account=$ACCOUNT" >> "$GITHUB_OUTPUT"
+          name=$(sed -n 's/^[[:space:]]*"name":[[:space:]]*"\([^"]*\)".*/\1/p' wrangler.jsonc | head -n 1)
+          subdomain=$(api "accounts/$ACCOUNT/workers/subdomain" | jq -r '.result.subdomain // empty' || true)
+          if [ -n "$subdomain" ]; then
+            echo "url=https://$name.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare address: https://$name.$subdomain.workers.dev"
+          elif [ -z "$SITE_URL_SET" ]; then
+            echo "::error::This Cloudflare account has no workers.dev subdomain yet. Open Workers & Pages in the Cloudflare dashboard once to choose one, then run this again."
+            exit 1
+          fi
+
       # GitHub Pages reports its address (https://<owner>.github.io/<repo>, or a custom domain set in
       # Settings → Pages); the site is built for it so links work under the /<repo>/ path.
       - name: Find the GitHub Pages address
@@ -115,19 +148,19 @@ jobs:
 
       - name: Build the site
         env:
-          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
+          SITE_URL: ${{ vars.SITE_URL || steps.cloudflare.outputs.url || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
         run: npm run build
 
       - name: Check the built site
         env:
-          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
+          SITE_URL: ${{ vars.SITE_URL || steps.cloudflare.outputs.url || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
         run: npm run verify
 
       - name: Publish to Cloudflare
         if: env.TARGET == 'cloudflare'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cloudflare.outputs.account }}
         run: npx --yes wrangler@4 deploy
 
       - name: Hand the site to GitHub Pages

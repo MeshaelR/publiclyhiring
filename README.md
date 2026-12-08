@@ -120,19 +120,19 @@ not used up. [Running it at home](#running-it-at-home) works either way.
 
 ### Cloudflare (free, works with a private repository)
 
-1. **Account.** Create a free Cloudflare account. No domain is needed to start.
-2. **API token.** In Cloudflare: *My Profile → API Tokens → Create Token → “Edit Cloudflare Workers”
-   template*. Copy the token. Copy your **Account ID** from the account overview page.
-3. **GitHub secrets.** In this repository: *Settings → Secrets and variables → Actions → New repository
-   secret*. Add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`.
-4. **First run.** *Actions → Update jobs and publish → Run workflow* (tick “Rebuild and publish from the saved
-   data” for a two-minute first publish). The site goes to a `https://publiclyhiring.<your-subdomain>.workers.dev`
-   address, shown at the end of the “Publish to Cloudflare” step.
-5. **Its address.** Under *Settings → Secrets and variables → Actions → Variables*, add `SITE_URL` with that
-   address, so feeds, sitemaps and share links point to it. From then on it updates four times a day.
-6. **Your domain, later.** Register `publiclyhiring.ca`, add it to Cloudflare (set the two nameservers it shows
+1. **API token.** In Cloudflare, open [My Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens),
+   then *Create Token → “Edit Cloudflare Workers” → Use template → Continue to summary → Create Token*. Copy the token.
+2. **GitHub secret.** In this repository: *Settings → Secrets and variables → Actions → New repository
+   secret*, name `CLOUDFLARE_API_TOKEN`, paste the token. That is the only secret needed. (If the token reaches more
+   than one Cloudflare account, the run says so; then also add `CLOUDFLARE_ACCOUNT_ID`.)
+3. **First run.** *Actions → Update jobs and publish → Run workflow* (tick “Rebuild and publish from the saved
+   data” for a two-minute first publish). The site goes to `https://publiclyhiring.<your-subdomain>.workers.dev`;
+   the run finds that address by itself and builds feeds, sitemaps and share links for it. From then on it
+   updates four times a day.
+4. **Your domain, later.** Register `publiclyhiring.ca`, add it to Cloudflare (set the two nameservers it shows
    at your registrar), then *Workers & Pages → publiclyhiring → Settings → Domains & Routes → Add → Custom
-   domain*. Uncomment the `routes` line in `wrangler.jsonc` and change `SITE_URL` to `https://publiclyhiring.ca`.
+   domain*. Uncomment the `routes` line in `wrangler.jsonc`, and under *Settings → Secrets and variables → Actions →
+   Variables* add `SITE_URL` = `https://publiclyhiring.ca`.
    To redirect `publiclyhiring.com`, add it to Cloudflare with a redirect rule to `https://publiclyhiring.ca`.
 
 ### GitHub Pages (free for public repositories)
