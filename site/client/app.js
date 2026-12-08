@@ -1,6 +1,9 @@
 // Runs on every page: friendly dates, saved jobs, small list filters, "new since your last visit".
 // Everything personal stays in this browser's local storage; nothing is sent anywhere.
 
+/** The path the site sits under: '' at the root of a domain, '/publiclyhiring' on a GitHub Pages project site. */
+export const BASE = document.documentElement.dataset.base ?? '';
+
 const SAVED_KEY = 'ph:saved';
 const SEARCHES_KEY = 'ph:searches';
 
@@ -145,7 +148,7 @@ function sinceLastVisit(prev) {
   }
   const count = Object.entries(added).reduce((sum, [day, n]) => (day >= prev ? sum + n : sum), 0);
   if (!count) return;
-  item.querySelector('a').href = `/jobs/?since=${prev}`;
+  item.querySelector('a').href = `${BASE}/jobs/?since=${prev}`;
   item.querySelector('[data-since-count]').textContent = String(count);
   item.hidden = false;
 }
@@ -153,15 +156,16 @@ function sinceLastVisit(prev) {
 /** A missing page under /jobs/ is nearly always a posting that has closed: say so, and point somewhere useful. */
 function closedPosting() {
   const box = document.querySelector('[data-not-found]');
-  const match = /^\/jobs\/([a-z0-9-]+)\/[^/]+\/?$/.exec(location.pathname);
+  const path = location.pathname.startsWith(BASE + '/') ? location.pathname.slice(BASE.length) : location.pathname;
+  const match = /^\/jobs\/([a-z0-9-]+)\/[^/]+\/?$/.exec(path);
   if (!box || !match) return;
   box.querySelector('[data-nf-title]').textContent = 'This posting has closed';
   box.querySelector('[data-nf-text]').textContent = 'The employer has taken this job down, so we have too. Here is where to look next.';
   const link = box.querySelector('[data-nf-employer]');
-  link.href = `/employers/${match[1]}/`;
+  link.href = `${BASE}/employers/${match[1]}/`;
   link.textContent = 'More jobs from this employer';
   const saved = getSaved();
-  const key = location.pathname.replace(/^\/jobs\//, '').replace(/\/$/, '');
+  const key = path.replace(/^\/jobs\//, '').replace(/\/$/, '');
   if (saved.some((item) => item.k === key)) setSaved(saved.filter((item) => item.k !== key));
 }
 

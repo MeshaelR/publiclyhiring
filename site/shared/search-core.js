@@ -13,7 +13,8 @@ const HOURS_PER_YEAR = 1820;
 const addDays = (date, days) => new Date(Date.parse(date + 'T00:00:00Z') + days * 86400000).toISOString().slice(0, 10);
 
 /** Turn the columnar file into plain job objects (plus lookup tables). */
-export function decodeIndex(data) {
+/** `root`: the path the site sits under ('' at the root of a domain), put in front of every posting's address. */
+export function decodeIndex(data, root = '') {
   if (!data || data.v !== INDEX_VERSION) throw new Error('unsupported search index');
   const regions = data.regions.map((name, index) => ({ id: data.regionIds[index], name, norm: normalizeText(name) }));
   const places = data.places.map(([id, name, region, lat, lng]) => ({ id, name, region: regions[region], lat, lng, norm: normalizeText(name) }));
@@ -33,7 +34,7 @@ export function decodeIndex(data) {
       row,
       title,
       key: `${employer.id}/${key}`,
-      path: `/jobs/${employer.id}/${key}/`,
+      path: `${root}/jobs/${employer.id}/${key}/`,
       employer,
       place,
       category,

@@ -1,6 +1,8 @@
 name: Update jobs and publish
 
-# Reads every career site, saves what changed to the `data` branch, rebuilds the site and publishes it.
+# Reads every career site, saves what changed to the `data` branch, rebuilds the site and publishes it:
+# to Cloudflare when its secrets are set, otherwise to GitHub Pages (Settings → Pages → Source: GitHub Actions).
+# A push of new code rebuilds from the saved postings without reading the career sites again.
 
 on:
   schedule:
@@ -24,13 +26,16 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  pages: write
+  id-token: write
 
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    outputs:
+      pages: ${{ steps.pages.outcome == 'success' }}
     env:
-      SITE_URL: ${{ vars.SITE_URL || 'https://publiclyhiring.ca' }}
       CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'hello@publiclyhiring.ca' }}
     steps:
       - uses: actions/checkout@v4
@@ -56,7 +61,7 @@ jobs:
 
       - name: Collect postings
         id: collect
-        if: ${{ !inputs.skip_collect }}
+        if: ${{ github.event_name != 'push' && !inputs.skip_collect }}
         run: npm run scrape
 
       - name: Check the run looks sound
@@ -76,15 +81,27 @@ jobs:
             git push origin data
           fi
 
+      - name: See whether Cloudflare publishing is set up
+        id: cloudflare
+        run: echo "ready=${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}" >> "$GITHUB_OUTPUT"
+
+      # Without Cloudflare the site goes to GitHub Pages, whose address (https://<owner>.github.io/<repo>, or a
+      # custom domain set in Settings → Pages) the site is built for. Fails harmlessly while Pages is off.
+      - name: Find the GitHub Pages address
+        id: pages
+        if: steps.cloudflare.outputs.ready != 'true'
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+
       - name: Build the site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
         run: npm run build
 
       - name: Check the built site
+        env:
+          SITE_URL: ${{ vars.SITE_URL || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
         run: npm run verify
-
-      - name: See whether publishing is set up
-        id: cloudflare
-        run: echo "ready=${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}" >> "$GITHUB_OUTPUT"
 
       - name: Publish
         if: steps.cloudflare.outputs.ready == 'true'
@@ -93,9 +110,15 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: npx --yes wrangler@4 deploy
 
+      - name: Hand the site to GitHub Pages
+        if: steps.pages.outcome == 'success'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
       - name: Publishing is not set up yet
-        if: steps.cloudflare.outputs.ready != 'true'
-        run: echo "::warning::The site was built but not published. Add the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets (see README)."
+        if: steps.cloudflare.outputs.ready != 'true' && steps.pages.outcome != 'success'
+        run: echo "::warning::The site was built but not published. Turn on GitHub Pages (Settings → Pages → Source → GitHub Actions) and run this again, or add the Cloudflare secrets (see README)."
 
       - name: Open or update the issue for sources that keep failing
         if: steps.collect.outcome == 'success'
@@ -111,3 +134,19 @@ jobs:
           elif [ -n "$number" ]; then
             gh issue close "$number" --comment "Every source is being read again."
           fi
+
+  # Puts the site built above live on GitHub Pages.
+  pages:
+    needs: update
+    if: needs.update.outputs.pages == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

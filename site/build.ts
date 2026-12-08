@@ -1,6 +1,7 @@
 // Static site generator: reads ./data and sources/, writes the whole site to ./dist.
 //   node site/build.ts [--data data] [--out dist] [--today YYYY-MM-DD]
 // Environment: SITE_URL (default https://publiclyhiring.ca), CONTACT_EMAIL (default hello@publiclyhiring.ca).
+// SITE_URL may include a path (https://name.github.io/publiclyhiring): every link in the site then starts with it.
 
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -24,7 +25,9 @@ const option = (name: string, fallback: string) => {
 const started = Date.now();
 const outDir = resolve(option('out', 'dist'));
 const dataDir = resolve(option('data', 'data'));
-const siteUrl = process.env.SITE_URL || 'https://publiclyhiring.ca';
+const siteUrl = (process.env.SITE_URL || 'https://publiclyhiring.ca').replace(/\/+$/, '');
+/** Where the site sits under its address: '' at the root of a domain, '/publiclyhiring' on a GitHub Pages project site. */
+const base = new URL(siteUrl).pathname.replace(/\/+$/, '');
 const contact = process.env.CONTACT_EMAIL || 'hello@publiclyhiring.ca';
 const today = option('today', '');
 
@@ -37,8 +40,16 @@ let files = 0;
 function write(path: string, content: string | Buffer): void {
   const target = join(outDir, path.endsWith('/') ? path + 'index.html' : path);
   mkdirSync(dirname(target), { recursive: true });
-  writeFileSync(target, content);
+  writeFileSync(target, atBase(target, content));
   files++;
+}
+
+/** Templates write links from the root ("/jobs/"); under a base path they become "/publiclyhiring/jobs/". */
+function atBase(target: string, content: string | Buffer): string | Buffer {
+  if (!base || typeof content !== 'string') return content;
+  if (target.endsWith('.html')) return content.replace(/(\s(?:href|src|action|data-index)=")\/(?!\/)/g, `$1${base}/`);
+  if (target.endsWith('.webmanifest')) return content.replace(/"\/(?!\/)/g, `"${base}/`);
+  return content;
 }
 
 // ------------------------------------------------------------------------------------------- assets

@@ -37,11 +37,14 @@ export const LOGO = raw(
   '<svg class="logo-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path d="M5 4h22M9 4v6M23 4v6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="10" width="24" height="15" rx="3.5" fill="currentColor"/><path d="M10 17.5l4 4 8-8" fill="none" stroke="var(--logo-tick,#fff)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>',
 );
 
+/** The path the site sits under ('' at the root of a domain). Browser scripts read it from <html data-base>. */
+const basePath = (siteUrl: string) => new URL(siteUrl).pathname.replace(/\/+$/, '');
+
 export function page(model: Model, shell: Shell, meta: PageMeta, body: Safe): string {
   const url = model.siteUrl + (meta.canonical ?? meta.path);
   const fullTitle = meta.path === '/' ? meta.title : `${meta.title} | ${model.siteName}`;
   return html`<!doctype html>
-<html lang="en-CA">
+<html lang="en-CA"${raw(basePath(model.siteUrl) ? ` data-base="${basePath(model.siteUrl)}"` : '')}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

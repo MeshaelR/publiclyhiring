@@ -102,6 +102,23 @@ place name instead, or put the site behind your reverse proxy with a certificate
 
 ## Going live — one-time setup
 
+### Quickest: GitHub Pages (free, nothing else to sign up for)
+
+1. In this repository: *Settings → Pages → Build and deployment → Source: **GitHub Actions***.
+2. *Actions → Update jobs and publish → Run workflow* (a push to `main` does the same, from the saved postings).
+   The site appears at `https://<owner>.github.io/<repository>/`; the address is shown on the run's `pages` job.
+3. Keep the repository **public**: Pages on a private repository needs a paid GitHub plan, and four runs a day
+   use more than the 2,000 free Actions minutes a private repository gets.
+4. **Your own domain later:** *Settings → Pages → Custom domain*, add the DNS records GitHub shows at your
+   registrar, and tick *Enforce HTTPS*. The next run rebuilds the site for that address by itself.
+
+Links work under the `/<repository>/` path because the build reads the address GitHub Pages reports and puts
+its path in front of every link.
+
+### Or Cloudflare (the original plan)
+
+Once the two Cloudflare secrets below are set, runs publish there instead of to GitHub Pages.
+
 1. **Domain.** Register `publiclyhiring.ca` (and `publiclyhiring.com` if you want it to redirect).
 2. **Cloudflare.** Create a free account and add the domain to it (Cloudflare shows you two nameservers to
    set at your registrar).
@@ -125,6 +142,8 @@ If the site address is not `https://publiclyhiring.ca`, set the `SITE_URL` varia
 
 ### Costs and limits to know about
 
+- **GitHub Pages:** free for public repositories; sites up to 1 GB (this one is about 120 MB) and about 100 GB
+  of traffic a month.
 - **Cloudflare:** free up to 20,000 files per site. The build prints the file count and the publish check
   stops at 19,000 so it can never half-publish. Past that, the paid Workers plan (about US$5 a month) allows 100,000.
 - **GitHub Actions:** free and unlimited for a public repository. A private repository gets 2,000 minutes a

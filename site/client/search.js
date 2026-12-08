@@ -1,6 +1,6 @@
 // The search page: instant filtering over the downloaded index, with the state kept in the address bar.
 
-import { friendlyDates, getSearches, localToday, paintSaved, setSearches } from './app.js';
+import { BASE, friendlyDates, getSearches, localToday, paintSaved, setSearches } from './app.js';
 import { renderCard } from '../shared/card.js';
 import { cardFor, countFilters, decodeIndex, describe, nearestPlace, parseParams, search, toParams } from '../shared/search-core.js';
 
@@ -53,7 +53,7 @@ function render(keepShown = false) {
   const today = localToday();
   results.innerHTML = found.length
     ? `<ul class="cards">${found.slice(0, shown).map((job) => renderCard(cardFor(job, today)).replace('</h3>', job.km > 0.5 && state.km ? ` <span class="km">${Math.round(job.km)} km</span></h3>` : '</h3>')).join('')}</ul>`
-    : `<p class="empty">No open jobs match. Try fewer filters, a wider distance, or <a href="/jobs/">start again</a>.</p>`;
+    : `<p class="empty">No open jobs match. Try fewer filters, a wider distance, or <a href="${BASE}/jobs/">start again</a>.</p>`;
   moreBtn.hidden = found.length <= shown;
   moreBtn.textContent = `Show more (${(found.length - shown).toLocaleString('en-CA')} left)`;
   const label = describe(state);
@@ -209,7 +209,7 @@ fetch(root.dataset.index)
     return response.json();
   })
   .then((data) => {
-    index = decodeIndex(data);
+    index = decodeIndex(data, BASE);
     render(true);
     const y = history.state?.y;
     if (y) scrollTo(0, y);

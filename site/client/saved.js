@@ -1,6 +1,6 @@
 // The Saved page: saved jobs (checked against what is still open) and saved searches (with new-job counts).
 
-import { friendlyDates, getSaved, getSearches, localToday, paintSaved, setSaved, setSearches } from './app.js';
+import { BASE, friendlyDates, getSaved, getSearches, localToday, paintSaved, setSaved, setSearches } from './app.js';
 import { renderCard } from '../shared/card.js';
 import { cardFor, decodeIndex, parseParams, search } from '../shared/search-core.js';
 import { escapeHtml } from '../shared/text.js';
@@ -41,7 +41,7 @@ function renderJobs() {
     const job = byKey.get(item.k);
     html += job
       ? renderCard(cardFor(job, today))
-      : `<li class="card" data-key="${escapeHtml(item.k)}"><h3 class="card-title"><a href="/jobs/${escapeHtml(item.k)}/">${escapeHtml(item.t || 'Saved posting')}</a></h3><p class="card-org">${escapeHtml(item.o)}</p></li>`;
+      : `<li class="card" data-key="${escapeHtml(item.k)}"><h3 class="card-title"><a href="${BASE}/jobs/${escapeHtml(item.k)}/">${escapeHtml(item.t || 'Saved posting')}</a></h3><p class="card-org">${escapeHtml(item.o)}</p></li>`;
   }
   html += '</ul>';
   if (gone.length) {
@@ -63,7 +63,7 @@ function renderSearches() {
     let fresh = 0;
     if (index && item.seen) fresh = search(index, { ...state, since: item.seen }).jobs.length;
     const total = index ? search(index, state).jobs.length : null;
-    return `<li><a href="/jobs/?${escapeHtml(item.q)}" data-seen="${at}">${escapeHtml(item.label || 'Search')}</a>${total === null ? '' : ` <span class="count">${total}</span>`}${fresh ? ` <a class="badge" href="/jobs/?${escapeHtml(item.q)}&amp;since=${escapeHtml(item.seen)}" data-seen="${at}">${fresh} new</a>` : ''} <button class="linklike" type="button" data-drop="${at}">Remove</button></li>`;
+    return `<li><a href="${BASE}/jobs/?${escapeHtml(item.q)}" data-seen="${at}">${escapeHtml(item.label || 'Search')}</a>${total === null ? '' : ` <span class="count">${total}</span>`}${fresh ? ` <a class="badge" href="/jobs/?${escapeHtml(item.q)}&amp;since=${escapeHtml(item.seen)}" data-seen="${at}">${fresh} new</a>` : ''} <button class="linklike" type="button" data-drop="${at}">Remove</button></li>`;
   }).join('')}</ul>`;
 }
 
@@ -94,7 +94,7 @@ root.addEventListener('click', (event) => {
 });
 
 shareBtn.addEventListener('click', async () => {
-  const link = `${location.origin}/saved/#jobs=${getSaved().map((item) => item.k).join(',')}`;
+  const link = `${location.origin}${BASE}/saved/#jobs=${getSaved().map((item) => item.k).join(',')}`;
   try {
     await navigator.clipboard.writeText(link);
     shareBtn.textContent = 'Link copied';
@@ -110,7 +110,7 @@ renderSearches();
 fetch(root.dataset.index)
   .then((response) => (response.ok ? response.json() : Promise.reject(new Error(String(response.status)))))
   .then((data) => {
-    index = decodeIndex(data);
+    index = decodeIndex(data, BASE);
     // Fill in titles for postings that arrived through a shared link.
     const byKey = new Map(index.jobs.map((job) => [job.key, job]));
     const saved = getSaved();

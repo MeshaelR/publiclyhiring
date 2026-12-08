@@ -1,5 +1,5 @@
 // Serves the built site the way the host does (folder → index.html, unknown path → 404.html).
-//   node scripts/preview.ts [--port 4173] [--dir dist] [--host 0.0.0.0]
+//   node scripts/preview.ts [--port 4173] [--dir dist] [--host 0.0.0.0] [--base /publiclyhiring]
 // scripts/homelab.ts uses the same server to run the site on your own machine.
 
 import { existsSync, readFileSync, statSync } from 'node:fs';
@@ -29,11 +29,13 @@ const WAITING = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name
 export interface SiteServerOptions {
   /** Folder holding the built site. Looked up on every request, so it can be swapped for a new build at any time. */
   root: string;
+  /** Path the site is served under ('' = the root), as on a GitHub Pages project site. */
+  base?: string;
   /** Extra answers ahead of the files, e.g. a status endpoint; return true when handled. */
   extra?: (path: string, response: ServerResponse) => boolean;
 }
 
-export function createSiteServer({ root, extra }: SiteServerOptions): Server {
+export function createSiteServer({ root, base: prefix = '', extra }: SiteServerOptions): Server {
   const base = resolve(root);
   return createServer((request: IncomingMessage, response: ServerResponse) => {
     let path: string;
@@ -48,6 +50,13 @@ export function createSiteServer({ root, extra }: SiteServerOptions): Server {
       return;
     }
     if (extra?.(path, response)) return;
+    if (prefix) {
+      if (path === '/' || path === prefix) {
+        response.writeHead(308, { location: prefix + '/' }).end();
+        return;
+      }
+      path = path.startsWith(prefix + '/') ? path.slice(prefix.length) : '/404.html';
+    }
     if (!existsSync(join(base, 'index.html'))) {
       response.writeHead(503, { 'content-type': 'text/html; charset=utf-8', 'retry-after': '30' }).end(WAITING);
       return;
@@ -56,7 +65,7 @@ export function createSiteServer({ root, extra }: SiteServerOptions): Server {
     if (file !== base && !file.startsWith(base + sep)) file = join(base, '404.html');
     if (existsSync(file) && statSync(file).isDirectory()) {
       if (!path.endsWith('/')) {
-        response.writeHead(308, { location: path + '/' }).end();
+        response.writeHead(308, { location: prefix + path + '/' }).end();
         return;
       }
       file = join(file, 'index.html');
@@ -87,5 +96,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const option = (name: string, fallback: string) => (args.includes(`--${name}`) ? args[args.indexOf(`--${name}`) + 1] : fallback);
   const port = Number(option('port', '4173'));
   const host = option('host', 'localhost');
-  createSiteServer({ root: option('dir', 'dist') }).listen(port, host, () => console.log(`Preview: http://${host}:${port}/`));
+  createSiteServer({ root: option('dir', 'dist'), base: option('base', '').replace(/\/+$/, '') }).listen(port, host, () => console.log(`Preview: http://${host}:${port}/`));
 }

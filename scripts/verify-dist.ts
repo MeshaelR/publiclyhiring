@@ -1,5 +1,6 @@
 // Checks the built site before it is published. Exits with an error (and prints why) if something is off.
 //   node scripts/verify-dist.ts [--dir dist]
+// Reads SITE_URL like the build does: when it has a path, every internal link must start with that path.
 
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
@@ -22,7 +23,7 @@ function walk(dir: string, out: string[] = []): string[] {
   return out;
 }
 
-export function verify(root: string): Report {
+export function verify(root: string, base = ''): Report {
   const problems: string[] = [];
   const say = (list: string[], label: string) => {
     if (list.length) problems.push(`${label} (${list.length}): ${list.slice(0, 8).join(', ')}${list.length > 8 ? ', …' : ''}`);
@@ -72,8 +73,10 @@ export function verify(root: string): Report {
   for (const file of htmlFiles) {
     const html = readFileSync(file, 'utf8');
     const sitePath = file.slice(root.length).replace(/index\.html$/, '');
-    for (const m of html.matchAll(/\s(?:href|src)="(\/[^"#?]*)[^"]*"/g)) {
-      if (!exists(decodeURI(m[1]))) broken.add(`${m[1]} (on ${sitePath})`);
+    for (const m of html.matchAll(/\s(?:href|src|action|data-index)="(\/[^"#?]*)[^"]*"/g)) {
+      if (m[1].startsWith('//')) continue;
+      const inSite = !base || m[1] === base || m[1].startsWith(base + '/');
+      if (!inSite || !exists(decodeURI(m[1].slice(base.length) || '/'))) broken.add(`${m[1]} (on ${sitePath})`);
     }
     if (/<[a-z][^>]*\sstyle="/i.test(html) || /<script(?![^>]*\b(?:src=|type="application\/ld\+json"))[^>]*>/i.test(html)) inlineStyle.push(sitePath);
     const isNoindex = /<meta name="robots" content="noindex/.test(html);
@@ -111,8 +114,9 @@ export function verify(root: string): Report {
   for (const name of existsSync(sitemapDir) ? readdirSync(sitemapDir) : []) {
     for (const m of readFileSync(join(sitemapDir, name), 'utf8').matchAll(/<loc>https?:\/\/[^/]+([^<]*)<\/loc>/g)) {
       sitemapUrls++;
-      if (!has(m[1])) missing.push(m[1]);
-      else if (noindex.has(m[1])) hidden.push(m[1]);
+      const path = base && m[1].startsWith(base + '/') ? m[1].slice(base.length) : m[1];
+      if (!has(path)) missing.push(m[1]);
+      else if (noindex.has(path)) hidden.push(m[1]);
     }
   }
   if (!sitemapUrls) problems.push('the sitemap lists no pages');
@@ -138,7 +142,8 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`No ${root} folder. Run "npm run build" first.`);
     process.exit(1);
   }
-  const report = verify(root);
+  const base = new URL((process.env.SITE_URL || 'https://publiclyhiring.ca').replace(/\/+$/, '')).pathname.replace(/\/+$/, '');
+  const report = verify(root, base);
   console.log(`Checked ${report.files.toLocaleString('en-CA')} files (limit ${MAX_FILES.toLocaleString('en-CA')}): ${report.pages} pages, ${report.jobPages} with job markup, ${report.sitemapUrls} sitemap addresses, search index ${Math.round(report.indexGzip / 1024)} KB compressed, ${report.duplicateTitles} repeated page titles.`);
   if (report.problems.length) {
     console.error('\nProblems:\n' + report.problems.map((problem) => '  - ' + problem).join('\n'));
