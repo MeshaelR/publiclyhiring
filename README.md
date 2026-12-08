@@ -120,8 +120,10 @@ not used up. [Running it at home](#running-it-at-home) works either way.
 
 ### Cloudflare (free, works with a private repository)
 
-1. **API token.** In Cloudflare, open [My Profile → API Tokens](https://dash.cloudflare.com/profile/api-tokens),
-   then *Create Token → “Edit Cloudflare Workers” → Use template → Continue to summary → Create Token*. Copy the token.
+1. **API token.** Open [this pre-filled token form](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=%2A&zoneId=all&name=Publicly%20Hiring%20publishing) (signed in to Cloudflare). It asks for only two
+   permissions: *Account → Workers Scripts → Edit* and *Account → Account Settings → Read*, on all your accounts.
+   Click *Continue to summary → Create Token* and copy the token. (Building it by hand: *My Profile → API Tokens →
+   Create Token → Create Custom Token*, add those two permissions, and under *Account Resources* pick *Include → All accounts*.)
 2. **GitHub secret.** In this repository: *Settings → Secrets and variables → Actions → New repository
    secret*, name `CLOUDFLARE_API_TOKEN`, paste the token. That is the only secret needed. (If the token reaches more
    than one Cloudflare account, the run says so; then also add `CLOUDFLARE_ACCOUNT_ID`.)
