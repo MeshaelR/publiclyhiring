@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json',
   '.xml': 'application/xml; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8', '.webmanifest': 'application/manifest+json',
-  '.ics': 'text/calendar; charset=utf-8',
+  '.ics': 'text/calendar; charset=utf-8', '.woff2': 'font/woff2',
 };
 
 // The same policy the live site sends (see site/seo.ts), so a blocked script or style shows up here first.
@@ -22,8 +22,8 @@ const HEADERS = {
 
 /** Shown while there is no built site yet (the first collection on a new machine). */
 const WAITING = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="refresh" content="30"><title>Publicly Hiring — starting up</title>
-<body style="font:18px/1.5 system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;color:#1b2b26">
+<meta http-equiv="refresh" content="30"><title>Public Jobs, starting up</title>
+<body style="font:18px/1.5 system-ui,sans-serif;max-width:36rem;margin:15vh auto;padding:0 1rem;background:#0c0c0e;color:#e4e4e7">
 <h1>Collecting postings for the first time</h1><p>This takes about half an hour. The page reloads by itself.</p></body></html>`;
 
 export interface SiteServerOptions {
@@ -81,7 +81,7 @@ export function createSiteServer({ root, base: prefix = '', extra }: SiteServerO
       return;
     }
     // File names under /assets/ change with their content; /data/ holds the search index under a versioned name.
-    const immutable = found && (path.startsWith('/assets/') || path.startsWith('/data/'));
+    const immutable = found && (path.startsWith('/assets/') || path.startsWith('/data/') || path.startsWith('/fonts/'));
     response.writeHead(found ? 200 : 404, {
       ...HEADERS,
       'content-type': TYPES[extname(file)] ?? 'application/octet-stream',

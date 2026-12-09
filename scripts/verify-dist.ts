@@ -142,7 +142,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.error(`No ${root} folder. Run "npm run build" first.`);
     process.exit(1);
   }
-  const base = new URL((process.env.SITE_URL || 'https://publiclyhiring.ca').replace(/\/+$/, '')).pathname.replace(/\/+$/, '');
+  const base = new URL((process.env.SITE_URL || 'https://publicjobs.meshrahman.com').replace(/\/+$/, '')).pathname.replace(/\/+$/, '');
   const report = verify(root, base);
   console.log(`Checked ${report.files.toLocaleString('en-CA')} files (limit ${MAX_FILES.toLocaleString('en-CA')}): ${report.pages} pages, ${report.jobPages} with job markup, ${report.sitemapUrls} sitemap addresses, search index ${Math.round(report.indexGzip / 1024)} KB compressed, ${report.duplicateTitles} repeated page titles.`);
   if (report.problems.length) {

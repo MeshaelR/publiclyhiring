@@ -92,14 +92,14 @@ ${crumbs.nav}
 <header class="job-head">
 <h1>${job.title}</h1>
 <p class="job-org"><a href="/employers/${employer.id}/">${employer.name}</a> <span class="dot">·</span> ${job.place.name}</p>
-<ul class="chips">${chipsFor(job).map((chip: { text: string; kind?: string }) => html`<li class="chip${chip.kind ? ` chip-${chip.kind}` : ''}">${chip.text}</li>`)}${job.closingSoon ? html`<li class="chip chip-closing">Closing soon</li>` : ''}</ul>
+<ul class="chips">${chipsFor(job).map((chip: { text: string; kind?: string }) => html`<li class="chip${chip.kind ? ` chip-${chip.kind}` : ''}">${chip.text}</li>`)}${job.closingSoon ? html`<li><span class="stamp">closing soon</span></li>` : ''}</ul>
 <p class="job-actions">
 <a class="btn btn-primary apply" href="${job.url}" rel="noopener nofollow">Apply on ${host}</a>
 <button class="btn save" type="button" data-save="${saveKey}" data-title="${job.title}" data-org="${org}" aria-pressed="false"><span class="save-label">Save</span></button>
-${job.closesAt ? html`<button class="btn" type="button" data-ics="${job.closesAt}" data-ics-title="${`Closes: ${job.title} — ${org}`}" data-ics-url="${model.siteUrl + job.path}" hidden>Add closing date to calendar</button>` : ''}
+${job.closesAt ? html`<button class="btn" type="button" data-ics="${job.closesAt}" data-ics-title="${`Closes: ${job.title} (${org})`}" data-ics-url="${model.siteUrl + job.path}" hidden>Add closing date to calendar</button>` : ''}
 </p>
 </header>
-<dl class="facts">${facts.map(([label, value]) => html`<div><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
+<dl class="facts">${facts.map(([label, value]) => html`<div${label === 'Pay' ? raw(' class="fact-pay"') : ''}><dt>${label}</dt><dd>${value}</dd></div>`)}</dl>
 ${full
     ? html`<section class="desc prose"><h2 class="desc-title">About this job</h2>${raw(desc)}</section>`
     : html`<section class="desc"><h2 class="desc-title">About this job</h2><p class="notice">${job.excerpt ? html`${job.excerpt} ` : ''}The full posting is on the employer’s site.</p></section>`}
@@ -141,7 +141,7 @@ ${job.category !== 'other' ? html`<li><a href="/categories/${job.category}/">${c
     lastmod: job.checked && job.checked > job.firstSeen ? job.checked : job.firstSeen,
     html: page(model, shell, {
       path: job.path,
-      title: clip(`${job.title} — ${org}, ${job.place.name}${titleBits ? ` (${titleBits})` : ''}`, 110),
+      title: clip(`${job.title} · ${org}, ${job.place.name}${titleBits ? ` (${titleBits})` : ''}`, 110),
       description,
       noindex: !full,
       ogType: 'article',

@@ -24,9 +24,15 @@ export interface SiteJob extends Job {
 export interface Named { id: string; name: string }
 export interface SectorInfo extends Named { short: string; gov: boolean }
 
+/** Whose project this is: the header, footer and structured data point back to the owner's own site. */
+export const OWNER = { name: 'Mesh Rahman', url: 'https://meshrahman.com' } as const;
+
 export interface Model {
   siteUrl: string;
   siteName: string;
+  owner: typeof OWNER;
+  /** Where corrections and employer requests go (a contact page or a mailto: link). */
+  contactUrl: string;
   today: string;
   /** Time of the last collection run (UTC, minute precision), or null. */
   lastRun: string | null;
@@ -63,7 +69,7 @@ function group<T>(items: T[], key: (item: T) => string): Map<string, T[]> {
   return out;
 }
 
-export function loadModel(options: { dataDir: string; siteUrl: string; today?: string }): Model {
+export function loadModel(options: { dataDir: string; siteUrl: string; today?: string; contactUrl?: string }): Model {
   const store = new Store(options.dataDir);
   const gaz = loadGazetteer();
   const today = options.today ?? torontoToday();
@@ -103,7 +109,9 @@ export function loadModel(options: { dataDir: string; siteUrl: string; today?: s
 
   return {
     siteUrl: options.siteUrl.replace(/\/$/, ''),
-    siteName: 'Publicly Hiring',
+    siteName: 'Public Jobs',
+    owner: OWNER,
+    contactUrl: options.contactUrl ?? `${OWNER.url}/contact/`,
     today,
     lastRun: store.readMeta().lastRun ?? null,
     jobs,

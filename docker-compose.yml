@@ -1,4 +1,4 @@
-# Publicly Hiring on a home server:   docker compose up -d
+# Public Jobs on a home server:   docker compose up -d
 # Settings go in a .env file next to this one (copy .env.example). See "Running it at home" in README.md.
 services:
   publiclyhiring:
@@ -17,7 +17,7 @@ services:
     # Picked up by the Homepage dashboard (gethomepage.dev) when it watches Docker; ignored otherwise.
     labels:
       homepage.group: ${HOMEPAGE_GROUP:-Services}
-      homepage.name: Publicly Hiring
+      homepage.name: Public Jobs
       homepage.icon: mdi-briefcase-search
       homepage.href: ${SITE_URL:-http://localhost:4173}
       homepage.description: Public-sector jobs in southern Ontario

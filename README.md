@@ -1,8 +1,9 @@
-# Publicly Hiring
+# Public Jobs
 
-Public-sector jobs across southern Ontario — municipalities, provincial and federal agencies, hospitals,
-universities and colleges, police, transit, utilities, libraries and more — collected from employers' own
-career sites and published as a fast static website. Intended home: **publiclyhiring.ca**.
+Public-sector jobs across southern Ontario (municipalities, provincial and federal agencies, hospitals,
+universities and colleges, police, transit, utilities, libraries and more), collected from employers' own
+career sites and published as a fast static website at **[publicjobs.meshrahman.com](https://publicjobs.meshrahman.com)**.
+A Mesh Rahman project, styled to match [meshrahman.com](https://meshrahman.com).
 
 There is no server and no database. A scheduled GitHub Actions job reads each career site, saves what
 changed, rebuilds the whole site and publishes it to Cloudflare.
@@ -87,7 +88,7 @@ which adds the site by itself when Homepage watches Docker. To add it by hand wi
 Homepage's `services.yaml`:
 
 ```yaml
-- Publicly Hiring:
+- Public Jobs:
     href: http://192.168.1.20:4173
     icon: mdi-briefcase-search
     description: Public-sector jobs in southern Ontario
@@ -112,7 +113,7 @@ as the health check.
 Browsers only allow "Use my location" on HTTPS or `localhost`; over a plain `http://` network address, search by
 place name instead, or put the site behind your reverse proxy with a certificate.
 
-## Going live — one-time setup
+## Going live: one-time setup
 
 Pick where the public site lives. Until one of these is set up, runs on GitHub only test and build (on a push
 or a manual run) and the scheduled collections are skipped, so a private repository's free Actions minutes are
@@ -120,7 +121,7 @@ not used up. [Running it at home](#running-it-at-home) works either way.
 
 ### Cloudflare (free, works with a private repository)
 
-1. **API token.** Open [this pre-filled token form](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=%2A&zoneId=all&name=Publicly%20Hiring%20publishing) (signed in to Cloudflare). It asks for only two
+1. **API token.** Open [this pre-filled token form](https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22workers_scripts%22%2C%22type%22%3A%22edit%22%7D%2C%7B%22key%22%3A%22account_settings%22%2C%22type%22%3A%22read%22%7D%5D&accountId=%2A&zoneId=all&name=Public%20Jobs%20publishing) (signed in to Cloudflare). It asks for only two
    permissions: *Account → Workers Scripts → Edit* and *Account → Account Settings → Read*, on all your accounts.
    Click *Continue to summary → Create Token* and copy the token. (Building it by hand: *My Profile → API Tokens →
    Create Token → Create Custom Token*, add those two permissions, and under *Account Resources* pick *Include → All accounts*.)
@@ -132,11 +133,33 @@ not used up. [Running it at home](#running-it-at-home) works either way.
    the run finds that address by itself and builds feeds, sitemaps and share links for it. From then on it
    updates four times a day. If your Cloudflare account has never had a workers.dev name, the run says so: run it
    again with a name (lowercase) in the “workers.dev name” box and it registers it.
-4. **Your domain, later.** Register `publiclyhiring.ca`, add it to Cloudflare (set the two nameservers it shows
-   at your registrar), then *Workers & Pages → publiclyhiring → Settings → Domains & Routes → Add → Custom
-   domain*. Uncomment the `routes` line in `wrangler.jsonc`, and under *Settings → Secrets and variables → Actions →
-   Variables* add `SITE_URL` = `https://publiclyhiring.ca`.
-   To redirect `publiclyhiring.com`, add it to Cloudflare with a redirect rule to `https://publiclyhiring.ca`.
+4. **Your own domain.** See below.
+
+### Your own domain
+
+The site is meant to live at `publicjobs.meshrahman.com`. `meshrahman.com` is already on Cloudflare, so this is
+one step in the dashboard: *Workers & Pages → publiclyhiring → Settings → Domains & Routes → Add → Custom domain*,
+type `publicjobs.meshrahman.com`, *Add domain*. Cloudflare creates the DNS record and the certificate.
+
+Nothing else changes. Each run checks whether that address serves this site (its `/summary.json` says
+`"site": "public-jobs"`) and, once it does, builds canonical links, sitemaps, feeds and share cards for it; until
+then it builds for the workers.dev address. The domain is attached in the dashboard rather than in
+`wrangler.jsonc` so the publishing token never needs permission to edit the zone.
+
+To use another domain, set a `CUSTOM_DOMAIN` variable (*Settings → Secrets and variables → Actions → Variables*);
+a `SITE_URL` variable overrides the address outright.
+
+### On meshrahman.com
+
+`/summary.json` is the small, CORS-open file a card on the personal site reads for a live count:
+
+```json
+{ "site": "public-jobs", "name": "Public Jobs", "url": "https://publicjobs.meshrahman.com/",
+  "openJobs": 2140, "employersHiring": 96, "sourcesRead": 120, "newThisWeek": 410,
+  "closingSoon": 230, "government": 880, "updated": "2026-12-09T15:02:11.000Z" }
+```
+
+It is cached for ten minutes and is not indexed.
 
 ### GitHub Pages (free for public repositories)
 
@@ -153,8 +176,8 @@ If both are set up, Cloudflare wins.
 
 - **Default branch.** Make `main` the repository's default branch (*Settings → General*): scheduled runs only
   start from the default branch.
-- **Contact address.** Pages show `hello@publiclyhiring.ca` for corrections and employer requests. Set up that
-  mailbox (Cloudflare Email Routing forwards it for free), or set a `CONTACT_EMAIL` variable.
+- **Contact.** Pages send corrections and employer requests to `https://meshrahman.com/contact/`. Set a
+  `CONTACT_URL` variable to point them somewhere else.
 - **Search engines.** Add the site to Google Search Console and Bing Webmaster Tools and submit its `/sitemap.xml`.
 
 ### Costs and limits to know about
@@ -172,7 +195,7 @@ If both are set up, Cloudflare wins.
 ## How collecting works
 
 - **Polite by design.** Every request goes through `scraper/http.ts`: it reads each site's `robots.txt` and
-  obeys it, makes at most one request a second per site, and identifies itself as `PubliclyHiringBot` with a
+  obeys it, makes at most one request a second per site, and identifies itself as `PublicJobsBot` with a
   link to the About page. It never signs in, solves a challenge or works around a block.
 - **Link-only employers.** Where a career site disallows automated collection, blocks it, or needs a
   signed-in browser, the employer is listed with a link to its careers page and nothing is copied. The reason
@@ -216,8 +239,8 @@ npm run probe -- workday '{"host":"lcbo.wd3.myworkdayjobs.com","tenant":"lcbo","
 
 - One page per open posting, with `JobPosting` structured data, plus browse pages by employer, place, region,
   category and sector, and “category in place” pages where there is real choice.
-- Search runs in the browser over one compact index file — keyword, place and distance, sector (including
-  “government only”), category, job type, pay, date — with the state kept in the address bar.
+- Search runs in the browser over one compact index file (keyword, place and distance, sector including
+  “government only”, category, job type, pay and date), with the state kept in the address bar.
 - Saved jobs, saved searches and “new since your last visit” live in the visitor's own browser. There are no
   accounts, cookies or tracking scripts.
 - A posting that closes is removed on the next run; its address then shows a “this posting has closed” page.

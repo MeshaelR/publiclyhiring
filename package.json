@@ -2,7 +2,7 @@
   "name": "publiclyhiring",
   "version": "1.0.0",
   "private": true,
-  "description": "Publicly Hiring — public-sector jobs across southern Ontario, collected from employers' own career sites.",
+  "description": "Public Jobs: public-sector jobs across southern Ontario, collected from employers' own career sites. A Mesh Rahman project.",
   "type": "module",
   "engines": { "node": ">=22.18" },
   "scripts": {

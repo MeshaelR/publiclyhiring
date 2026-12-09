@@ -1,4 +1,4 @@
-// Runs Publicly Hiring on your own machine: serves the site and re-reads the career sites on a schedule.
+// Runs Public Jobs on your own machine: serves the site and re-reads the career sites on a schedule.
 // This is the whole update workflow (collect → check → build → check → publish) in one long-running process,
 // for a home server or any always-on computer. The Docker setup (Dockerfile, docker-compose.yml) runs this.
 //
@@ -183,7 +183,7 @@ function status(path: string, response: import('node:http').ServerResponse): boo
 }
 
 async function main() {
-  log(`Publicly Hiring — serving on port ${port} as ${siteUrl}/`);
+  log(`Public Jobs, serving on port ${port} as ${siteUrl}/`);
   const server = createSiteServer({ root: siteDir, extra: status });
   await new Promise<void>((ready) => server.listen(port, '0.0.0.0', ready));
   const stop = () => { log('stopping'); server.close(); process.exit(0); };

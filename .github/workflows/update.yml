@@ -63,7 +63,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL || 'hello@publiclyhiring.ca' }}
+      CONTACT_URL: ${{ vars.CONTACT_URL }}
       TARGET: ${{ needs.plan.outputs.target }}
     steps:
       - uses: actions/checkout@v4
@@ -109,8 +109,9 @@ jobs:
             git push origin data
           fi
 
-      # The Cloudflare account behind the token, and the site's workers.dev address
-      # (https://<worker name>.<account subdomain>.workers.dev). A SITE_URL variable, e.g. your own domain, wins.
+      # The Cloudflare account behind the token, and the site's address: the custom domain once it is attached
+      # to the Worker and serving this site (README: Your own domain), otherwise the workers.dev address
+      # (https://<worker name>.<account subdomain>.workers.dev). A SITE_URL variable wins over both.
       - name: Find the Cloudflare account and address
         id: cloudflare
         if: env.TARGET == 'cloudflare'
@@ -119,6 +120,7 @@ jobs:
           ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SITE_URL_SET: ${{ vars.SITE_URL }}
           NEW_SUBDOMAIN: ${{ inputs.workers_subdomain }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'publicjobs.meshrahman.com' }}
         run: |
           api() { curl -fsS --retry 3 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/$1"; }
           if [ -z "$ACCOUNT" ]; then
@@ -151,9 +153,17 @@ jobs:
               exit 1
             fi
           fi
-          if [ -n "$subdomain" ]; then
-            echo "url=https://$name.$subdomain.workers.dev" >> "$GITHUB_OUTPUT"
-            echo "Cloudflare address: https://$name.$subdomain.workers.dev"
+          url=""
+          if [ -n "$subdomain" ]; then url="https://$name.$subdomain.workers.dev"; fi
+          if [ -n "$CUSTOM_DOMAIN" ] && curl -fsS --retry 3 --max-time 20 "https://$CUSTOM_DOMAIN/summary.json" 2> /dev/null \
+              | jq -e '.site == "public-jobs"' > /dev/null 2>&1; then
+            url="https://$CUSTOM_DOMAIN"
+          elif [ -n "$CUSTOM_DOMAIN" ]; then
+            echo "$CUSTOM_DOMAIN is not serving this site yet, so it is built for ${url:-the SITE_URL variable}."
+          fi
+          if [ -n "$url" ]; then
+            echo "url=$url" >> "$GITHUB_OUTPUT"
+            echo "Cloudflare address: $url"
           elif [ -z "$SITE_URL_SET" ]; then
             echo "::error::This Cloudflare account has no workers.dev name yet. Run this workflow by hand and fill in the workers.dev name box, or pick one under Workers & Pages in the Cloudflare dashboard."
             exit 1
@@ -168,12 +178,12 @@ jobs:
 
       - name: Build the site
         env:
-          SITE_URL: ${{ vars.SITE_URL || steps.cloudflare.outputs.url || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
+          SITE_URL: ${{ vars.SITE_URL || steps.cloudflare.outputs.url || steps.pages.outputs.base_url || 'https://publicjobs.meshrahman.com' }}
         run: npm run build
 
       - name: Check the built site
         env:
-          SITE_URL: ${{ vars.SITE_URL || steps.cloudflare.outputs.url || steps.pages.outputs.base_url || 'https://publiclyhiring.ca' }}
+          SITE_URL: ${{ vars.SITE_URL || steps.cloudflare.outputs.url || steps.pages.outputs.base_url || 'https://publicjobs.meshrahman.com' }}
         run: npm run verify
 
       - name: Publish to Cloudflare

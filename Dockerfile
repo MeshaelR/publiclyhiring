@@ -1,4 +1,4 @@
-# Publicly Hiring on your own server: serves the site and re-reads the career sites on a schedule.
+# Public Jobs on your own server: serves the site and re-reads the career sites on a schedule.
 # See "Running it at home" in README.md. The collected postings live in the volume mounted at /app/data.
 FROM node:22-alpine
 

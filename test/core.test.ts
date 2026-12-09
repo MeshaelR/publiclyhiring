@@ -41,15 +41,15 @@ test('reconcile: duplicate keys are made unique', () => {
 });
 
 test('robots: longest match wins, own group preferred', () => {
-  const rules = parseRobots('User-agent: *\nDisallow: /\nAllow: /list/*\nAllow: /processes/*\n\nUser-agent: BadBot\nDisallow: /', 'PubliclyHiringBot');
+  const rules = parseRobots('User-agent: *\nDisallow: /\nAllow: /list/*\nAllow: /processes/*\n\nUser-agent: BadBot\nDisallow: /', 'PublicJobsBot');
   assert.equal(isAllowed(rules, '/list/careers'), true);
   assert.equal(isAllowed(rules, '/admin'), false);
-  const sf = parseRobots('User-agent: *\nDisallow: /services/\nDisallow: /applybutton/', 'PubliclyHiringBot');
+  const sf = parseRobots('User-agent: *\nDisallow: /services/\nDisallow: /applybutton/', 'PublicJobsBot');
   assert.equal(isAllowed(sf, '/googlefeed.xml'), true);
   assert.equal(isAllowed(sf, '/services/rss/job/'), false);
-  const own = parseRobots('User-agent: *\nAllow: /\n\nUser-agent: PubliclyHiringBot\nDisallow: /', 'PubliclyHiringBot');
+  const own = parseRobots('User-agent: *\nAllow: /\n\nUser-agent: PublicJobsBot\nDisallow: /', 'PublicJobsBot');
   assert.equal(isAllowed(own, '/jobs'), false);
-  const hr = parseRobots('User-agent: *\nAllow: /hr/ats/Posting/view/*\nDisallow: /', 'PubliclyHiringBot');
+  const hr = parseRobots('User-agent: *\nAllow: /hr/ats/Posting/view/*\nDisallow: /', 'PublicJobsBot');
   assert.equal(isAllowed(hr, '/hr/ats/JobSearch/viewAll'), false);
   assert.equal(isAllowed(hr, '/hr/ats/Posting/view/123'), true);
 });

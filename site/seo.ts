@@ -48,9 +48,9 @@ export function rss(model: Model, feed: { path: string; title: string; jobs: Sit
   const jobs = [...feed.jobs].sort((a, b) => b.firstSeen.localeCompare(a.firstSeen) || b.date.localeCompare(a.date) || a.path.localeCompare(b.path)).slice(0, 40);
   const items = jobs.map((job) => {
     const facts = [job.salary ? formatSalary(job.salary) : '', job.closesAt ? `Closes ${formatDate(job.closesAt)}` : ''].filter(Boolean).join(' · ');
-    const summary = [facts, job.excerpt].filter(Boolean).join(' — ');
+    const summary = [facts, job.excerpt].filter(Boolean).join('. ');
     return (
-      `<item><title>${xml(`${job.title} — ${job.employer.short ?? job.employer.name} (${job.place.name})`)}</title>` +
+      `<item><title>${xml(`${job.title}, ${job.employer.short ?? job.employer.name} (${job.place.name})`)}</title>` +
       `<link>${xml(model.siteUrl + job.path)}</link><guid isPermaLink="true">${xml(model.siteUrl + job.path)}</guid>` +
       `<pubDate>${rfc822(job.dateKnown ? job.date : job.firstSeen)}</pubDate><category>${xml(model.categories.find((c) => c.id === job.category)?.name ?? '')}</category>` +
       `<description>${xml(summary)}</description></item>`
@@ -90,12 +90,21 @@ export function headersFile(): string {
     '/feeds/*',
     '  X-Robots-Tag: noindex',
     '',
+    '/fonts/*',
+    '  Cache-Control: public, max-age=31536000, immutable',
+    '  Access-Control-Allow-Origin: *',
+    '',
+    '/summary.json',
+    '  Access-Control-Allow-Origin: *',
+    '  Cache-Control: public, max-age=600',
+    '  X-Robots-Tag: noindex',
+    '',
   ].join('\n');
 }
 
 export function webManifest(model: Model): string {
   return JSON.stringify({
-    name: model.siteName, short_name: model.siteName, start_url: '/', display: 'browser', background_color: '#fbfaf7', theme_color: '#0d5c4d',
+    name: model.siteName, short_name: model.siteName, start_url: '/', display: 'browser', background_color: '#0c0c0e', theme_color: '#0c0c0e',
     icons: [{ src: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }],
   }, null, 1) + '\n';
 }

@@ -149,7 +149,12 @@ test('build: a sample site builds and passes every publish check', () => {
 
     const sitemap = readFileSync(join(outDir, 'sitemaps', 'jobs-1.xml'), 'utf8');
     assert.equal((sitemap.match(/<url>/g) ?? []).length, 4);
-    assert.match(readFileSync(join(outDir, 'feeds', 'all.xml'), 'utf8'), /<title>Stormwater Technician — City of Brampton \(Brampton\)<\/title>/);
+    assert.match(readFileSync(join(outDir, 'feeds', 'all.xml'), 'utf8'), /<title>Stormwater Technician, City of Brampton \(Brampton\)<\/title>/);
+    const summary = JSON.parse(readFileSync(join(outDir, 'summary.json'), 'utf8'));
+    assert.equal(summary.site, 'public-jobs');
+    assert.equal(summary.url, 'https://example.test/');
+    assert.equal(summary.openJobs, 5);
+    assert.match(readFileSync(join(outDir, '_headers'), 'utf8'), /\/summary\.json\n  Access-Control-Allow-Origin: \*/);
     assert.match(readFileSync(join(outDir, 'index.html'), 'utf8'), /data-added="\{&quot;2026-12-07&quot;:1\}"/);
     assert.match(readFileSync(join(outDir, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
   } finally {

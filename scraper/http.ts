@@ -4,8 +4,8 @@
 import { ALLOW_ALL, DISALLOW_ALL, isAllowed, parseRobots, type RobotsRules } from './robots.ts';
 import { ScrapeError } from './types.ts';
 
-export const BOT_TOKEN = 'PubliclyHiringBot';
-export const USER_AGENT = `Mozilla/5.0 (compatible; ${BOT_TOKEN}/1.0; +https://publiclyhiring.ca/about/#bot)`;
+export const BOT_TOKEN = 'PublicJobsBot';
+export const USER_AGENT = `Mozilla/5.0 (compatible; ${BOT_TOKEN}/1.0; +https://publicjobs.meshrahman.com/about/#bot)`;
 
 export interface HttpOptions {
   userAgent?: string;

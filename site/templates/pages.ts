@@ -106,7 +106,7 @@ export function placePage(model: Model, shell: Shell, place: Place): Built {
   return hub(model, shell, {
     path: `/locations/${place.id}/`,
     title: `Public-sector jobs in ${place.name}, Ontario`,
-    description: `${plural(jobs.length, 'open public-sector job')} in ${place.name}${sameAsRegion ? '' : `, ${region}`} — municipal, provincial, hospital, college and agency postings from ${plural(employersIn(jobs), 'employer')}, straight from their career sites.`,
+    description: `${plural(jobs.length, 'open public-sector job')} in ${place.name}${sameAsRegion ? '' : `, ${region}`}: municipal, provincial, hospital, college and agency postings from ${plural(employersIn(jobs), 'employer')}, straight from their career sites.`,
     h1: `Public-sector jobs in ${place.name}`,
     intro: html`${plural(jobs.length, 'open job')} at ${plural(employersIn(jobs), 'public employer')} in ${place.name}${sameAsRegion ? '' : html`, <a href="/regions/${place.region}/">${region}</a>`}. Each one links to the original posting on the employer’s own site.`,
     jobs,
@@ -129,7 +129,7 @@ export function comboPage(model: Model, shell: Shell, place: Place, categoryId: 
     .map((other) => ({ name: `${name} jobs in ${other.name}`, path: `/locations/${other.id}/${categoryId}/` }));
   return hub(model, shell, {
     path: `/locations/${place.id}/${categoryId}/`,
-    title: `${name} jobs in ${place.name} — public sector`,
+    title: `${name} jobs in ${place.name}, public sector`,
     description: `${plural(jobs.length, `open ${name.toLowerCase()} job`)} with public employers in ${place.name}, Ontario. Pay, closing dates and a direct link to each original posting.`,
     h1: `${name} jobs in ${place.name}`,
     intro: `${plural(jobs.length, 'open job')} in ${name.toLowerCase()} at ${plural(employersIn(jobs), 'public employer')} in ${place.name}.`,
@@ -173,7 +173,7 @@ export function categoryPage(model: Model, shell: Shell, categoryId: string): Bu
   return hub(model, shell, {
     path: `/categories/${categoryId}/`,
     title: `${name} jobs in Ontario’s public sector`,
-    description: `${plural(jobs.length, `open ${name.toLowerCase()} job`)} with public employers across southern Ontario — cities, regions, hospitals, colleges and agencies. Updated four times a day.`,
+    description: `${plural(jobs.length, `open ${name.toLowerCase()} job`)} with public employers across southern Ontario, from cities and regions to hospitals, colleges and agencies. Updated four times a day.`,
     h1: `${name} jobs`,
     intro: `${plural(jobs.length, 'open job')} in ${name.toLowerCase()} at ${plural(employersIn(jobs), 'public employer')} across southern Ontario.`,
     jobs,
@@ -181,7 +181,7 @@ export function categoryPage(model: Model, shell: Shell, categoryId: string): Bu
     searchHref: q({ cat: categoryId }),
     section: 'categories',
     indexable: jobs.length > 0 && categoryId !== 'other',
-    feedTitle: `${name} jobs — Publicly Hiring`,
+    feedTitle: `${name} jobs · Public Jobs`,
     sections: [side('Where the jobs are', places), side('Employers hiring', employers)],
   });
 }
@@ -202,7 +202,7 @@ export function sectorPage(model: Model, shell: Shell, sectorId: string): Built 
     trail: [{ name: 'Sectors', path: '/sectors/' }, { name: sector.name }],
     searchHref: q({ sector: sectorId }),
     indexable: jobs.length > 0,
-    feedTitle: `${sector.name} jobs — Publicly Hiring`,
+    feedTitle: `${sector.name} jobs · Public Jobs`,
     sections: [side('Employers', employers)],
   });
 }
@@ -251,7 +251,7 @@ ${jobs.length > 60 ? html`<details class="all-jobs" open><summary>All other open
       title: `${employer.name} jobs${jobs.length ? ` (${num(jobs.length)} open)` : ''}`,
       description: linkOnly
         ? `Where to find current job openings at ${employer.name} (${home.name}, Ontario).`
-        : `${plural(jobs.length, 'open job')} at ${employer.name} in ${home.name}, Ontario — pay, closing dates and a direct link to each original posting.`,
+        : `${plural(jobs.length, 'open job')} at ${employer.name} in ${home.name}, Ontario, with pay, closing dates and a direct link to each original posting.`,
       structured: [crumbs.ld],
       feed: jobs.length ? { path: `/feeds/employers/${employer.id}.xml`, title: `${employer.name} jobs` } : undefined,
     }, body),
@@ -270,7 +270,7 @@ export function specialPages(model: Model, shell: Shell): Built[] {
   return [
     listing(model, shell, {
       path: '/new/', h1: 'New this week', title: 'New public-sector jobs this week', jobs: fresh, searchHref: q({ days: '7' }), indexable: false,
-      description: 'Public-sector jobs in southern Ontario posted in the last seven days.', intro: `${plural(fresh.length, 'job')} posted in the last seven days.`, feedTitle: 'New public-sector jobs — Publicly Hiring',
+      description: 'Public-sector jobs in southern Ontario posted in the last seven days.', intro: `${plural(fresh.length, 'job')} posted in the last seven days.`, feedTitle: 'New public-sector jobs · Public Jobs',
     }),
     listing(model, shell, {
       path: '/closing-soon/', h1: 'Closing soon', title: 'Public-sector jobs closing soon', jobs: closing, searchHref: q({ sort: 'closing' }), indexable: false,
@@ -279,7 +279,7 @@ export function specialPages(model: Model, shell: Shell): Built[] {
     listing(model, shell, {
       path: '/students/', h1: 'Student, co-op and summer jobs', title: 'Student, co-op and summer jobs in Ontario’s public sector', jobs: students, searchHref: q({ student: '1' }), indexable: students.length > 0,
       description: `${plural(students.length, 'student, co-op, intern and summer job')} with cities, regions, hospitals, agencies and colleges across southern Ontario.`,
-      intro: `${plural(students.length, 'open posting')} for students: co-op terms, internships, summer and part-time student positions.`, feedTitle: 'Student and co-op jobs — Publicly Hiring',
+      intro: `${plural(students.length, 'open posting')} for students: co-op terms, internships, summer and part-time student positions.`, feedTitle: 'Student and co-op jobs · Public Jobs',
     }),
   ];
 }
@@ -307,7 +307,7 @@ ${model.sectors.map((sector) => {
   })}
 </div>
 </div>`;
-  return { path, indexable: true, html: page(model, shell, { path, section: 'employers', title: 'Public-sector employers in southern Ontario', description: `Browse ${num(model.employers.length)} public employers — municipalities, regions, hospitals, universities, colleges, agencies, police and utilities — and see who is hiring now.`, structured: [crumbs.ld] }, body) };
+  return { path, indexable: true, html: page(model, shell, { path, section: 'employers', title: 'Public-sector employers in southern Ontario', description: `Browse ${num(model.employers.length)} public employers in southern Ontario, from municipalities and regions to hospitals, universities, colleges, agencies, police and utilities, and see who is hiring now.`, structured: [crumbs.ld] }, body) };
 }
 
 export function locationsIndex(model: Model, shell: Shell): Built {
@@ -370,20 +370,25 @@ export function homePage(model: Model, shell: Shell): Built {
   for (const job of model.jobs) if (!job.bootstrap && job.firstSeen >= monthAgo) addedByDay[job.firstSeen] = (addedByDay[job.firstSeen] ?? 0) + 1;
   const body = html`<section class="hero">
 <div class="wrap">
-<h1>Public-sector jobs across southern Ontario</h1>
-<p class="lead">${num(model.jobs.length)} open jobs with cities, regions, hospitals, colleges, agencies and utilities — collected from employers’ own career sites, four times a day.</p>
+<p class="eyebrow">southern ontario · read 4 times a day</p>
+<h1>Public-sector jobs across southern Ontario, in one place.<span class="cursor" aria-hidden="true"></span></h1>
+<p class="lead">Cities, regions, hospitals, colleges, agencies and utilities, read straight from their own career sites. You still apply on the employer’s site, this just saves you checking a few hundred of them.</p>
 <form class="home-search" action="/jobs/" method="get" role="search">
 <label class="field grow"><span class="label">What</span><input type="search" name="q" placeholder="Job title or keyword" autocomplete="off"></label>
 <label class="field grow"><span class="label">Where</span><input type="text" name="where" list="places" placeholder="City, town or region" autocomplete="off"></label>
-<button class="btn btn-primary" type="submit">Search jobs</button>
+<button class="btn btn-primary" type="submit">Search jobs →</button>
 </form>
 ${placeOptions(model)}
+<ul class="stats">
+<li><a href="/jobs/"><b>${num(model.jobs.length)}</b><span>open postings</span></a></li>
+<li><a href="${q({ sector: 'gov' })}"><b>${num(gov)}</b><span>government only</span></a></li>
+<li><a href="/new/"><b>${num(fresh)}</b><span>new this week</span></a></li>
+<li><a href="/closing-soon/"><b>${num(closing)}</b><span>closing soon</span></a></li>
+</ul>
 <ul class="quick">
-<li><a href="${q({ sector: 'gov' })}">Government only <span class="count">${num(gov)}</span></a></li>
-<li><a href="/new/">New this week <span class="count">${num(fresh)}</span></a></li>
-<li><a href="/closing-soon/">Closing soon <span class="count">${num(closing)}</span></a></li>
-<li><a href="/students/">Students &amp; co-op <span class="count">${num(students)}</span></a></li>
-<li data-since data-added="${JSON.stringify(addedByDay)}" hidden><a href="/jobs/">New since your last visit <span class="count" data-since-count></span></a></li>
+<li><a href="/students/">students &amp; co-op <span class="count">${num(students)}</span></a></li>
+<li><a href="/employers/">${num(model.employers.length)} employers</a></li>
+<li data-since data-added="${JSON.stringify(addedByDay)}" hidden><a href="/jobs/">new since your last visit <span class="count" data-since-count></span></a></li>
 </ul>
 </div>
 </section>
@@ -399,22 +404,26 @@ ${placeOptions(model)}
 <h2>How it works</h2>
 <ul class="how-grid">
 <li><h3>Straight from the source</h3><p>Every posting comes from the employer’s own career site and links back to it. You apply there, not here.</p></li>
-<li><h3>Checked four times a day</h3><p>${num(collected)} career sites are read through the working day. Closed postings drop off; new ones show up within hours.</p></li>
-<li><h3>No account, no email</h3><p>Save jobs and searches in your browser. Nothing to sign up for, nothing tracked. Prefer a feed? <a href="/feeds/">There are RSS feeds</a>.</p></li>
+<li><h3>Read four times a day</h3><p>${num(collected)} career sites get read through the working day. Closed postings drop off and new ones show up within hours.</p></li>
+<li><h3>No account, no email</h3><p>Saved jobs and searches live in your browser, there is nothing to sign up for and nothing tracking you. If you like feeds, <a href="/feeds/">there are RSS feeds</a>.</p></li>
 </ul>
 <p class="muted small">Last updated ${torontoDateTime(model.lastRun)} (Toronto time). <a href="/sources/">See every source and its status</a>.</p>
 </section>
 </div>`;
   const structured = [
-    jsonLd({ '@context': 'https://schema.org', '@type': 'Organization', name: model.siteName, url: model.siteUrl + '/', logo: model.siteUrl + '/apple-touch-icon.png', description: 'Independent listing of public-sector jobs across southern Ontario, collected from employers’ own career sites.' }),
-    jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', name: model.siteName, url: model.siteUrl + '/' }),
+    jsonLd({
+      '@context': 'https://schema.org', '@type': 'WebSite', name: model.siteName, url: model.siteUrl + '/', inLanguage: 'en-CA',
+      description: 'Independent listing of public-sector jobs across southern Ontario, collected from employers’ own career sites.',
+      creator: { '@type': 'Person', '@id': `${model.owner.url}/#person`, name: model.owner.name, url: model.owner.url },
+      publisher: { '@id': `${model.owner.url}/#person` },
+    }),
   ];
   return {
     path: '/', indexable: true, lastmod: newest(model.jobs) || undefined,
     html: page(model, shell, {
-      path: '/', title: 'Publicly Hiring — public-sector jobs across southern Ontario',
+      path: '/', title: 'Public-sector jobs across southern Ontario · Public Jobs',
       description: `${num(model.jobs.length)} open public-sector jobs in southern Ontario: municipal, provincial, federal, hospital, college, police and utility postings, straight from employers’ career sites. Updated four times a day.`,
-      structured, feed: { path: '/feeds/all.xml', title: 'Publicly Hiring — newest jobs' },
+      structured, feed: { path: '/feeds/all.xml', title: 'Newest public-sector jobs · Public Jobs' },
     }, body),
   };
 }
@@ -489,7 +498,7 @@ export function savedPage(model: Model, shell: Shell, indexPath: string): Built 
   const path = '/saved/';
   const body = html`<div class="wrap prose-page" data-saved-page data-index="${indexPath}">
 <h1>Saved</h1>
-<p class="lead">Jobs and searches you save are kept in this browser only. Nothing is sent to us, so there is no account to make — and nothing to delete later.</p>
+<p class="lead">Jobs and searches you save stay in this browser. Nothing gets sent anywhere, so there is no account to make and nothing to delete later.</p>
 <section><div class="section-head"><h2>Saved jobs</h2><button class="btn btn-small" type="button" data-share-saved hidden>Copy a link to this list</button></div>
 <div data-saved-jobs><p class="empty">No saved jobs yet. Use the Save button on any posting.</p></div></section>
 <section><h2>Saved searches</h2>
@@ -500,7 +509,7 @@ export function savedPage(model: Model, shell: Shell, indexPath: string): Built 
   return { path, indexable: false, html: page(model, shell, { path, section: 'saved', noindex: true, scripts: ['client/saved.js'], title: 'Saved jobs and searches', description: 'Your saved jobs and searches, kept in this browser.' }, body) };
 }
 
-const SYSTEM_NAMES: Record<string, string> = { html: 'Web page', feed: 'RSS feed', 'link-only': '—' };
+const SYSTEM_NAMES: Record<string, string> = { html: 'Web page', feed: 'RSS feed', 'link-only': 'not collected' };
 
 export function sourcesPage(model: Model, shell: Shell): Built {
   const path = '/sources/';
@@ -516,14 +525,14 @@ export function sourcesPage(model: Model, shell: Shell): Built {
   const body = html`<div class="wrap prose-page">
 ${crumbs.nav}
 <h1>Sources and status</h1>
-<p class="lead">Every employer we know of, where its postings come from, and when we last read them. Last run: ${torontoDateTime(model.lastRun)} (Toronto time).</p>
-<p>${num(collected.length)} career sites are collected${failing ? html`; ${num(failing)} could not be reached on the last run and show their previous list` : ''}. ${num(model.employers.length - collected.length)} more are <b>link only</b>: their career systems ask automated tools to stay out, block them, or need a signed-in browser — so we send you there instead of copying from them.</p>
+<p class="lead">Every employer on the list, where its postings come from, and when its career site was last read. Last run: ${torontoDateTime(model.lastRun)} (Toronto time).</p>
+<p>${num(collected.length)} career sites are collected${failing ? html`. ${num(failing)} could not be reached on the last run and show their previous list` : ''}. ${num(model.employers.length - collected.length)} more are <b>link only</b>. Their career systems ask automated tools to stay out, block them, or need a signed-in browser, so this site sends you there instead of copying from them.</p>
 <label class="field filter-field"><span class="label">Find a source</span><input type="search" data-filter-list="#sources" placeholder="Type a name" autocomplete="off"></label>
 <div class="table-wrap"><table id="sources"><thead><tr><th>Employer</th><th>Sector</th><th>Status</th><th class="num">Open</th><th>Last read / note</th></tr></thead>
 <tbody>${model.employers.map(row)}</tbody></table></div>
 <p class="muted small">Missing an employer, or run a career site and want to send a feed instead? <a href="/about/#employers">Get in touch</a>.</p>
 </div>`;
-  return { path, indexable: true, html: page(model, shell, { path, title: 'Sources and status', description: `Where Publicly Hiring gets its postings: ${num(model.employers.length)} public employers in southern Ontario, the status of each source and when it was last read.`, structured: [crumbs.ld] }, body) };
+  return { path, indexable: true, html: page(model, shell, { path, title: 'Sources and status', description: `Where Public Jobs gets its postings: ${num(model.employers.length)} public employers in southern Ontario, the status of each source and when it was last read.`, structured: [crumbs.ld] }, body) };
 }
 
 export function feedsPage(model: Model, shell: Shell, feeds: { path: string; title: string }[]): Built {
@@ -536,80 +545,87 @@ export function feedsPage(model: Model, shell: Shell, feeds: { path: string; tit
 ${crumbs.nav}
 <h1>RSS feeds</h1>
 <p class="lead">Follow new postings in a feed reader, or pipe them into anything that understands RSS. Each feed carries the newest 40 postings for its page.</p>
-${['General', 'Regions', 'Categories', 'Sectors', 'Places', 'Employers'].filter((name) => groups.has(name)).map((name) => html`<section><h2>${name}</h2>${linkGrid(groups.get(name)!.map((feed) => ({ name: feed.title.replace(/ — Publicly Hiring$/, ''), path: feed.path })), 'inline-links')}</section>`)}
+${['General', 'Regions', 'Categories', 'Sectors', 'Places', 'Employers'].filter((name) => groups.has(name)).map((name) => html`<section><h2>${name}</h2>${linkGrid(groups.get(name)!.map((feed) => ({ name: feed.title.replace(/ · Public Jobs$/, ''), path: feed.path })), 'inline-links')}</section>`)}
 </div>`;
   return { path, indexable: false, html: page(model, shell, { path, noindex: true, title: 'RSS feeds', description: 'RSS feeds of new public-sector jobs by region, place, category, sector and employer.', structured: [crumbs.ld] }, body) };
 }
 
-export function aboutPage(model: Model, shell: Shell, contact: string): Built {
+export function aboutPage(model: Model, shell: Shell): Built {
   const path = '/about/';
-  const mail = html`<a href="mailto:${contact}">${contact}</a>`;
+  const contact = html`<a href="${model.contactUrl}">my contact page</a>`;
   const body = html`<div class="wrap prose-page prose">
-<h1>About Publicly Hiring</h1>
-<p class="lead">One place to see who in Ontario’s public sector is hiring — without checking a few hundred separate career sites.</p>
-<p>Publicly Hiring lists open jobs with public employers within about five hours’ drive of Toronto: from Windsor to Ottawa, and north to Sudbury and North Bay. That means municipalities, regions and counties; provincial and federal agencies; hospitals and public health units; universities and colleges; police services, transit agencies, utilities, libraries, conservation authorities and community housing.</p>
-<p><b>It is an independent project. It is not a government website and is not affiliated with, or endorsed by, any employer listed.</b></p>
+<p class="eyebrow">about</p>
+<h1>About Public Jobs</h1>
+<p class="lead">Public-sector jobs in Ontario are spread over a few hundred separate career sites, and none of them talk to each other. This puts them in one list.</p>
+<p>Public Jobs is a side project by <a href="${model.owner.url}/">${model.owner.name}</a> (that is me, the rest of my stuff is on meshrahman.com). It lists open jobs with public employers within about five hours’ drive of Toronto, from Windsor to Ottawa and up to Sudbury and North Bay. That covers cities, regions and counties, provincial and federal agencies, hospitals and public health units, universities and colleges, plus police, transit, utilities, libraries, conservation authorities and community housing.</p>
+<p><b>It is independent. It is not a government website, and no employer listed here runs it or endorses it.</b></p>
 <h2 id="how">How it works</h2>
 <ul>
-<li>Four times a day, a program reads each employer’s public career site and notes which postings are open.</li>
-<li>Each posting is tidied up (clear title, place, pay, closing date, category) so that everything can be searched the same way.</li>
-<li>Every posting links to the original. <b>You always apply on the employer’s own site</b>, and the employer’s posting is the final word on pay, dates and requirements.</li>
+<li>Four times a day a small program reads each employer’s public career site and notes which postings are open.</li>
+<li>Each posting gets tidied up (a clean title, the place, pay, closing date and a category) so everything can be searched the same way.</li>
+<li>Every posting links to the original. <b>You always apply on the employer’s own site</b>, and their posting is the final word on pay, dates and requirements.</li>
 <li>When a posting disappears from the employer’s site, it disappears from here within hours.</li>
 </ul>
 <p>The <a href="/sources/">sources page</a> shows every employer, where its postings come from and when it was last read.</p>
-<h2 id="bot">Our crawler</h2>
-<p>The program identifies itself as <code>PubliclyHiringBot</code>. It follows each site’s <code>robots.txt</code>, makes at most one request a second to any one site, reads only public job postings, and does not sign in, fill in forms or work around blocks. Where a career site says no, we list the employer with a link to its career page and nothing more.</p>
+<h2 id="bot">The crawler</h2>
+<p>The program calls itself <code>PublicJobsBot</code>. It follows each site’s <code>robots.txt</code>, makes at most one request a second to any one site, reads only public job postings, and never signs in, fills in forms or works around a block. Where a career site says no, the employer is listed with a link to its careers page and nothing else.</p>
 <h2 id="employers">For employers</h2>
-<p>Listing here is free and automatic. If you work for a listed employer and would like a posting corrected or removed, would like us to stop reading your site, or would rather send a feed of your postings, write to ${mail} and it will be handled promptly. If you are a public employer in southern Ontario and are missing, tell us where your postings live.</p>
+<p>Listing here is free and automatic. If you work for a listed employer and want a posting fixed or removed, want the crawler to stop reading your site, or would rather send a feed of your postings, reach me through ${contact} and I will sort it out quickly. If you are a public employer in southern Ontario and you are missing, tell me where your postings live.</p>
 <h2 id="corrections">Spotted a mistake?</h2>
-<p>Places, categories and pay are worked out by rules, and rules get things wrong. If something looks off, send the link to ${mail}.</p>
+<p>Places, categories and pay are worked out by rules, and rules get things wrong (early on it filed hospital security guards under police). If something looks off, send me the link through ${contact}.</p>
 <h2 id="data">Place names</h2>
-<p>Place data comes from <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Distances are straight-line distances between town centres, not driving distances.</p>
+<p>Place data comes from <a href="https://www.geonames.org/" rel="noopener">GeoNames</a> (CC BY 4.0). Distances are straight lines between town centres, not driving distances.</p>
 </div>`;
-  return { path, indexable: true, html: page(model, shell, { path, title: 'About', description: 'What Publicly Hiring is, where its job postings come from, how the crawler behaves, and how employers can get in touch.' }, body) };
+  return { path, indexable: true, html: page(model, shell, { path, title: 'About', description: 'What Public Jobs is, where its postings come from, how the crawler behaves, and how employers can get in touch.' }, body) };
 }
 
-export function privacyPage(model: Model, shell: Shell, contact: string): Built {
+export function privacyPage(model: Model, shell: Shell): Built {
   const path = '/privacy/';
   const body = html`<div class="wrap prose-page prose">
+<p class="eyebrow">privacy</p>
 <h1>Privacy</h1>
-<p class="lead">Short version: there are no accounts, no cookies, no advertising and no tracking scripts on this site.</p>
-<h2>What we collect</h2>
-<p>Nothing that identifies you. The site is a set of static pages. Like every website, the hosting provider keeps short-lived technical logs (such as IP address and the page requested) to deliver pages and stop abuse; we do not use them to profile visitors.</p>
+<p class="lead">Short version: no accounts, no cookies, no ads and no tracking scripts.</p>
+<h2>What I collect</h2>
+<p>Nothing that identifies you. The site is a set of static pages. Like every website, the hosting provider (Cloudflare) keeps short-lived technical logs, things like the IP address and the page asked for, to deliver pages and stop abuse. I do not use them to profile anyone.</p>
 <h2>Saved jobs and searches</h2>
-<p>When you save a job or a search, or when the site remembers your last visit to mark what is new, that information is stored in your own browser (local storage) and never leaves it. Clearing your browser’s site data removes it. A “copy a link to this list” link contains the saved postings in the link itself.</p>
+<p>When you save a job or a search, or when the site remembers your last visit to mark what is new, that is stored in your own browser (local storage) and never leaves it. Clearing your browser’s site data removes it. A “copy a link to this list” link carries the saved postings inside the link itself.</p>
 <h2>Location</h2>
-<p>“Use my location” asks your browser for your position only when you press it, uses it once to find the nearest town, and does not store or send it.</p>
+<p>“Use my location” asks your browser for your position only when you press it, uses it once to find the nearest town, and does not store or send it anywhere.</p>
 <h2>Links to employers</h2>
 <p>Applying takes you to the employer’s own website, which has its own privacy policy.</p>
 <h2>Contact</h2>
-<p>Questions: <a href="mailto:${contact}">${contact}</a>.</p>
+<p>Questions go through <a href="${model.contactUrl}">my contact page</a>.</p>
 </div>`;
-  return { path, indexable: true, html: page(model, shell, { path, title: 'Privacy', description: 'Publicly Hiring has no accounts, cookies, ads or tracking. Saved jobs stay in your browser.' }, body) };
+  return { path, indexable: true, html: page(model, shell, { path, title: 'Privacy', description: 'Public Jobs has no accounts, cookies, ads or tracking. Saved jobs stay in your browser.' }, body) };
 }
 
-export function termsPage(model: Model, shell: Shell, contact: string): Built {
+export function termsPage(model: Model, shell: Shell): Built {
   const path = '/terms/';
   const body = html`<div class="wrap prose-page prose">
+<p class="eyebrow">terms</p>
 <h1>Terms of use</h1>
 <p class="lead">Plain-language terms for using this site.</p>
 <ul>
-<li><b>Independent listing.</b> Publicly Hiring is not a government website and is not affiliated with any employer listed. Employer names are used only to say where a job is.</li>
-<li><b>The original posting governs.</b> Postings are collected automatically and summarised by rules. Details can be out of date or wrong. Always confirm pay, deadlines and requirements on the employer’s own posting before you rely on them.</li>
-<li><b>No applications here.</b> We never ask for a résumé, a fee or personal details. Anyone who does, claiming to be us, is not.</li>
-<li><b>Postings belong to the employers.</b> Posting text remains the property of the employer that wrote it and is shown here to help people find it, with a link to the source. Employers can ask for changes or removal at any time: <a href="mailto:${contact}">${contact}</a>.</li>
+<li><b>Independent listing.</b> Public Jobs is not a government website and is not connected to any employer listed. Employer names are only used to say where a job is.</li>
+<li><b>The original posting wins.</b> Postings are collected automatically and summarised by rules, so details can be out of date or wrong. Always check pay, deadlines and requirements on the employer’s own posting before you rely on them.</li>
+<li><b>No applications here.</b> This site never asks for a résumé, a fee or personal details. Anyone who does while claiming to be this site is not.</li>
+<li><b>Postings belong to the employers.</b> Posting text stays the property of the employer that wrote it. It is shown here to help people find it, with a link to the source. Employers can ask for changes or removal at any time through <a href="${model.contactUrl}">my contact page</a>.</li>
 <li><b>Fair use of the site.</b> Read it, link to it, use the feeds. Please do not hammer it with automated requests.</li>
-<li><b>No warranty.</b> The site is provided as is, without guarantees of accuracy or availability, and to the extent the law allows we are not liable for losses from relying on it.</li>
+<li><b>No warranty.</b> The site is provided as is, with no promise of accuracy or uptime, and as far as the law allows I am not liable for losses from relying on it.</li>
 </ul>
 </div>`;
-  return { path, indexable: true, html: page(model, shell, { path, title: 'Terms of use', description: 'Terms for using Publicly Hiring: an independent listing; the employer’s original posting always governs.' }, body) };
+  return { path, indexable: true, html: page(model, shell, { path, title: 'Terms of use', description: 'Terms for using Public Jobs, an independent listing. The employer’s original posting always wins.' }, body) };
 }
 
 export function notFoundPage(model: Model, shell: Shell): Built {
   const path = '/404.html';
+  // Colour bars like a station that signed off for the night, the same artifact as the meshrahman.com 404.
+  const bars = ['#9a9a9e', '#b0a44e', '#5fa8a4', '#6aa05f', '#a05f9a', '#a05f5f', '#5f6aa0'];
   const body = html`<div class="wrap prose-page" data-not-found>
-<h1 data-nf-title>Page not found</h1>
-<p class="lead" data-nf-text>That page does not exist. It may have been a job posting that has since closed.</p>
+${raw(`<svg class="bars signal-flicker" viewBox="0 0 280 56" width="280" height="56" aria-hidden="true" shape-rendering="crispEdges">${bars.map((color, i) => `<rect x="${i * 40}" y="0" width="40" height="56" fill="${color}"/>`).join('')}</svg>`)}
+<p class="eyebrow">404 · no signal</p>
+<h1 data-nf-title>This page is not here.</h1>
+<p class="lead" data-nf-text>It may have been a job posting that has since closed.</p>
 <p class="hub-actions"><a class="btn btn-primary" href="/jobs/">Search open jobs</a> <a class="btn" href="/employers/" data-nf-employer>Browse employers</a></p>
 </div>`;
   return { path, indexable: false, html: page(model, shell, { path, noindex: true, title: 'Page not found', description: 'Page not found.' }, body) };

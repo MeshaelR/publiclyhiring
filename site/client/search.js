@@ -67,7 +67,7 @@ function render(keepShown = false) {
   clearBtn.hidden = !any;
   saveBtn.hidden = !any;
   saveBtn.textContent = getSearches().some((item) => item.q === toParams({ ...state, since: '' }).toString()) ? 'Search saved' : 'Save this search';
-  document.title = `${label === 'All jobs' ? 'Search public-sector jobs' : label} | Publicly Hiring`;
+  document.title = `${label === 'All jobs' ? 'Search public-sector jobs' : label} · Public Jobs`;
   friendlyDates(results);
   paintSaved(results);
   closePane();

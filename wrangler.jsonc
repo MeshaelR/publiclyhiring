@@ -1,4 +1,4 @@
-// Cloudflare hosting: the built site in ./dist is served as static files (no server code).
+// Public Jobs on Cloudflare: the built site in ./dist is served as static files (no server code).
 {
   "name": "publiclyhiring",
   "compatibility_date": "2026-11-01",
@@ -7,6 +7,6 @@
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   }
-  // Once the domain is on your Cloudflare account, uncomment this so every publish keeps it attached:
-  // ,"routes": [{ "pattern": "publiclyhiring.ca", "custom_domain": true }]
+  // The custom domain (publicjobs.meshrahman.com) is attached once in the Cloudflare dashboard, not here:
+  // a routes entry would make every publish need a token that can edit the zone's routes.
 }

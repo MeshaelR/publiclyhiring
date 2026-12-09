@@ -1,10 +1,10 @@
 // Static site generator: reads ./data and sources/, writes the whole site to ./dist.
 //   node site/build.ts [--data data] [--out dist] [--today YYYY-MM-DD]
-// Environment: SITE_URL (default https://publiclyhiring.ca), CONTACT_EMAIL (default hello@publiclyhiring.ca).
+// Environment: SITE_URL (default https://publicjobs.meshrahman.com), CONTACT_URL (default the meshrahman.com contact page).
 // SITE_URL may include a path (https://name.github.io/publiclyhiring): every link in the site then starts with it.
 
 import { createHash } from 'node:crypto';
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
@@ -25,13 +25,12 @@ const option = (name: string, fallback: string) => {
 const started = Date.now();
 const outDir = resolve(option('out', 'dist'));
 const dataDir = resolve(option('data', 'data'));
-const siteUrl = (process.env.SITE_URL || 'https://publiclyhiring.ca').replace(/\/+$/, '');
+const siteUrl = (process.env.SITE_URL || 'https://publicjobs.meshrahman.com').replace(/\/+$/, '');
 /** Where the site sits under its address: '' at the root of a domain, '/publiclyhiring' on a GitHub Pages project site. */
 const base = new URL(siteUrl).pathname.replace(/\/+$/, '');
-const contact = process.env.CONTACT_EMAIL || 'hello@publiclyhiring.ca';
 const today = option('today', '');
 
-const model = loadModel({ dataDir, siteUrl, today: today || undefined });
+const model = loadModel({ dataDir, siteUrl, today: today || undefined, contactUrl: process.env.CONTACT_URL || undefined });
 
 rmSync(outDir, { recursive: true, force: true });
 mkdirSync(outDir, { recursive: true });
@@ -68,8 +67,8 @@ for (const [name, source] of assetFiles) write(`${shell.assets}/${name}`, readFi
 const staticDir = join(here, 'static');
 if (existsSync(staticDir)) {
   for (const name of readdirSync(staticDir)) {
-    cpSync(join(staticDir, name), join(outDir, name));
-    files++;
+    cpSync(join(staticDir, name), join(outDir, name), { recursive: true });
+    files += statSync(join(staticDir, name)).isDirectory() ? readdirSync(join(staticDir, name)).length : 1;
   }
 }
 
@@ -93,9 +92,9 @@ add(pages.locationsIndex(model, shell));
 add(pages.categoriesIndex(model, shell));
 add(pages.sectorsIndex(model, shell));
 add(pages.sourcesPage(model, shell));
-add(pages.aboutPage(model, shell, contact));
-add(pages.privacyPage(model, shell, contact));
-add(pages.termsPage(model, shell, contact));
+add(pages.aboutPage(model, shell));
+add(pages.privacyPage(model, shell));
+add(pages.termsPage(model, shell));
 add(pages.notFoundPage(model, shell));
 
 for (const employer of model.employers) add(pages.employerPage(model, shell, employer));
@@ -127,8 +126,8 @@ for (const job of model.jobs) {
 
 // -------------------------------------------------------------------------------------------- feeds
 
-const feeds: { path: string; title: string }[] = [{ path: '/feeds/all.xml', title: 'Publicly Hiring — newest jobs' }];
-write('/feeds/all.xml', rss(model, { path: '/feeds/all.xml', title: 'Publicly Hiring — newest jobs', jobs: model.jobs.filter((job) => job.dateKnown).slice(0, 40) }, '/'));
+const feeds: { path: string; title: string }[] = [{ path: '/feeds/all.xml', title: 'Newest public-sector jobs · Public Jobs' }];
+write('/feeds/all.xml', rss(model, { path: '/feeds/all.xml', title: 'Newest public-sector jobs · Public Jobs', jobs: model.jobs.filter((job) => job.dateKnown).slice(0, 40) }, '/'));
 for (const page of built) {
   if (!page.feed) continue;
   write(page.feed.path, rss(model, page.feed, page.path));
@@ -143,6 +142,21 @@ for (const page of built) write(page.path, page.html);
 const pageEntries = built.filter((page) => page.indexable).map((page) => ({ path: page.path, lastmod: page.lastmod }));
 for (const [path, content] of sitemaps(model, pageEntries, jobEntries)) write(path, content);
 write('/robots.txt', robotsTxt(model));
+// A small public summary for other sites to show a live count (the Public Jobs card on meshrahman.com reads it).
+// _headers lets any site fetch it from the browser. `site` lets the publish job recognise this site at an address.
+const weekAgo = new Date(Date.parse(model.today + 'T00:00:00Z') - 7 * 86400000).toISOString().slice(0, 10);
+write('/summary.json', JSON.stringify({
+  site: 'public-jobs',
+  name: model.siteName,
+  url: model.siteUrl + '/',
+  openJobs: model.jobs.length,
+  employersHiring: model.byEmployer.size,
+  sourcesRead: model.employers.filter((employer) => employer.adapter !== 'link-only').length,
+  newThisWeek: model.jobs.filter((job) => job.dateKnown && job.date >= weekAgo).length,
+  closingSoon: model.jobs.filter((job) => job.closingSoon).length,
+  government: model.jobs.filter((job) => model.sectors.find((sector) => sector.id === job.employer.sector)?.gov).length,
+  updated: model.lastRun ? new Date(model.lastRun).toISOString() : null,
+}, null, 1) + '\n');
 write('/_headers', headersFile());
 write('/site.webmanifest', webManifest(model));
 
