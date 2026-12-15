@@ -1,1 +1,3 @@
-{"employerId":"oshawa-power","jobs":[]}
+{"employerId":"oshawa-power","jobs":[
+{"key":"buyer-jobsbuyer","employerId":"oshawa-power","sourceId":"jobs/buyer","localId":"jobsbuyer","slug":"buyer","url":"https://www.oshawapower.ca/jobs/buyer/","title":"BUYER","titleRaw":"BUYER","placeId":"oshawa","placeRaw":"","workMode":null,"types":[],"student":false,"french":false,"salary":null,"category":"finance","reqId":null,"postedAt":null,"firstSeen":"2026-12-15","closesAt":null,"excerpt":"","descHash":null,"descLen":0,"checked":"2026-12-15"}
+]}
