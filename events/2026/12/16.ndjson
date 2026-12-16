@@ -451,3 +451,345 @@
 {"type":"closed","date":"2026-12-16","key":"skate-patrol-7f57f900c6","employerId":"township-of-scugog","title":"Skate Patrol"}
 {"type":"closed","date":"2026-12-16","key":"special-events-student-7ef44baa47","employerId":"township-of-scugog","title":"Special Events Student"}
 {"type":"opened","date":"2026-12-16","key":"driver-porter-bb69591c0f","employerId":"vaughan-public-libraries","title":"Driver/Porter"}
+{"type":"closed","date":"2026-12-16","key":"director-strategic-projects-5457602008","employerId":"canada-infrastructure-bank","title":"Director, Strategic Projects"}
+{"type":"opened","date":"2026-12-16","key":"letter-carrier-delivery-agent-oshawa-609039817","employerId":"canada-post","title":"Letter Carrier - Delivery Agent - Oshawa"}
+{"type":"opened","date":"2026-12-16","key":"rural-and-suburban-mail-carrier-on-call-relief-607963717","employerId":"canada-post","title":"Rural and Suburban Mail Carrier, On-call Relief"}
+{"type":"opened","date":"2026-12-16","key":"letter-carrier-delivery-agent-west-608032117","employerId":"canada-post","title":"Letter Carrier - Delivery Agent - West"}
+{"type":"opened","date":"2026-12-16","key":"officer-purchasing-608940217","employerId":"canada-post","title":"Officer, Purchasing"}
+{"type":"closed","date":"2026-12-16","key":"summer-student-policy-and-research-600715","employerId":"city-of-markham","title":"Summer Student – Policy and Research"}
+{"type":"closed","date":"2026-12-16","key":"occupational-therapist-extensive-needs-services-7230477","employerId":"holland-bloorview","title":"Occupational Therapist, Extensive Needs Services"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-000000053017","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-000000054468","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"opened","date":"2026-12-16","key":"endo-aide-000000054631","employerId":"lakeridge-health","title":"Endo Aide"}
+{"type":"opened","date":"2026-12-16","key":"registered-practical-nurse-000000054784","employerId":"lakeridge-health","title":"Registered Practical Nurse"}
+{"type":"opened","date":"2026-12-16","key":"personal-support-worker-000000054786","employerId":"lakeridge-health","title":"Personal Support Worker"}
+{"type":"closed","date":"2026-12-16","key":"child-and-youth-worker-000000054789","employerId":"lakeridge-health","title":"Child and Youth Worker"}
+{"type":"closed","date":"2026-12-16","key":"child-and-youth-worker-000000054790","employerId":"lakeridge-health","title":"Child and Youth Worker"}
+{"type":"closed","date":"2026-12-16","key":"pharmacy-tech-000000054782","employerId":"lakeridge-health","title":"Pharmacy Tech"}
+{"type":"closed","date":"2026-12-16","key":"pharmacy-tech-000000054783","employerId":"lakeridge-health","title":"Pharmacy Tech"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-000000054554","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-000000054566","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-000000054571","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-000000054590","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-000000054803","employerId":"lakeridge-health","title":"Registered Practical Nurse"}
+{"type":"opened","date":"2026-12-16","key":"facility-maintenance-operator-ii-cms-parks-south-3082","employerId":"city-of-kawartha-lakes","title":"Facility Maintenance Operator II, CMS (Parks South)"}
+{"type":"opened","date":"2026-12-16","key":"facility-maintenance-operator-ii-cms-parks-north-3110","employerId":"city-of-kawartha-lakes","title":"Facility Maintenance Operator II, CMS (Parks North)"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-icu-pt-2026-8176-8176","employerId":"cambridge-memorial-hospital","title":"Registered Nurse, ICU PT 2026-8176"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-pacu-ft-2026-8174-8174","employerId":"cambridge-memorial-hospital","title":"Registered Nurse, PACU FT 2026-8174"}
+{"type":"opened","date":"2026-12-16","key":"registered-practical-nurse-surgical-day-care-cas-2026-8140-8140","employerId":"cambridge-memorial-hospital","title":"Registered Practical Nurse, Surgical Day Care CAS 2026-8140"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-icu-pt-2026-7547","employerId":"cambridge-memorial-hospital","title":"Registered Nurse, ICU PT 2026-7547"}
+{"type":"closed","date":"2026-12-16","key":"shift-administrator-pt-2026-7383","employerId":"cambridge-memorial-hospital","title":"Shift Administrator PT 2026-7383"}
+{"type":"closed","date":"2026-12-16","key":"staff-scheduler-short-call-ptc-2026-7316","employerId":"cambridge-memorial-hospital","title":"Staff Scheduler-Short Call PTC 2026-7316"}
+{"type":"opened","date":"2026-12-16","key":"after-hours-site-administrator-professional-practice-office-2058","employerId":"camh","title":"After Hours Site Administrator - Professional Practice Office"}
+{"type":"opened","date":"2026-12-16","key":"responder-bilingual-988-hub-2177","employerId":"camh","title":"Responder (Bilingual) - 988 Hub"}
+{"type":"opened","date":"2026-12-16","key":"case-worker-psychosis-coordinated-care-2212","employerId":"camh","title":"Case Worker - Psychosis Coordinated Care"}
+{"type":"opened","date":"2026-12-16","key":"department-secretary-mood-and-anxiety-ambulatory-service-2218","employerId":"camh","title":"Department Secretary - Mood and Anxiety Ambulatory Service (MAAS)"}
+{"type":"opened","date":"2026-12-16","key":"administrative-secretary-downtown-west-fact-2299","employerId":"camh","title":"Administrative Secretary - Downtown West FACT"}
+{"type":"opened","date":"2026-12-16","key":"communications-coordinator-editor-patient-and-family-2350","employerId":"camh","title":"Communications Coordinator (Editor) - Patient & Family Education"}
+{"type":"closed","date":"2026-12-16","key":"310t-truck-and-coach-technician-licensed-apprentice-4786","employerId":"city-of-guelph","title":"310T Truck and Coach Technician (Licensed/Apprentice)"}
+{"type":"closed","date":"2026-12-16","key":"facility-booking-assistant-part-time-4886","employerId":"city-of-guelph","title":"Facility Booking Assistant (Part-time)"}
+{"type":"opened","date":"2026-12-16","key":"medical-laboratory-technologist-3743990017478856","employerId":"halton-healthcare","title":"Medical Laboratory Technologist"}
+{"type":"closed","date":"2026-12-16","key":"health-informaticist-his-3743990017230396","employerId":"halton-healthcare","title":"Health Informaticist - HIS"}
+{"type":"closed","date":"2026-12-16","key":"health-records-clerk-3743990017316646","employerId":"halton-healthcare","title":"Health Records Clerk"}
+{"type":"closed","date":"2026-12-16","key":"helper-3743990017316198","employerId":"halton-healthcare","title":"Helper"}
+{"type":"closed","date":"2026-12-16","key":"pharmacist-oncology-3743990017323306","employerId":"halton-healthcare","title":"Pharmacist - Oncology"}
+{"type":"closed","date":"2026-12-16","key":"registered-dietitian-3743990017316906","employerId":"halton-healthcare","title":"Registered Dietitian"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-3743990017311516","employerId":"halton-healthcare","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-3743990017311556","employerId":"halton-healthcare","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-3743990017311672","employerId":"halton-healthcare","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-critical-care-sponsorship-3743990017381336","employerId":"halton-healthcare","title":"Registered Nurse - Critical Care Sponsorship"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-maternal-newborn-3743990017312986","employerId":"halton-healthcare","title":"Registered Nurse - Maternal Newborn"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-maternal-newborn-3743990017313176","employerId":"halton-healthcare","title":"Registered Nurse - Maternal Newborn"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-paediatrics-3743990017313776","employerId":"halton-healthcare","title":"Registered Nurse - Paediatrics"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-paediatrics-3743990017313866","employerId":"halton-healthcare","title":"Registered Nurse - Paediatrics"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-3743990017311696","employerId":"halton-healthcare","title":"Registered Practical Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-3743990017311796","employerId":"halton-healthcare","title":"Registered Practical Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-hemodialysis-3743990017313366","employerId":"halton-healthcare","title":"Registered Practical Nurse - Hemodialysis"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-maternal-newborn-3743990017312836","employerId":"halton-healthcare","title":"Registered Practical Nurse - Maternal Newborn"}
+{"type":"closed","date":"2026-12-16","key":"social-worker-inpatient-mental-health-3743990017313486","employerId":"halton-healthcare","title":"Social Worker - Inpatient Mental Health"}
+{"type":"closed","date":"2026-12-16","key":"unit-clerk-3743990017313626","employerId":"halton-healthcare","title":"Unit Clerk"}
+{"type":"opened","date":"2026-12-16","key":"associate-director-ai-engineering-jr8614","employerId":"omers","title":"Associate Director, AI Engineering"}
+{"type":"closed","date":"2026-12-16","key":"director-legal-and-compliance-jr8025","employerId":"omers","title":"Director, Legal and Compliance"}
+{"type":"opened","date":"2026-12-16","key":"data-analyst-reliability-118035","employerId":"metrolinx","title":"Data Analyst, Reliability"}
+{"type":"opened","date":"2026-12-16","key":"executive-assistant-integrated-delivery-118070","employerId":"metrolinx","title":"Executive Assistant (Integrated Delivery)"}
+{"type":"closed","date":"2026-12-16","key":"asset-specialist-117939","employerId":"metrolinx","title":"Asset Specialist"}
+{"type":"closed","date":"2026-12-16","key":"manager-contract-management-117794","employerId":"metrolinx","title":"Manager, Contract Management"}
+{"type":"opened","date":"2026-12-16","key":"nurse-practitioner-tft-000000041341","employerId":"niagara-health","title":"Nurse Practitioner, TFT"}
+{"type":"opened","date":"2026-12-16","key":"nurse-practitioner-tft-000000040681","employerId":"niagara-health","title":"Nurse Practitioner, TFT"}
+{"type":"opened","date":"2026-12-16","key":"ward-clerk-cpt-000000042247","employerId":"niagara-health","title":"Ward Clerk, Cpt"}
+{"type":"opened","date":"2026-12-16","key":"health-records-technician-roi-cpt-000000041874","employerId":"niagara-health","title":"Health Records Technician (Roi), Cpt"}
+{"type":"opened","date":"2026-12-16","key":"pharmacy-technician-cpt-000000042259","employerId":"niagara-health","title":"Pharmacy Technician, Cpt"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-rptb-000000042140","employerId":"niagara-health","title":"Registered Nurse, Rptb"}
+{"type":"closed","date":"2026-12-16","key":"occupational-health-and-safety-assistant-ft-000000042171","employerId":"niagara-health","title":"Occupational Health & Safety Assistant, FT"}
+{"type":"closed","date":"2026-12-16","key":"pharmacy-technician-127712","employerId":"hamilton-health-sciences","title":"Pharmacy Technician"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-128076","employerId":"hamilton-health-sciences","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-128154","employerId":"hamilton-health-sciences","title":"Registered Nurse"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-128057","employerId":"hamilton-health-sciences","title":"Registered Practical Nurse"}
+{"type":"opened","date":"2026-12-16","key":"ultrasound-technologist-diagnostic-imaging-rpt-302533","employerId":"guelph-general-hospital","title":"Ultrasound Technologist, Diagnostic Imaging, RPT"}
+{"type":"closed","date":"2026-12-16","key":"nurse-practitioner-np-hospitalist-support-299700","employerId":"guelph-general-hospital","title":"Nurse Practitioner (NP) - Hospitalist Support"}
+{"type":"closed","date":"2026-12-16","key":"payroll-administrator-301835","employerId":"guelph-general-hospital","title":"Payroll Administrator"}
+{"type":"closed","date":"2026-12-16","key":"power-plant-engineer-facilities-301865","employerId":"guelph-general-hospital","title":"Power Plant Engineer, Facilities"}
+{"type":"closed","date":"2026-12-16","key":"rn-family-birthing-unit-rpt-301856","employerId":"guelph-general-hospital","title":"RN, Family Birthing Unit, RPT"}
+{"type":"closed","date":"2026-12-16","key":"ultrasound-technologist-diagnostic-imaging-casual-299634","employerId":"guelph-general-hospital","title":"Ultrasound Technologist, Diagnostic Imaging, Casual"}
+{"type":"opened","date":"2026-12-16","key":"medical-radiation-technologist-j09260186","employerId":"bluewater-health","title":"Medical Radiation Technologist"}
+{"type":"opened","date":"2026-12-16","key":"patient-flow-coordinator-j12260100","employerId":"bluewater-health","title":"Patient Flow Coordinator"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-emergency-j12260107","employerId":"bluewater-health","title":"Registered Nurse - Emergency"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-emergency-ceeh-j12260108","employerId":"bluewater-health","title":"Registered Nurse - Emergency - CEEH"}
+{"type":"opened","date":"2026-12-16","key":"seasonal-horticulture-959161","employerId":"city-of-sarnia","title":"Seasonal - Horticulture"}
+{"type":"opened","date":"2026-12-16","key":"seasonal-forestry-959160","employerId":"city-of-sarnia","title":"Seasonal - Forestry"}
+{"type":"opened","date":"2026-12-16","key":"seasonal-parks-maintenance-959159","employerId":"city-of-sarnia","title":"Seasonal - Parks Maintenance"}
+{"type":"opened","date":"2026-12-16","key":"seasonal-sports-fields-959156","employerId":"city-of-sarnia","title":"Seasonal - Sports Fields"}
+{"type":"opened","date":"2026-12-16","key":"clinical-biochemist-division-of-biochemistry-full-time-jr86641","employerId":"cheo","title":"Clinical Biochemist, Division Of Biochemistry - Full-Time Academic Position"}
+{"type":"opened","date":"2026-12-16","key":"orthopaedic-technician-ambulatory-care-temporary-full-time-jr8657","employerId":"cheo","title":"Orthopaedic Technician, Ambulatory Care - Temporary Full-Time (1.0) (until June,2027)"}
+{"type":"closed","date":"2026-12-16","key":"behaviour-therapist-neurodevelopmental-health-temporary-jr8578","employerId":"cheo","title":"Behaviour Therapist, Neurodevelopmental Health – Temporary Full-Time (1.0) (Until January 2028)"}
+{"type":"closed","date":"2026-12-16","key":"patient-service-clerk-ambulatory-care-initial-assignment-jr8573","employerId":"cheo","title":"Patient Service Clerk, Ambulatory Care (initial assignment Gastroenterology Clinic) - Temporary Full-Time (1.0) (until December 2027)"}
+{"type":"opened","date":"2026-12-16","key":"registered-kinesiologist-744000167507221","employerId":"university-health-network","title":"Registered Kinesiologist"}
+{"type":"opened","date":"2026-12-16","key":"radiopharmacy-technician-744000167502819","employerId":"university-health-network","title":"Radiopharmacy Technician"}
+{"type":"opened","date":"2026-12-16","key":"operation-manager-744000167481674","employerId":"university-health-network","title":"Operation Manager"}
+{"type":"opened","date":"2026-12-16","key":"respiratory-therapist-744000167423687","employerId":"university-health-network","title":"Respiratory Therapist"}
+{"type":"opened","date":"2026-12-16","key":"occupational-therapist-rehabilitation-pain-service-744000167424798","employerId":"university-health-network","title":"Occupational Therapist, Rehabilitation Pain Service"}
+{"type":"closed","date":"2026-12-16","key":"administrative-support-744000166469189","employerId":"university-health-network","title":"Administrative Support"}
+{"type":"closed","date":"2026-12-16","key":"medical-laboratory-technician-744000163511330","employerId":"university-health-network","title":"Medical Laboratory Technician"}
+{"type":"closed","date":"2026-12-16","key":"clinical-nurse-specialist-mental-health-sse-app-d-37707","employerId":"humber-polytechnic","title":"Clinical Nurse Specialist, Mental Health - SSE - App D"}
+{"type":"closed","date":"2026-12-16","key":"right-of-way-approvals-and-compliance-coordinator-c1368-608542617","employerId":"city-of-london","title":"Right-of-Way Approvals & Compliance Coordinator-C1368"}
+{"type":"opened","date":"2026-12-16","key":"pathologist-s-assistant-full-time-met-302554","employerId":"windsor-regional-hospital","title":"Pathologist's Assistant - Full Time - MET"}
+{"type":"opened","date":"2026-12-16","key":"project-manager-icat-redevelopment-full-time-302499","employerId":"windsor-regional-hospital","title":"Project Manager, ICAT - Redevelopment (Full Time)"}
+{"type":"opened","date":"2026-12-16","key":"pathologist-s-assistant-temporary-part-time-met-302555","employerId":"windsor-regional-hospital","title":"Pathologist's Assistant - Temporary Part Time - MET"}
+{"type":"opened","date":"2026-12-16","key":"pathology-clerk-302556","employerId":"windsor-regional-hospital","title":"Pathology Clerk"}
+{"type":"closed","date":"2026-12-16","key":"help-desk-analyst-information-technology-temporary-full-time-lupjlgjnwl","employerId":"county-of-essex","title":"Help Desk Analyst, Information Technology"}
+{"type":"opened","date":"2026-12-16","key":"registered-technologist-ct-and-x-ray-peel-memorial-centre-744000167476349","employerId":"william-osler-health-system","title":"Registered Technologist - CT & X-Ray - Peel Memorial Centre"}
+{"type":"opened","date":"2026-12-16","key":"clinical-services-manager-critical-care-unit-744000167437849","employerId":"william-osler-health-system","title":"Clinical Services Manager - Critical Care Unit"}
+{"type":"opened","date":"2026-12-16","key":"registered-technologist-general-x-ray-744000167470059","employerId":"william-osler-health-system","title":"Registered Technologist - General X-Ray"}
+{"type":"opened","date":"2026-12-16","key":"registered-technologist-x-ray-744000167464316","employerId":"william-osler-health-system","title":"Registered Technologist - X-Ray"}
+{"type":"opened","date":"2026-12-16","key":"registered-technologist-general-x-ray-radiology-744000167466570","employerId":"william-osler-health-system","title":"Registered Technologist - General X-Ray Radiology"}
+{"type":"opened","date":"2026-12-16","key":"registered-technologist-x-ray-744000167462684","employerId":"william-osler-health-system","title":"Registered Technologist - X-Ray"}
+{"type":"opened","date":"2026-12-16","key":"registered-technologist-x-ray-744000167464453","employerId":"william-osler-health-system","title":"Registered Technologist - X-Ray"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-brampton-critical-care-neonatal-intensive-744000166003589","employerId":"william-osler-health-system","title":"Registered Nurse - Brampton - Critical Care Neonatal Intensive Care Unit"}
+{"type":"opened","date":"2026-12-16","key":"case-manager-community-concurrent-disorders-program-full-9407","employerId":"trillium-health-partners","title":"Case Manager - Community Concurrent Disorders Program (Full-Time)"}
+{"type":"opened","date":"2026-12-16","key":"pharmacy-technician-temporary-full-time-m-pharmacy-9506","employerId":"trillium-health-partners","title":"Pharmacy Technician| Temporary Full-Time -M Pharmacy"}
+{"type":"opened","date":"2026-12-16","key":"pharmacy-technician-full-time-m-pharmacy-9505","employerId":"trillium-health-partners","title":"Pharmacy Technician| Full-Time -M Pharmacy"}
+{"type":"opened","date":"2026-12-16","key":"pharmacy-technician-full-time-m-pharmacy-9529","employerId":"trillium-health-partners","title":"Pharmacy Technician| Full-Time -M Pharmacy"}
+{"type":"opened","date":"2026-12-16","key":"applications-analyst-full-time-cvh-it-applications-9584","employerId":"trillium-health-partners","title":"Applications Analyst | Full-Time -CVH IT Applications"}
+{"type":"opened","date":"2026-12-16","key":"pharmacy-technician-temporary-full-time-cvh-pharmacy-9614","employerId":"trillium-health-partners","title":"Pharmacy Technician| Temporary Full-Time- -CVH Pharmacy"}
+{"type":"opened","date":"2026-12-16","key":"consultant-epic-connect-9624","employerId":"trillium-health-partners","title":"Consultant- Epic Connect"}
+{"type":"opened","date":"2026-12-16","key":"discharge-planner-full-time-cvh-social-work-9657","employerId":"trillium-health-partners","title":"Discharge Planner - (Full Time) CVH Social Work"}
+{"type":"closed","date":"2026-12-16","key":"clinical-resource-clinician-full-time-cvh-1b-medicine-9351","employerId":"trillium-health-partners","title":"Clinical Resource Clinician | Full time | CVH | 1B Medicine"}
+{"type":"closed","date":"2026-12-16","key":"cook-assistant-temporary-full-time-cvh-patient-food-services-9368","employerId":"trillium-health-partners","title":"Cook Assistant (Temporary Full Time)-CVH Patient Food Services"}
+{"type":"closed","date":"2026-12-16","key":"hospitality-associate-m-h-a-9447","employerId":"trillium-health-partners","title":"Hospitality Associate -M H.A."}
+{"type":"closed","date":"2026-12-16","key":"hospitality-associate-m-h-a-9448","employerId":"trillium-health-partners","title":"Hospitality Associate -M H.A."}
+{"type":"closed","date":"2026-12-16","key":"hospitality-associate-m-h-a-9450","employerId":"trillium-health-partners","title":"Hospitality Associate-M H.A."}
+{"type":"closed","date":"2026-12-16","key":"hospitality-associate-m-h-a-9572","employerId":"trillium-health-partners","title":"Hospitality Associate-M H.A."}
+{"type":"closed","date":"2026-12-16","key":"hospitality-associate-m-h-a-9573","employerId":"trillium-health-partners","title":"Hospitality Associate-M H.A."}
+{"type":"closed","date":"2026-12-16","key":"hospitality-associate-m-h-a-9575","employerId":"trillium-health-partners","title":"Hospitality Associate-M H.A."}
+{"type":"closed","date":"2026-12-16","key":"nursing-coordinator-full-time-q-wsib-admin-9570","employerId":"trillium-health-partners","title":"Nursing Coordinator (Full Time)-Q WSIB Admin"}
+{"type":"closed","date":"2026-12-16","key":"patient-care-assistant-m-pca-9442","employerId":"trillium-health-partners","title":"Patient Care Assistant-M PCA"}
+{"type":"closed","date":"2026-12-16","key":"patient-care-assistant-m-pca-9444","employerId":"trillium-health-partners","title":"Patient Care Assistant-M PCA"}
+{"type":"closed","date":"2026-12-16","key":"patient-care-assistant-m-pca-9445","employerId":"trillium-health-partners","title":"Patient Care Assistant-M PCA"}
+{"type":"closed","date":"2026-12-16","key":"patient-care-assistant-m-pca-9446","employerId":"trillium-health-partners","title":"Patient Care Assistant-M PCA"}
+{"type":"closed","date":"2026-12-16","key":"patient-care-assistant-m-pca-9574","employerId":"trillium-health-partners","title":"Patient Care Assistant-M PCA"}
+{"type":"closed","date":"2026-12-16","key":"patient-service-representative-cvh-patient-srv-rep-9551","employerId":"trillium-health-partners","title":"Patient Service Representative -CVH Patient Srv Rep"}
+{"type":"closed","date":"2026-12-16","key":"perioperative-attendant-full-time-cvh-operating-room-9395","employerId":"trillium-health-partners","title":"Perioperative Attendant| Full-Time -CVH Operating Room"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-casual-cvh-endoscopy-clinic-9310","employerId":"trillium-health-partners","title":"Registered Nurse -(Casual) CVH Endoscopy Clinic"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-full-time-cvh-ip-oncology-9355","employerId":"trillium-health-partners","title":"Registered Nurse | Full time | CVH | IP Oncology"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-full-time-cvh-operating-room-9397","employerId":"trillium-health-partners","title":"Registered Nurse| Full-Time-CVH Operating Room"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-full-time-cvh-operating-room-9399","employerId":"trillium-health-partners","title":"Registered Nurse| Full-Time -CVH Operating Room"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-part-time-cvh-nicu-9495","employerId":"trillium-health-partners","title":"Registered Nurse | Part time CVH | NICU"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-part-time-mh-cardiac-short-stay-9509","employerId":"trillium-health-partners","title":"Registered Nurse - (Part-Time) MH Cardiac Short Stay"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-temp-full-time-cvh-birthing-suite-9482","employerId":"trillium-health-partners","title":"Registered Nurse | Temp Full time | CVH | Birthing Suite"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-temporary-full-time-cvh-operating-room-9398","employerId":"trillium-health-partners","title":"Registered Nurse| Temporary-Full-time -CVH Operating Room"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-temporary-part-time-cvh-nicu-9494","employerId":"trillium-health-partners","title":"Registered Nurse | Temporary Part time | CVH | NICU"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-gb-mental-health-temporary-full-9153","employerId":"trillium-health-partners","title":"Registered Practical Nurse - GB Mental Health (Temporary Full-Time)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-m-4c-medicine-9499","employerId":"trillium-health-partners","title":"Registered Practical Nurse -M 4C Medicine"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-part-time-m-6j-medicine-9539","employerId":"trillium-health-partners","title":"Registered Practical Nurse (Part Time) -M 6J Medicine"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-part-time-mh-2j-cardiovascular-9517","employerId":"trillium-health-partners","title":"Registered Practical Nurse - (Part-Time) MH 2J Cardiovascular Unit (CVU)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-q-urgent-care-centre-temporary-9455","employerId":"trillium-health-partners","title":"Registered Practical Nurse - Q Urgent Care Centre (Temporary Full-Time)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-temporary-part-time-m-4c-medicine-9500","employerId":"trillium-health-partners","title":"Registered Practical Nurse (Temporary Part Time) -M 4C Medicine"}
+{"type":"closed","date":"2026-12-16","key":"part-time-head-coach-esports-contract-7550","employerId":"conestoga-college","title":"Part-Time Head Coach, Esports (Contract)"}
+{"type":"closed","date":"2026-12-16","key":"part-time-technologist-hvac-contract-7554","employerId":"conestoga-college","title":"Part-Time Technologist, HVAC (Contract)"}
+{"type":"closed","date":"2026-12-16","key":"part-time-youth-development-program-educator-7556","employerId":"conestoga-college","title":"Part-Time Youth Development Program Educator"}
+{"type":"closed","date":"2026-12-16","key":"program-manager-community-services-7553","employerId":"conestoga-college","title":"Program Manager, Community Services"}
+{"type":"opened","date":"2026-12-16","key":"physics-laboratory-coordinator-substitute-4634","employerId":"university-of-windsor","title":"Physics Laboratory Coordinator (substitute)"}
+{"type":"opened","date":"2026-12-16","key":"social-worker-j12260201","employerId":"brant-community-healthcare-system","title":"Social Worker"}
+{"type":"opened","date":"2026-12-16","key":"registered-practical-nurse-operating-room-j11260373","employerId":"brant-community-healthcare-system","title":"Registered Practical Nurse - Operating Room"}
+{"type":"opened","date":"2026-12-16","key":"registered-dietitian-oncology-j12260203","employerId":"brant-community-healthcare-system","title":"Registered Dietitian - Oncology"}
+{"type":"closed","date":"2026-12-16","key":"hiring-event-j12260005","employerId":"brant-community-healthcare-system","title":"Hiring Event"}
+{"type":"closed","date":"2026-12-16","key":"peer-support-specialist-mental-health-early-intervention-j12260019","employerId":"brant-community-healthcare-system","title":"Peer Support Specialist - Mental Health Early Intervention"}
+{"type":"closed","date":"2026-12-16","key":"pharmacist-pharmacist-intern-j11260286","employerId":"brant-community-healthcare-system","title":"Pharmacist/Pharmacist Intern"}
+{"type":"closed","date":"2026-12-16","key":"curriculum-specialist-indigenous-learning-3861","employerId":"ocad-university","title":"Curriculum Specialist, Indigenous Learning"}
+{"type":"closed","date":"2026-12-16","key":"library-technician-circulation-and-access-services-3935","employerId":"ocad-university","title":"Library Technician, Circulation & Access Services"}
+{"type":"opened","date":"2026-12-16","key":"building-technical-clerk-1291870747","employerId":"city-of-ottawa","title":"Building Technical Clerk"}
+{"type":"opened","date":"2026-12-16","key":"administrator-corporate-radio-system-1291872047","employerId":"city-of-ottawa","title":"Administrator, Corporate Radio System"}
+{"type":"closed","date":"2026-12-16","key":"medical-laboratory-technologist-cvh-core-lab-20092","employerId":"mackenzie-health","title":"Medical Laboratory Technologist - CVH Core Lab"}
+{"type":"opened","date":"2026-12-16","key":"seasonal-labourer-arenas-609031217","employerId":"city-of-richmond-hill","title":"Seasonal Labourer - Arenas"}
+{"type":"opened","date":"2026-12-16","key":"advisor-water-and-wastewater-strategic-infrastructure-19529","employerId":"region-of-peel","title":"Advisor, Water and Wastewater Strategic Infrastructure Planning"}
+{"type":"closed","date":"2026-12-16","key":"co-op-student-construction-inspection-18374","employerId":"region-of-peel","title":"Co-op Student – Construction Inspection"}
+{"type":"closed","date":"2026-12-16","key":"occupational-therapist-6043","employerId":"baycrest","title":"Occupational Therapist"}
+{"type":"closed","date":"2026-12-16","key":"product-manager-services-cabhi-6010","employerId":"baycrest","title":"Product Manager, Services - CABHI"}
+{"type":"closed","date":"2026-12-16","key":"recreationist-ltc-therapeutic-recreation-6047","employerId":"baycrest","title":"Recreationist, LTC Therapeutic Recreation"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-rn-rehabilitation-unit-7-west-6034","employerId":"baycrest","title":"Registered Nurse (RN) - Rehabilitation Unit (7 West)"}
+{"type":"opened","date":"2026-12-16","key":"simulationist-7436","employerId":"seneca-polytechnic","title":"Simulationist"}
+{"type":"opened","date":"2026-12-16","key":"technologist-senior-7437","employerId":"seneca-polytechnic","title":"Technologist - Senior"}
+{"type":"opened","date":"2026-12-16","key":"manager-resident-services-609052117","employerId":"city-of-toronto","title":"Manager Resident Services"}
+{"type":"closed","date":"2026-12-16","key":"early-on-program-lead-facilitator-576707","employerId":"native-child-family-services","title":"Early ON Program Lead Facilitator"}
+{"type":"closed","date":"2026-12-16","key":"zhishay-578179","employerId":"native-child-family-services","title":"Zhishay"}
+{"type":"opened","date":"2026-12-16","key":"general-manager-engineering-and-construction-goqkjpujoz","employerId":"peterborough-county","title":"General Manager, Engineering & Construction"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-7-west-cardiology-30091","employerId":"humber-river-health","title":"Registered Nurse 7 West Cardiology"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-7-west-cardiology-30090","employerId":"humber-river-health","title":"Registered Nurse 7 West Cardiology"}
+{"type":"opened","date":"2026-12-16","key":"pharmacist-30057","employerId":"humber-river-health","title":"Pharmacist"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-critical-care-certificate-required-29960","employerId":"humber-river-health","title":"Registered Nurse Critical Care Certificate Required"}
+{"type":"opened","date":"2026-12-16","key":"resource-nurse-oncology-daycare-29826","employerId":"humber-river-health","title":"Resource Nurse Oncology Daycare"}
+{"type":"opened","date":"2026-12-16","key":"clerical-support-associate-emergency-department-part-time-28341","employerId":"humber-river-health","title":"Clerical Support Associate, Emergency Department, Part time"}
+{"type":"closed","date":"2026-12-16","key":"social-worker-24262","employerId":"humber-river-health","title":"Social Worker"}
+{"type":"opened","date":"2026-12-16","key":"security-guard-1291765647","employerId":"health-sciences-north","title":"Security Guard"}
+{"type":"opened","date":"2026-12-16","key":"security-guard-1291765547","employerId":"health-sciences-north","title":"Security Guard"}
+{"type":"closed","date":"2026-12-16","key":"physiotherapist-1291768847","employerId":"health-sciences-north","title":"Physiotherapist"}
+{"type":"closed","date":"2026-12-16","key":"physiotherapist-1291768947","employerId":"health-sciences-north","title":"Physiotherapist"}
+{"type":"opened","date":"2026-12-16","key":"associate-director-parking-services-tbr4zvwrg7","employerId":"toronto-parking-authority","title":"Associate Director, Parking Services"}
+{"type":"opened","date":"2026-12-16","key":"lead-bike-share-network-optimization-jdooavyvhi","employerId":"toronto-parking-authority","title":"Lead, Bike Share Network Optimization"}
+{"type":"opened","date":"2026-12-16","key":"specialist-bike-share-network-optimization-7si4m5kvd0","employerId":"toronto-parking-authority","title":"Specialist, Bike Share Network Optimization"}
+{"type":"closed","date":"2026-12-16","key":"specialist-sales-and-partnerships-188tsudji1","employerId":"toronto-parking-authority","title":"Specialist, Sales and Partnerships"}
+{"type":"closed","date":"2026-12-16","key":"sr-manager-ev-network-development-i43wv0hc1u","employerId":"toronto-parking-authority","title":"Sr Manager, EV Network Development"}
+{"type":"opened","date":"2026-12-16","key":"engineering-student-support-advisor-j12260010","employerId":"carleton-university","title":"Engineering Student Support Advisor"}
+{"type":"opened","date":"2026-12-16","key":"registrar-specialist-j12260042","employerId":"carleton-university","title":"Registrar Specialist"}
+{"type":"opened","date":"2026-12-16","key":"indigenous-initiatives-recruitment-coordinator-j12260092","employerId":"carleton-university","title":"Indigenous Initiatives Recruitment Coordinator"}
+{"type":"opened","date":"2026-12-16","key":"financial-aid-administrator-j12260086","employerId":"carleton-university","title":"Financial Aid Administrator"}
+{"type":"opened","date":"2026-12-16","key":"evaluation-officer-engineering-petition-appeal-integrity-j12260009","employerId":"carleton-university","title":"Evaluation Officer, Engineering (Petition, Appeal, Integrity)"}
+{"type":"opened","date":"2026-12-16","key":"engineering-regulation-and-records-coordinator-j12260008","employerId":"carleton-university","title":"Engineering Regulation & Records Coordinator"}
+{"type":"opened","date":"2026-12-16","key":"student-success-and-retention-coordinator-j12260011","employerId":"carleton-university","title":"Student Success and Retention Coordinator"}
+{"type":"opened","date":"2026-12-16","key":"administrative-assistant-j11260124","employerId":"carleton-university","title":"Administrative Assistant"}
+{"type":"opened","date":"2026-12-16","key":"student-development-and-community-outreach-coordinator-j11260182","employerId":"carleton-university","title":"Student Development & Community Outreach Coordinator"}
+{"type":"closed","date":"2026-12-16","key":"head-coach-ravens-football-j11260111","employerId":"carleton-university","title":"Head Coach, Ravens Football"}
+{"type":"closed","date":"2026-12-16","key":"patient-services-coordinator-j11260243","employerId":"carleton-university","title":"Patient Services Coordinator"}
+{"type":"closed","date":"2026-12-16","key":"volunteer-firefighter-ddac7aeslv","employerId":"town-of-tillsonburg","title":"Volunteer Firefighter"}
+{"type":"closed","date":"2026-12-16","key":"financial-analyst-corporate-accounting-1291832547","employerId":"hydro-one","title":"Financial Analyst Corporate Accounting"}
+{"type":"closed","date":"2026-12-16","key":"itmc-telecommunications-eng-off-1291812147","employerId":"hydro-one","title":"ITMC Telecommunications Eng/Off"}
+{"type":"closed","date":"2026-12-16","key":"nurse-practitioner-reactivation-care-centre-rcc-part-time-jr104555","employerId":"oak-valley-health","title":"Nurse Practitioner - Reactivation Care Centre (RCC) - Part Time Temporary (2) (until approx. August 2028) - Reactivation Care Centre"}
+{"type":"opened","date":"2026-12-16","key":"investigator-569640","employerId":"ontario-college-of-teachers","title":"Investigator"}
+{"type":"opened","date":"2026-12-16","key":"bilingual-investigator-569641","employerId":"ontario-college-of-teachers","title":"Bilingual Investigator"}
+{"type":"opened","date":"2026-12-16","key":"senior-investigator-569642","employerId":"ontario-college-of-teachers","title":"Senior Investigator"}
+{"type":"opened","date":"2026-12-16","key":"transition-navigator-j12260419","employerId":"michael-garron-hospital","title":"Transition Navigator"}
+{"type":"closed","date":"2026-12-16","key":"clinical-pharmacist-j11260533","employerId":"michael-garron-hospital","title":"Clinical Pharmacist"}
+{"type":"closed","date":"2026-12-16","key":"clinical-pharmacist-j12260061","employerId":"michael-garron-hospital","title":"Clinical Pharmacist"}
+{"type":"closed","date":"2026-12-16","key":"clinical-research-coordinator-j11260029","employerId":"michael-garron-hospital","title":"Clinical Research Coordinator"}
+{"type":"closed","date":"2026-12-16","key":"medical-laboratory-technologist-core-lab-chem-j12260168","employerId":"michael-garron-hospital","title":"Medical Laboratory Technologist (Core Lab - Chem)"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-emergency-department-j09260791","employerId":"michael-garron-hospital","title":"Registered Nurse (Emergency Department)"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-oncology-j12260087","employerId":"michael-garron-hospital","title":"Registered Nurse (Oncology)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-complex-continuing-care-g5-j11261212","employerId":"michael-garron-hospital","title":"Registered Practical Nurse (Complex Continuing Care G5)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-nursing-resource-team-j11260800","employerId":"michael-garron-hospital","title":"Registered Practical Nurse (Nursing Resource Team)"}
+{"type":"closed","date":"2026-12-16","key":"cleaner-environmental-services-ft-j11260289","employerId":"north-york-general-hospital","title":"Cleaner, Environmental Services - FT"}
+{"type":"closed","date":"2026-12-16","key":"cleaner-environmental-services-u-j11260261","employerId":"north-york-general-hospital","title":"Cleaner, Environmental Services, U"}
+{"type":"closed","date":"2026-12-16","key":"cleaner-environmental-services-u-j11260292","employerId":"north-york-general-hospital","title":"Cleaner, Environmental Services, U"}
+{"type":"closed","date":"2026-12-16","key":"dietetic-attendant-seniors-health-centre-pt-j07260603","employerId":"north-york-general-hospital","title":"Dietetic Attendant, Seniors’ Health Centre, PT"}
+{"type":"closed","date":"2026-12-16","key":"director-occupational-health-safety-and-wellness-ft-j11260126","employerId":"north-york-general-hospital","title":"Director Occupational Health Safety and Wellness, FT"}
+{"type":"closed","date":"2026-12-16","key":"medical-lab-technologist-mlt-genetics-laboratory-ft-j07260487","employerId":"north-york-general-hospital","title":"Medical Lab Technologist (MLT) - Genetics Laboratory, FT"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-rpn-acute-care-unit-ace-ft-j0926-j09260273","employerId":"north-york-general-hospital","title":"Registered Practical Nurse (RPN), Acute Care Unit- ACE - FT(J0926-0273)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-rpn-day-surg-pre-and-post-pt-j10260491","employerId":"north-york-general-hospital","title":"Registered Practical Nurse (RPN) - DAY SURG-PRE & POST- PT"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-rpn-general-medicine-a-ptt-j11260128","employerId":"north-york-general-hospital","title":"Registered Practical Nurse (RPN), General Medicine A - PTT"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-rpn-general-medicine-a-ptt-j11260130","employerId":"north-york-general-hospital","title":"Registered Practical Nurse (RPN), General Medicine A - PTT"}
+{"type":"closed","date":"2026-12-16","key":"procurement-specialist-1454741800","employerId":"ieso","title":"Procurement Specialist"}
+{"type":"opened","date":"2026-12-16","key":"part-time-library-services-associate-pdf-opens-a-new-window-b8216410ac","employerId":"markham-public-library","title":"Part-Time Library Services Associate [PDF], opens a new window"}
+{"type":"opened","date":"2026-12-16","key":"weekend-part-time-library-services-associate-pdf-opens-a-e87e33aaca","employerId":"markham-public-library","title":"Weekend Part-Time Library Services Associate [PDF], opens a new window"}
+{"type":"opened","date":"2026-12-16","key":"senior-engineer-projects-jr6371","employerId":"ontario-clean-water-agency","title":"Senior Engineer, Projects"}
+{"type":"opened","date":"2026-12-16","key":"financial-reporting-officer-j11260650","employerId":"queens-university","title":"Financial Reporting Officer"}
+{"type":"opened","date":"2026-12-16","key":"electrical-engineer-j12260409","employerId":"queens-university","title":"Electrical Engineer"}
+{"type":"closed","date":"2026-12-16","key":"director-advancement-communications-and-events-j10260578","employerId":"queens-university","title":"Director, Advancement Communications and Events"}
+{"type":"closed","date":"2026-12-16","key":"director-alumni-engagement-j11260094","employerId":"queens-university","title":"Director, Alumni Engagement"}
+{"type":"closed","date":"2026-12-16","key":"financial-assistant-j11260623","employerId":"queens-university","title":"Financial Assistant"}
+{"type":"closed","date":"2026-12-16","key":"financial-assistant-j11260627","employerId":"queens-university","title":"Financial Assistant"}
+{"type":"closed","date":"2026-12-16","key":"program-coordinator-j11260658","employerId":"queens-university","title":"Program Coordinator"}
+{"type":"closed","date":"2026-12-16","key":"programs-assistant-j11260736","employerId":"queens-university","title":"Programs Assistant"}
+{"type":"closed","date":"2026-12-16","key":"research-associate-j11260224","employerId":"queens-university","title":"Research Associate"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-rn-operating-room-j08260713","employerId":"quinte-health","title":"Registered Nurse (RN) - Operating Room"}
+{"type":"closed","date":"2026-12-16","key":"novice-registered-nurse-rn-belleville-emergency-room-j07260724","employerId":"quinte-health","title":"Novice Registered Nurse (RN) - Belleville Emergency Room"}
+{"type":"closed","date":"2026-12-16","key":"registered-nurse-rn-operating-room-j10260254","employerId":"quinte-health","title":"Registered Nurse (RN) - Operating Room"}
+{"type":"closed","date":"2026-12-16","key":"registered-orthopaedic-technologist-orthopaedic-clinic-j06260614","employerId":"quinte-health","title":"Registered Orthopaedic Technologist - Orthopaedic Clinic"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-rpn-acute-medicine-quinte-5-j10260155","employerId":"quinte-health","title":"Registered Practical Nurse (RPN) - Acute Medicine (Quinte 5)"}
+{"type":"opened","date":"2026-12-16","key":"professor-diagnostic-imaging-technology-program-part-time-j08260943","employerId":"sheridan-college","title":"Professor, Diagnostic Imaging Technology Program (Part-Time)"}
+{"type":"closed","date":"2026-12-16","key":"manager-sales-and-marketing-campus-services-temporary-j12260036","employerId":"sheridan-college","title":"Manager, Sales and Marketing, Campus Services (Temporary)"}
+{"type":"closed","date":"2026-12-16","key":"project-and-control-engineer-officer-608005317","employerId":"ontario-power-generation","title":"Project & Control Engineer/Officer"}
+{"type":"closed","date":"2026-12-16","key":"prosecutions-clerk-608733017","employerId":"region-of-waterloo","title":"Prosecutions Clerk"}
+{"type":"opened","date":"2026-12-16","key":"lead-inventory-management-jr102516","employerId":"public-health-ontario","title":"Lead, Inventory Management"}
+{"type":"opened","date":"2026-12-16","key":"assistant-manager-front-end-processing-jr102473","employerId":"public-health-ontario","title":"Assistant Manager, Front End Processing"}
+{"type":"closed","date":"2026-12-16","key":"research-technician-jr1024851","employerId":"public-health-ontario","title":"Research Technician"}
+{"type":"opened","date":"2026-12-16","key":"business-analyst-temporary-full-time-project-reach-16373","employerId":"sunnybrook","title":"Business Analyst - Temporary Full-Time Project REACH"}
+{"type":"opened","date":"2026-12-16","key":"team-coordinator-sjr-st-john-s-rehab-a2-trauma-burns-and-16357","employerId":"sunnybrook","title":"Team Coordinator (SJR) - St. John's Rehab: A2 Trauma, Burns and Complex Care Rehab Program"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-st-john-s-rehab-a2-trauma-burns-and-16356","employerId":"sunnybrook","title":"Registered Nurse - St. John's Rehab: A2 Trauma, Burns and Complex Care Rehab Program"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-st-john-s-rehab-a2-trauma-burns-and-16355","employerId":"sunnybrook","title":"Registered Nurse - St. John's Rehab: A2 Trauma, Burns and Complex Care Rehab Program"}
+{"type":"opened","date":"2026-12-16","key":"registered-practical-nurse-st-john-s-rehab-a3-neurology-and-16349","employerId":"sunnybrook","title":"Registered Practical Nurse - St. John's Rehab: A3 Neurology/ and Oncology Rehab Programs"}
+{"type":"opened","date":"2026-12-16","key":"clinical-research-manager-sri-physical-sciences-16374","employerId":"sunnybrook","title":"Clinical Research Manager (SRI) - Physical Sciences"}
+{"type":"opened","date":"2026-12-16","key":"registered-practical-nurse-ltse-veterans-centre-16330","employerId":"sunnybrook","title":"Registered Practical Nurse - LTSE, Veterans Centre"}
+{"type":"opened","date":"2026-12-16","key":"pathology-assistant-anatomic-pathology-16364","employerId":"sunnybrook","title":"Pathology Assistant - Anatomic Pathology"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-cardiovascular-intensive-care-unit-16362","employerId":"sunnybrook","title":"Registered Nurse - Cardiovascular Intensive Care Unit"}
+{"type":"opened","date":"2026-12-16","key":"registered-nurse-schulich-heart-centre-cardiac-cath-lab-16367","employerId":"sunnybrook","title":"Registered Nurse - Schulich Heart Centre: Cardiac Cath Lab"}
+{"type":"closed","date":"2026-12-16","key":"intermediate-clerk-regular-full-time-health-records-16310","employerId":"sunnybrook","title":"Intermediate Clerk - Regular Full-Time - Health Records"}
+{"type":"closed","date":"2026-12-16","key":"medical-laboratory-assistant-specimen-management-16247","employerId":"sunnybrook","title":"Medical Laboratory Assistant - Specimen Management"}
+{"type":"closed","date":"2026-12-16","key":"medventions-intern-sri-evaluative-clinical-sciences-15934","employerId":"sunnybrook","title":"Medventions Intern (SRI) - Evaluative Clinical Sciences"}
+{"type":"closed","date":"2026-12-16","key":"patient-administrative-associate-icp-ambulatory-care-16083","employerId":"sunnybrook","title":"Patient Administrative Associate - ICP Ambulatory Care Services"}
+{"type":"closed","date":"2026-12-16","key":"patient-administrative-associate-neonatal-intensive-care-16105","employerId":"sunnybrook","title":"Patient Administrative Associate - Neonatal Intensive Care Unit"}
+{"type":"closed","date":"2026-12-16","key":"scientist-sri-physical-sciences-regular-full-time-16043","employerId":"sunnybrook","title":"Scientist (SRI) - Physical Sciences"}
+{"type":"closed","date":"2026-12-16","key":"security-guard-fire-and-security-services-casual-14204","employerId":"sunnybrook","title":"Security Guard - Fire and Security Services"}
+{"type":"closed","date":"2026-12-16","key":"manager-of-engineering-permanent-full-time-existing-vacancy-4ec333d137","employerId":"prince-edward-county","title":"Manager of Engineering (Permanent, full-time) – Existing Vacancy"}
+{"type":"opened","date":"2026-12-16","key":"contract-community-engagement-specialist-609022817","employerId":"toronto-hydro","title":"Contract, Community Engagement Specialist"}
+{"type":"closed","date":"2026-12-16","key":"executive-assistant-to-the-ceo-606988217","employerId":"toronto-hydro","title":"Executive Assistant to the CEO"}
+{"type":"opened","date":"2026-12-16","key":"laboratory-technician-chemistry-1291870947","employerId":"university-of-guelph","title":"Laboratory Technician - Chemistry"}
+{"type":"opened","date":"2026-12-16","key":"laboratory-technician-chemistry-1291871347","employerId":"university-of-guelph","title":"Laboratory Technician - Chemistry"}
+{"type":"opened","date":"2026-12-16","key":"laboratory-technician-chemistry-1291871147","employerId":"university-of-guelph","title":"Laboratory Technician - Chemistry"}
+{"type":"closed","date":"2026-12-16","key":"hospitality-services-assistant-1291815347","employerId":"university-of-guelph","title":"Hospitality Services Assistant"}
+{"type":"opened","date":"2026-12-16","key":"sessional-lecturer-mse3161s-mechanical-behaviour-of-609040017","employerId":"university-of-toronto","title":"Sessional Lecturer - MSE3161S - Mechanical Behaviour of Materials"}
+{"type":"opened","date":"2026-12-16","key":"sessional-instructional-assistant-phl233h1s-philosophy-for-609040817","employerId":"university-of-toronto","title":"Sessional Instructional Assistant - PHL233H1S Philosophy for Scientists **EMERGENCY POSTING**"}
+{"type":"opened","date":"2026-12-16","key":"acquisitions-manager-609044417","employerId":"university-of-toronto","title":"Acquisitions Manager"}
+{"type":"opened","date":"2026-12-16","key":"assistant-professor-biostatistics-and-translational-digital-609045717","employerId":"university-of-toronto","title":"Assistant Professor - Biostatistics & Translational Digital Health (Canada Impact+ Emerging Leaders)"}
+{"type":"opened","date":"2026-12-16","key":"program-assistant-ctl-student-programming-609025917","employerId":"university-of-toronto","title":"Program Assistant, CTL Student Programming"}
+{"type":"opened","date":"2026-12-16","key":"athletic-facility-assistant-saturday-wednesday-609049317","employerId":"university-of-toronto","title":"Athletic Facility Assistant (Saturday - Wednesday)"}
+{"type":"opened","date":"2026-12-16","key":"intermediate-applications-developer-609047417","employerId":"university-of-toronto","title":"Intermediate Applications Developer"}
+{"type":"opened","date":"2026-12-16","key":"sport-facility-operator-wed-sun-609047717","employerId":"university-of-toronto","title":"Sport Facility Operator (Wed - Sun)"}
+{"type":"opened","date":"2026-12-16","key":"coordinator-annual-and-leadership-giving-609035617","employerId":"university-of-toronto","title":"Coordinator, Annual and Leadership Giving"}
+{"type":"opened","date":"2026-12-16","key":"computing-solutions-developer-research-609038417","employerId":"university-of-toronto","title":"Computing Solutions Developer, Research"}
+{"type":"opened","date":"2026-12-16","key":"athletic-facility-assistant-609023617","employerId":"university-of-toronto","title":"Athletic Facility Assistant"}
+{"type":"opened","date":"2026-12-16","key":"associate-full-professor-physician-in-chief-department-of-609021517","employerId":"university-of-toronto","title":"Associate/Full Professor - Physician-in-Chief, Department of Medicine and Squires-Chalmers Chair"}
+{"type":"opened","date":"2026-12-16","key":"assistant-associate-or-full-professor-academic-stroke-609022017","employerId":"university-of-toronto","title":"Assistant, Associate or Full Professor - Academic Stroke Neurologist, Clinician Teacher"}
+{"type":"opened","date":"2026-12-16","key":"lecturer-assistant-associate-full-professor-academic-609021817","employerId":"university-of-toronto","title":"Lecturer / Assistant / Associate / Full Professor- Academic Palliative Medicine Specialist"}
+{"type":"opened","date":"2026-12-16","key":"service-worker-caretaking-term-609022617","employerId":"university-of-toronto","title":"Service Worker Caretaking - Term"}
+{"type":"opened","date":"2026-12-16","key":"issues-and-media-relations-strategist-term-609028517","employerId":"university-of-toronto","title":"Issues & Media Relations Strategist (Term)"}
+{"type":"opened","date":"2026-12-16","key":"student-recruitment-and-admissions-representative-609033517","employerId":"university-of-toronto","title":"Student Recruitment and Admissions Representative"}
+{"type":"opened","date":"2026-12-16","key":"lecturer-or-assistant-professor-academic-geriatrician-609022417","employerId":"university-of-toronto","title":"Lecturer or Assistant Professor - Academic Geriatrician"}
+{"type":"closed","date":"2026-12-16","key":"assistant-professor-clinical-psychology-606780617","employerId":"university-of-toronto","title":"Assistant Professor - Clinical Psychology"}
+{"type":"closed","date":"2026-12-16","key":"assistant-professor-clinician-scientist-academic-general-607387317","employerId":"university-of-toronto","title":"Assistant Professor/Clinician Scientist - Academic General Internist"}
+{"type":"closed","date":"2026-12-16","key":"assistant-professor-computer-science-607352617","employerId":"university-of-toronto","title":"Assistant Professor - Computer Science"}
+{"type":"closed","date":"2026-12-16","key":"assistant-professor-computer-science-607352717","employerId":"university-of-toronto","title":"Assistant Professor - Computer Science"}
+{"type":"closed","date":"2026-12-16","key":"assistant-professor-computer-science-607355417","employerId":"university-of-toronto","title":"Assistant Professor - Computer Science"}
+{"type":"closed","date":"2026-12-16","key":"associate-director-admissions-operations-608230717","employerId":"university-of-toronto","title":"Associate Director, Admissions Operations"}
+{"type":"closed","date":"2026-12-16","key":"associate-professor-professor-computer-science-607355617","employerId":"university-of-toronto","title":"Associate Professor/Professor - Computer Science"}
+{"type":"closed","date":"2026-12-16","key":"clinic-receptionist-dental-assistant-608727417","employerId":"university-of-toronto","title":"Clinic Receptionist / Dental Assistant"}
+{"type":"closed","date":"2026-12-16","key":"lab-technician-608716017","employerId":"university-of-toronto","title":"Lab Technician"}
+{"type":"closed","date":"2026-12-16","key":"lecturer-assistant-professor-academic-hospitalist-607303617","employerId":"university-of-toronto","title":"Lecturer / Assistant Professor - Academic Hospitalist"}
+{"type":"closed","date":"2026-12-16","key":"project-and-operations-coordinator-608714917","employerId":"university-of-toronto","title":"Project and Operations Coordinator"}
+{"type":"closed","date":"2026-12-16","key":"sessional-lecturer-eng100h5s-lec105-effective-writing-608339317","employerId":"university-of-toronto","title":"Sessional Lecturer ENG100H5S LEC105 Effective Writing"}
+{"type":"closed","date":"2026-12-16","key":"sessional-lecturer-urb236h1s-urban-challenges-and-608903617","employerId":"university-of-toronto","title":"Sessional Lecturer - URB236H1S - Urban Challenges and Theoretical Application (0.50 FCE)"}
+{"type":"opened","date":"2026-12-16","key":"data-clerk-cv-surgery-ft-jr1022091","employerId":"southlake-health","title":"Data Clerk - CV Surgery - FT"}
+{"type":"opened","date":"2026-12-16","key":"nurse-practitioner-temp-part-time-restorative-care-unit-jr102832","employerId":"southlake-health","title":"Nurse Practitioner- Temp Part Time - Restorative Care Unit (Finch Location)"}
+{"type":"closed","date":"2026-12-16","key":"hospitality-service-associate-jr102805","employerId":"southlake-health","title":"Hospitality Service Associate"}
+{"type":"closed","date":"2026-12-16","key":"hospitality-service-associate-jr102807","employerId":"southlake-health","title":"Hospitality Service Associate"}
+{"type":"closed","date":"2026-12-16","key":"radiation-therapist-jr102769","employerId":"southlake-health","title":"Radiation Therapist"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-clinical-resource-team-crt-jr102193","employerId":"southlake-health","title":"Registered Practical Nurse - Clinical Resource Team (CRT)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-clinical-resource-team-crt-jr102804","employerId":"southlake-health","title":"Registered Practical Nurse - Clinical Resource Team (CRT)"}
+{"type":"closed","date":"2026-12-16","key":"temporary-side-loader-operator-anticipated-up-to-6-months-jr5611","employerId":"town-of-whitby","title":"Temporary Side Loader Operator (anticipated up to 6 months)"}
+{"type":"opened","date":"2026-12-16","key":"registered-practical-nurse-surgical-suites-bir-jr1078081","employerId":"scarborough-health-network","title":"Registered Practical Nurse - Surgical Suites (BIR)"}
+{"type":"opened","date":"2026-12-16","key":"mdrd-technician-gen-jr1075951","employerId":"scarborough-health-network","title":"MDRD Technician (GEN)"}
+{"type":"closed","date":"2026-12-16","key":"registered-practical-nurse-bir-emergency-department-jr1070381","employerId":"scarborough-health-network","title":"Registered Practical Nurse- BIR Emergency Department"}
+{"type":"closed","date":"2026-12-16","key":"senior-case-costing-analyst-jr1074491","employerId":"scarborough-health-network","title":"Senior Case Costing Analyst"}
+{"type":"closed","date":"2026-12-16","key":"speech-language-pathologist-allied-health-bir-jr1079441","employerId":"scarborough-health-network","title":"Speech Language Pathologist - Allied Health (BIR)"}
+{"type":"opened","date":"2026-12-16","key":"labour-relations-officer-1291871747","employerId":"wilfrid-laurier-university","title":"Labour Relations Officer"}
+{"type":"opened","date":"2026-12-16","key":"pool-monitor-june-september-5fae90a0a2","employerId":"town-of-lincoln","title":"Pool Monitor (June - September)"}
+{"type":"opened","date":"2026-12-16","key":"pool-supervisor-may-september-9d8549fcf4","employerId":"town-of-lincoln","title":"Pool Supervisor (May - September)"}
+{"type":"opened","date":"2026-12-16","key":"camp-inclusion-leader-july-and-august-712f63ee7a","employerId":"town-of-lincoln","title":"Camp Inclusion Leader (July & August)"}
+{"type":"opened","date":"2026-12-16","key":"head-guard-may-september-6438b9a2c8","employerId":"town-of-lincoln","title":"Head Guard (May - September)"}
+{"type":"opened","date":"2026-12-16","key":"water-fitness-instructors-may-september-4271f060ee","employerId":"town-of-lincoln","title":"Water Fitness Instructors (May - September)"}
+{"type":"opened","date":"2026-12-16","key":"camp-leaders-july-and-august-740696d411","employerId":"town-of-lincoln","title":"Camp Leaders (July & August)"}
+{"type":"opened","date":"2026-12-16","key":"lifeguards-and-instructors-may-september-bf27498351","employerId":"town-of-lincoln","title":"Lifeguards & Instructors (May - September)"}
+{"type":"opened","date":"2026-12-16","key":"head-swim-team-coach-may-september-45a8ab94e0","employerId":"town-of-lincoln","title":"Head Swim Team Coach (May - September)"}
+{"type":"opened","date":"2026-12-16","key":"camp-coordinator-may-june-2d79bbe6d1","employerId":"town-of-lincoln","title":"Camp Coordinator (May - June)"}
+{"type":"opened","date":"2026-12-16","key":"camp-site-supervisor-july-and-august-cc9bae2f8f","employerId":"town-of-lincoln","title":"Camp Site Supervisor (July & August)"}
+{"type":"opened","date":"2026-12-16","key":"county-training-officer-fire-services-permanent-full-time-40a3d1e3e9","employerId":"township-of-centre-wellington","title":"County Training Officer - Fire Services (Permanent, Full Time)"}
+{"type":"opened","date":"2026-12-16","key":"museum-heritage-interpreter-6167709914","employerId":"township-of-scugog","title":"Museum Heritage Interpreter"}
+{"type":"opened","date":"2026-12-16","key":"museum-junior-interpreter-a3b03a2093","employerId":"township-of-scugog","title":"Museum Junior Interpreter"}
