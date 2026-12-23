@@ -93,7 +93,8 @@ ${more > 0 ? html`<p class="more"><a class="btn" href="${options.searchHref}">Se
 
 /** Horizontal bars, one per region, longest first by count. */
 function regionBars(model: Model, regionIds: string[]): Safe {
-  const rows = regionIds.filter((id) => model.byRegion.has(id)).map((id) => ({ id, name: regionName(model, id), count: model.byRegion.get(id)!.length }));
+  const rows = regionIds.filter((id) => model.byRegion.has(id)).map((id) => ({ id, name: regionName(model, id), count: model.byRegion.get(id)!.length }))
+    .sort((a, b) => b.count - a.count);
   const widest = Math.max(1, ...rows.map((row) => row.count));
   return html`<ul class="region-bars">${rows.map((row) => html`<li><a href="/regions/${row.id}/"><span class="bar-name">${row.name}</span>${raw(`<svg class="bar-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" width="100" height="8" rx="4"/><rect class="bar-fill" width="${Math.max(2, Math.round((row.count / widest) * 100))}" height="8" rx="4"/></svg>`)}<span class="bar-count">${num(row.count)}</span></a></li>`)}</ul>`;
 }

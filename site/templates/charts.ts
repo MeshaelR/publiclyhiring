@@ -22,13 +22,14 @@ const LAKES: { name: string; at: [number, number]; shore: [number, number][] }[]
   {
     name: 'Lake Erie', at: [-81.2, 42.3],
     shore: [[-83.15, 42.05], [-83.11, 42.1], [-82.74, 42.03], [-82.5, 41.98], [-82.46, 42.09], [-81.85, 42.27], [-81.21, 42.66], [-80.8, 42.64],
-      [-80.05, 42.55], [-80.2, 42.78], [-79.25, 42.88], [-78.92, 42.9], [-78.88, 42.88], [-79.33, 42.48], [-80.09, 42.13], [-81.69, 41.5],
+      [-80.45, 42.62], [-80.2, 42.78], [-79.6, 42.85], [-79.25, 42.88], [-78.92, 42.9], [-78.88, 42.88], [-79.33, 42.48], [-80.09, 42.13], [-81.69, 41.5],
       [-83.45, 41.7], [-83.38, 41.92]],
   },
   {
-    name: 'Lake Huron', at: [-82.25, 44.3],
-    shore: [[-82.42, 43.0], [-81.76, 43.31], [-81.71, 43.74], [-81.64, 44.18], [-81.37, 44.5], [-81.66, 45.25], [-80.94, 44.57], [-80.22, 44.5],
-      [-80.02, 44.52], [-79.93, 44.77], [-80.03, 45.34], [-81.51, 45.97], [-84.5, 46.2], [-84.5, 43.0]],
+    name: 'Lake Huron', at: [-82.3, 44.4],
+    shore: [[-82.42, 43.0], [-82.1, 43.2], [-81.76, 43.31], [-81.71, 43.74], [-81.64, 44.18], [-81.37, 44.5], [-81.27, 44.63], [-81.28, 44.73],
+      [-81.45, 44.95], [-81.66, 45.25], [-81.25, 44.99], [-81.14, 44.74], [-80.94, 44.57], [-80.6, 44.6], [-80.22, 44.5], [-80.02, 44.52],
+      [-79.93, 44.77], [-80.03, 45.34], [-80.55, 45.77], [-81.51, 45.97], [-82.6, 46.15], [-84.5, 46.2], [-84.5, 43.0]],
   },
 ];
 
@@ -44,6 +45,21 @@ interface MapOptions {
   labels?: number;
   caption: Safe | string;
   label: string;
+}
+
+/** A closed shape through the points, with the corners rounded off (Catmull-Rom turned into Bézier curves). */
+function smoothClosedPath(points: [number, number][]): string {
+  const n = points.length;
+  const at = (i: number) => points[(i + n) % n];
+  const f = (value: number) => value.toFixed(1);
+  let d = `M${f(points[0][0])},${f(points[0][1])}`;
+  for (let i = 0; i < n; i++) {
+    const [p0, p1, p2, p3] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${f(c1[0])},${f(c1[1])} ${f(c2[0])},${f(c2[1])} ${f(p2[0])},${f(p2[1])}`;
+  }
+  return d + 'Z';
 }
 
 /**
@@ -71,10 +87,10 @@ export function placeMap(model: Model, options: MapOptions): Safe {
   const max = Math.max(1, ...counted.map((entry) => entry.count));
   const radius = (count: number) => 2.5 + (options.maxRadius ?? 26) * Math.sqrt(count / max);
   const lakes = LAKES.map((lake) => {
-    const points = lake.shore.map(([lng, lat]) => `${px(lng).toFixed(1)},${py(lat).toFixed(1)}`).join(' ');
+    const points = smoothClosedPath(lake.shore.map(([lng, lat]) => [px(lng), py(lat)]));
     const [lx, ly] = [px(lake.at[0]), py(lake.at[1])];
     const label = lx > 40 && lx < width - 40 && ly > 20 && ly < height - 10 ? `<text class="map-lake-name" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${lake.name}</text>` : '';
-    return `<polygon class="map-lake" points="${points}"/>${label}`;
+    return `<path class="map-lake" d="${points}"/>${label}`;
   });
   const dots = (options.context ?? options.places).filter((place) => !model.byPlace.has(place.id) && inside(place))
     .map((place) => `<circle class="map-dot" cx="${x(place).toFixed(1)}" cy="${y(place).toFixed(1)}" r="1.4"/>`);
