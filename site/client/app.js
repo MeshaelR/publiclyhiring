@@ -201,7 +201,7 @@ function applyBar() {
 }
 
 /**
- * The dial-up honesty line from the meshrahman.com footer: this page's real weight, measured in this browser,
+ * The dial-up honesty line: this page's real weight, measured in this browser,
  * priced in 56k modem seconds. The numbers are real or the line stays hidden.
  */
 function dialUp() {

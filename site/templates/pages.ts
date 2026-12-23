@@ -24,7 +24,7 @@ const sectorName = (model: Model, id: string) => model.sectors.find((sector) => 
 const categoryName = (model: Model, id: string) => model.categories.find((category) => category.id === id)?.name ?? id;
 const regionName = (model: Model, id: string) => model.regions.find((region) => region.id === id)?.name ?? id;
 
-function topCounts<T>(jobs: SiteJob[], key: (job: SiteJob) => string, limit: number): [string, number][] {
+function topCounts(jobs: SiteJob[], key: (job: SiteJob) => string, limit: number): [string, number][] {
   const counts = new Map<string, number>();
   for (const job of jobs) counts.set(key(job), (counts.get(key(job)) ?? 0) + 1);
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, limit);
@@ -89,6 +89,13 @@ ${more > 0 ? html`<p class="more"><a class="btn" href="${options.searchHref}">Se
       structured: [crumbs.ld], feed: feedPath ? { path: feedPath, title: options.feedTitle! } : undefined,
     }, body),
   };
+}
+
+/** Horizontal bars, one per region, longest first by count. */
+function regionBars(model: Model, regionIds: string[]): Safe {
+  const rows = regionIds.filter((id) => model.byRegion.has(id)).map((id) => ({ id, name: regionName(model, id), count: model.byRegion.get(id)!.length }));
+  const widest = Math.max(1, ...rows.map((row) => row.count));
+  return html`<ul class="region-bars">${rows.map((row) => html`<li><a href="/regions/${row.id}/"><span class="bar-name">${row.name}</span>${raw(`<svg class="bar-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" width="100" height="8" rx="4"/><rect class="bar-fill" width="${Math.max(2, Math.round((row.count / widest) * 100))}" height="8" rx="4"/></svg>`)}<span class="bar-count">${num(row.count)}</span></a></li>`)}</ul>`;
 }
 
 const side = (title: string, links: LinkCount[]) => (links.length ? html`<section class="side-block"><h2>${title}</h2>${linkGrid(links, 'side-links')}</section>` : raw(''));
@@ -170,11 +177,17 @@ export function regionPage(model: Model, shell: Shell, regionId: string): Built 
   });
 }
 
+/** "Hospitals and health care post 62% of them." for the biggest sector in a list. */
+function topSectorLine(model: Model, jobs: SiteJob[]): string {
+  const [top] = topCounts(jobs, (job) => job.employer.sector, 1);
+  if (!top || !jobs.length) return '';
+  return `${sectorName(model, top[0])} post ${Math.round((top[1] / jobs.length) * 100)}% of them.`;
+}
+
 export function areaPage(model: Model, shell: Shell, areaId: string): Built {
   const area = model.areas.find((item) => item.id === areaId)!;
   const jobs = model.byArea.get(areaId) ?? [];
   const regionIds = new Set(area.regions);
-  const regions = area.regions.filter((id) => model.byRegion.has(id)).map((id) => ({ name: regionName(model, id), count: model.byRegion.get(id)!.length, path: `/regions/${id}/` }));
   const categories = topCounts(jobs, (job) => job.category, 12).filter(([id]) => id !== 'other').map(([id, count]) => ({ name: categoryName(model, id), count, path: q({ where: area.short, cat: id }) }));
   const employers = topCounts(jobs, (job) => job.employerId, 12).map(([id, count]) => ({ name: model.employerById.get(id)!.name, count, path: `/employers/${id}/` }));
   const weekAgo = new Date(Date.parse(model.today + 'T00:00:00Z') - 7 * 86400000).toISOString().slice(0, 10);
@@ -188,12 +201,20 @@ export function areaPage(model: Model, shell: Shell, areaId: string): Built {
 <li><a href="${q({ where: area.short, days: '7' })}"><b>${num(fresh)}</b><span>new this week</span></a></li>
 <li><a href="${q({ where: area.short, sort: 'closing' })}"><b>${num(closing)}</b><span>closing soon</span></a></li>
 </ul>
+<div class="where-grid">
 ${placeMap(model, {
     places: model.gaz.places.filter((place) => regionIds.has(place.region)),
-    highlight: regionIds, maxRadius: 34, labels: 10, width: 720,
+    context: model.gaz.places, highlight: regionIds, maxRadius: 30, labels: 10, width: 640,
     label: `Map of open public-sector postings across the ${area.short}, by town`,
-    caption: html`Each circle is a town, sized by its open postings. ${regions.map((region, i) => html`${i ? ' · ' : ''}<a href="${region.path}">${region.name}</a> <span class="count">${num(region.count)}</span>`)}`,
+    caption: 'Each circle is a town, sized by its open postings. Hover for the count, click for the jobs.',
   })}
+<div class="gta-card">
+<p class="gta-big"><b>${num(jobs.length)}</b> open across the ${area.short}</p>
+<p class="muted small">From ${plural(employersIn(jobs), 'employer')}. ${topSectorLine(model, jobs)}</p>
+${regionBars(model, area.regions)}
+<p><a class="btn btn-primary" href="${q({ where: area.short })}">Search GTA jobs</a></p>
+</div>
+</div>
 </div>`;
   return hub(model, shell, {
     path: `/${area.id}/`,
@@ -208,7 +229,7 @@ ${placeMap(model, {
     indexable: jobs.length > 0,
     feedTitle: `Public-sector jobs in the ${area.short}`,
     extra,
-    sections: [side('Regions', regions), payBlock(jobs, `Pay in the ${area.short}`), side('Kinds of work', categories), side('Hiring the most', employers)],
+    sections: [payBlock(jobs, `Pay in the ${area.short}`), side('Kinds of work', categories), side('Hiring the most', employers)],
   });
 }
 
@@ -425,7 +446,6 @@ export function homePage(model: Model, shell: Shell): Built {
     ...gtaRegions.map((region) => ({ name: region.name.replace(/ Region$/, ''), path: `/regions/${region.id}/`, count: region.count })),
     ...['hamilton', 'waterloo-region', 'ottawa'].filter((id) => model.byRegion.has(id)).map((id) => ({ name: regionName(model, id).replace(/ Region$/, ''), path: `/regions/${id}/`, count: model.byRegion.get(id)!.length })),
   ];
-  const widest = Math.max(1, ...gtaRegions.map((region) => region.count));
   const gtaShare = model.jobs.length ? Math.round((gtaJobs.length / model.jobs.length) * 100) : 0;
   const body = html`<section class="hero">
 <div class="wrap">
@@ -459,14 +479,14 @@ ${placeOptions(model)}
 <div class="where-grid">
 ${placeMap(model, {
     places: model.gaz.places,
-    highlight: new Set(gta.regions),
+    highlight: new Set(gta.regions), maxRadius: 22,
     label: `Map of open public-sector postings across southern Ontario by town, with the GTA highlighted`,
     caption: html`Each circle is a town, sized by its open postings. <span class="key-hot">Gold</span> is the GTA.`,
   })}
 <div class="gta-card">
 <p class="gta-big"><b>${num(gtaJobs.length)}</b> open in the GTA</p>
 <p class="muted small">That is ${gtaShare}% of everything here, from ${plural(employersIn(gtaJobs), 'employer')}.</p>
-<ul class="region-bars">${gtaRegions.map((region) => html`<li><a href="/regions/${region.id}/"><span class="bar-name">${region.name}</span>${raw(`<svg class="bar-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" width="100" height="8" rx="4"/><rect class="bar-fill" width="${Math.max(2, Math.round((region.count / widest) * 100))}" height="8" rx="4"/></svg>`)}<span class="bar-count">${num(region.count)}</span></a></li>`)}</ul>
+${regionBars(model, gta.regions)}
 <p><a class="btn btn-primary" href="/gta/">Browse GTA jobs</a></p>
 </div>
 </div>
@@ -500,8 +520,8 @@ ${placeMap(model, {
   return {
     path: '/', indexable: true, lastmod: newest(model.jobs) || undefined,
     html: page(model, shell, {
-      path: '/', title: 'Public-sector jobs across southern Ontario · Public Jobs',
-      description: `${num(model.jobs.length)} open public-sector jobs in southern Ontario: municipal, provincial, federal, hospital, college, police and utility postings, straight from employers’ career sites. Updated four times a day.`,
+      path: '/', title: 'Public-sector jobs in the GTA and southern Ontario · Public Jobs',
+      description: `${num(model.jobs.length)} open public-sector jobs in the GTA and southern Ontario: municipal, provincial, federal, hospital, college, transit and utility postings, straight from employers’ career sites. Updated four times a day.`,
       structured, feed: { path: '/feeds/all.xml', title: 'Newest public-sector jobs · Public Jobs' },
     }, body),
   };
@@ -588,8 +608,6 @@ export function savedPage(model: Model, shell: Shell, indexPath: string): Built 
   return { path, indexable: false, html: page(model, shell, { path, section: 'saved', noindex: true, scripts: ['client/saved.js'], title: 'Saved jobs and searches', description: 'Your saved jobs and searches, kept in this browser.' }, body) };
 }
 
-const SYSTEM_NAMES: Record<string, string> = { html: 'Web page', feed: 'RSS feed', 'link-only': 'not collected' };
-
 export function sourcesPage(model: Model, shell: Shell): Built {
   const path = '/sources/';
   const crumbs = breadcrumbs(model, [{ name: 'Sources' }]);
@@ -646,6 +664,7 @@ export function aboutPage(model: Model, shell: Shell): Built {
 <li>When a posting disappears from the employer’s site, it disappears from here within hours.</li>
 </ul>
 <p>The <a href="/sources/">sources page</a> shows every employer, where its postings come from and when it was last read.</p>
+<p>The longer story of why I built it, with the numbers, is <a href="${model.owner.url}/essays/why-i-built-public-jobs/">on my site</a>.</p>
 <h2 id="bot">The crawler</h2>
 <p>The program calls itself <code>PublicJobsBot</code>. It follows each site’s <code>robots.txt</code>, makes at most one request a second to any one site, reads only public job postings, and never signs in, fills in forms or works around a block. Where a career site says no, the employer is listed with a link to its careers page and nothing else.</p>
 <h2 id="employers">For employers</h2>
@@ -698,7 +717,7 @@ export function termsPage(model: Model, shell: Shell): Built {
 
 export function notFoundPage(model: Model, shell: Shell): Built {
   const path = '/404.html';
-  // Colour bars like a station that signed off for the night, the same artifact as the meshrahman.com 404.
+  // Colour bars like a station that signed off for the night.
   const bars = ['#9a9a9e', '#b0a44e', '#5fa8a4', '#6aa05f', '#a05f9a', '#a05f5f', '#5f6aa0'];
   const body = html`<div class="wrap prose-page" data-not-found>
 ${raw(`<svg class="bars signal-flicker" viewBox="0 0 280 56" width="280" height="56" aria-hidden="true" shape-rendering="crispEdges">${bars.map((color, i) => `<rect x="${i * 40}" y="0" width="40" height="56" fill="${color}"/>`).join('')}</svg>`)}

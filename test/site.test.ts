@@ -162,7 +162,7 @@ test('build: a sample site builds and passes every publish check', () => {
     assert.match(readFileSync(join(outDir, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
     const gta = readFileSync(join(outDir, 'gta', 'index.html'), 'utf8');
     assert.match(gta, /<h1>Public-sector jobs in the GTA<\/h1>/);
-    assert.match(gta, /<svg viewBox="0 0 720 \d+" role="img"/);
+    assert.match(gta, /<svg viewBox="0 0 640 \d+" role="img"/);
   } finally {
     rmSync(dataDir, { recursive: true, force: true });
     rmSync(outDir, { recursive: true, force: true });

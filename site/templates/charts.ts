@@ -10,11 +10,35 @@ const HOURS_PER_YEAR = 1820;
 
 // -------------------------------------------------------------------------------------------- map
 
+/** Rough outlines of the lakes, [longitude, latitude], only for orientation. Shores are simplified on purpose. */
+const LAKES: { name: string; at: [number, number]; shore: [number, number][] }[] = [
+  {
+    name: 'Lake Ontario', at: [-78.45, 43.62],
+    shore: [[-79.84, 43.29], [-79.8, 43.32], [-79.67, 43.44], [-79.58, 43.55], [-79.48, 43.62], [-79.38, 43.635], [-79.24, 43.7], [-79.12, 43.79],
+      [-79.08, 43.81], [-78.94, 43.86], [-78.83, 43.87], [-78.29, 43.95], [-78.17, 43.95], [-77.74, 44.03], [-77.35, 43.95], [-77.15, 43.84],
+      [-76.85, 43.95], [-76.48, 44.22], [-76.33, 44.13], [-76.51, 43.46], [-76.98, 43.27], [-77.6, 43.26], [-78.72, 43.34], [-79.07, 43.26],
+      [-79.27, 43.2], [-79.56, 43.2], [-79.73, 43.24]],
+  },
+  {
+    name: 'Lake Erie', at: [-81.2, 42.3],
+    shore: [[-83.15, 42.05], [-83.11, 42.1], [-82.74, 42.03], [-82.5, 41.98], [-82.46, 42.09], [-81.85, 42.27], [-81.21, 42.66], [-80.8, 42.64],
+      [-80.05, 42.55], [-80.2, 42.78], [-79.25, 42.88], [-78.92, 42.9], [-78.88, 42.88], [-79.33, 42.48], [-80.09, 42.13], [-81.69, 41.5],
+      [-83.45, 41.7], [-83.38, 41.92]],
+  },
+  {
+    name: 'Lake Huron', at: [-82.25, 44.3],
+    shore: [[-82.42, 43.0], [-81.76, 43.31], [-81.71, 43.74], [-81.64, 44.18], [-81.37, 44.5], [-81.66, 45.25], [-80.94, 44.57], [-80.22, 44.5],
+      [-80.02, 44.52], [-79.93, 44.77], [-80.03, 45.34], [-81.51, 45.97], [-84.5, 46.2], [-84.5, 43.0]],
+  },
+];
+
 interface MapOptions {
   /** Places to draw. Their spread sets the map's bounds. */
   places: Place[];
   /** Regions drawn in the accent colour. */
   highlight: Set<string>;
+  /** Faint places outside the highlighted regions, for context (defaults to the places drawn). */
+  context?: Place[];
   width?: number;
   maxRadius?: number;
   labels?: number;
@@ -29,22 +53,32 @@ interface MapOptions {
 export function placeMap(model: Model, options: MapOptions): Safe {
   const width = options.width ?? 720;
   const pad = 26;
-  const places = options.places;
-  if (!places.length) return raw('');
-  const lats = places.map((place) => place.lat);
-  const lngs = places.map((place) => place.lng);
+  const counted = options.places.map((place) => ({ place, count: model.byPlace.get(place.id)?.length ?? 0 })).filter((entry) => entry.count);
+  if (!counted.length) return raw('');
+  // Bounds come from the places with postings, so a lone empty township far away does not shrink the map.
+  const lats = counted.map((entry) => entry.place.lat);
+  const lngs = counted.map((entry) => entry.place.lng);
   const [minLat, maxLat, minLng, maxLng] = [Math.min(...lats), Math.max(...lats), Math.min(...lngs), Math.max(...lngs)];
   const squash = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
   const scale = (width - pad * 2) / Math.max((maxLng - minLng) * squash, 0.01);
   const height = Math.round((maxLat - minLat) * scale + pad * 2);
-  const x = (place: Place) => pad + (place.lng - minLng) * squash * scale;
-  const y = (place: Place) => pad + (maxLat - place.lat) * scale;
+  const px = (lng: number) => pad + (lng - minLng) * squash * scale;
+  const py = (lat: number) => pad + (maxLat - lat) * scale;
+  const x = (place: Place) => px(place.lng);
+  const y = (place: Place) => py(place.lat);
+  const inside = (place: Place) => x(place) >= 0 && x(place) <= width && y(place) >= 0 && y(place) <= height;
 
-  const counted = places.map((place) => ({ place, count: model.byPlace.get(place.id)?.length ?? 0 }));
   const max = Math.max(1, ...counted.map((entry) => entry.count));
   const radius = (count: number) => 2.5 + (options.maxRadius ?? 26) * Math.sqrt(count / max);
-  const dots = counted.filter((entry) => !entry.count).map(({ place }) => `<circle class="map-dot" cx="${x(place).toFixed(1)}" cy="${y(place).toFixed(1)}" r="1.4"/>`);
-  const bubbles = counted.filter((entry) => entry.count).sort((a, b) => b.count - a.count).map(({ place, count }) => {
+  const lakes = LAKES.map((lake) => {
+    const points = lake.shore.map(([lng, lat]) => `${px(lng).toFixed(1)},${py(lat).toFixed(1)}`).join(' ');
+    const [lx, ly] = [px(lake.at[0]), py(lake.at[1])];
+    const label = lx > 40 && lx < width - 40 && ly > 20 && ly < height - 10 ? `<text class="map-lake-name" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle">${lake.name}</text>` : '';
+    return `<polygon class="map-lake" points="${points}"/>${label}`;
+  });
+  const dots = (options.context ?? options.places).filter((place) => !model.byPlace.has(place.id) && inside(place))
+    .map((place) => `<circle class="map-dot" cx="${x(place).toFixed(1)}" cy="${y(place).toFixed(1)}" r="1.4"/>`);
+  const bubbles = [...counted].sort((a, b) => b.count - a.count).map(({ place, count }) => {
     const hot = options.highlight.has(place.region);
     const title = `${place.name}: ${num(count)} open ${count === 1 ? 'job' : 'jobs'}`;
     return `<a href="/locations/${place.id}/" tabindex="-1"><circle class="map-bubble${hot ? ' hot' : ''}" cx="${x(place).toFixed(1)}" cy="${y(place).toFixed(1)}" r="${radius(count).toFixed(1)}"><title>${escapeHtml(title)}</title></circle></a>`;
@@ -53,7 +87,7 @@ export function placeMap(model: Model, options: MapOptions): Safe {
   // Label the biggest places, skipping any that would sit on top of a label already placed.
   const placed: { x: number; y: number; w: number }[] = [];
   const labels: string[] = [];
-  for (const { place, count } of counted.filter((entry) => entry.count).sort((a, b) => b.count - a.count)) {
+  for (const { place, count } of [...counted].sort((a, b) => b.count - a.count)) {
     if (labels.length >= (options.labels ?? 8)) break;
     const lx = x(place) + radius(count) + 4;
     const ly = y(place) + 4;
@@ -65,7 +99,7 @@ export function placeMap(model: Model, options: MapOptions): Safe {
   }
 
   return html`<figure class="map">
-${raw(`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(options.label)}">${dots.join('')}${bubbles.join('')}${labels.join('')}</svg>`)}
+${raw(`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeHtml(options.label)}">${lakes.join('')}${dots.join('')}${bubbles.join('')}${labels.join('')}</svg>`)}
 <figcaption>${options.caption}</figcaption>
 </figure>`;
 }

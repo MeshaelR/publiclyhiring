@@ -2,16 +2,17 @@
   "name": "publiclyhiring",
   "version": "1.0.0",
   "private": true,
-  "description": "Public Jobs: public-sector jobs across southern Ontario, collected from employers' own career sites. A Mesh Rahman project.",
+  "description": "Public Jobs: public-sector jobs across the GTA and southern Ontario, collected from employers' own career sites.",
   "type": "module",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
     "scrape": "node scraper/run.ts",
     "build": "node site/build.ts",
     "verify": "node scripts/verify-dist.ts",
     "update": "node scraper/run.ts && node site/build.ts && node scripts/verify-dist.ts",
     "preview": "node scripts/preview.ts",
-    "homelab": "node scripts/homelab.ts",
     "probe": "node scripts/probe-employer.ts",
     "test": "node --test \"test/**/*.test.ts\"",
     "typecheck": "tsc --noEmit"
