@@ -19,7 +19,7 @@ export interface PageMeta {
   /** Extra module scripts (paths under the assets directory). */
   scripts?: string[];
   /** Marks the current section in the main navigation. */
-  section?: 'jobs' | 'employers' | 'locations' | 'categories' | 'saved';
+  section?: 'jobs' | 'gta' | 'employers' | 'locations' | 'categories' | 'saved';
   ogType?: 'website' | 'article';
   bodyClass?: string;
 }
@@ -28,6 +28,7 @@ export interface Shell { assets: string }
 
 const NAV: [NonNullable<PageMeta['section']>, string, string][] = [
   ['jobs', '/jobs/', 'Jobs'],
+  ['gta', '/gta/', 'GTA'],
   ['employers', '/employers/', 'Employers'],
   ['locations', '/locations/', 'Locations'],
   ['categories', '/categories/', 'Categories'],

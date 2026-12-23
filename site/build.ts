@@ -101,6 +101,7 @@ for (const employer of model.employers) add(pages.employerPage(model, shell, emp
 for (const category of model.categories) add(pages.categoryPage(model, shell, category.id));
 for (const sector of model.sectors) add(pages.sectorPage(model, shell, sector.id));
 for (const region of model.regions) add(pages.regionPage(model, shell, region.id));
+for (const area of model.areas) add(pages.areaPage(model, shell, area.id));
 
 // A place gets a page when it has postings or is an employer's home town (so every link has somewhere to go).
 const homeTowns = new Set(model.employers.map((employer) => employer.place));

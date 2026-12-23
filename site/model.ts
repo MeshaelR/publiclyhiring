@@ -1,6 +1,6 @@
 // Loads the registry and the collected data and shapes them for the templates.
 
-import { CATEGORIES, JOB_TYPES, SECTORS } from './shared/categories.js';
+import { AREAS, CATEGORIES, JOB_TYPES, SECTORS } from './shared/categories.js';
 import { distanceKm } from './shared/text.js';
 import { torontoToday } from '../scraper/normalize/dates.ts';
 import { loadGazetteer, type Gazetteer, type Place } from '../scraper/normalize/place.ts';
@@ -22,6 +22,8 @@ export interface SiteJob extends Job {
 }
 
 export interface Named { id: string; name: string }
+export interface Area extends Named { short: string; regions: string[] }
+export interface DayActivity { date: string; opened: number; closed: number; ran: boolean }
 export interface SectorInfo extends Named { short: string; gov: boolean }
 
 /** Whose project this is: the header, footer and structured data point back to the owner's own site. */
@@ -42,6 +44,11 @@ export interface Model {
   byEmployer: Map<string, SiteJob[]>;
   byPlace: Map<string, SiteJob[]>;
   byRegion: Map<string, SiteJob[]>;
+  /** Areas made of several regions (the GTA), with their postings. */
+  areas: Area[];
+  byArea: Map<string, SiteJob[]>;
+  /** Postings opened and closed each day over the last few weeks, oldest first. */
+  activity: DayActivity[];
   byCategory: Map<string, SiteJob[]>;
   bySector: Map<string, SiteJob[]>;
   gaz: Gazetteer;
@@ -55,6 +62,7 @@ export interface Model {
 
 export const NEW_DAYS = 3;
 export const CLOSING_SOON_DAYS = 7;
+export const ACTIVITY_DAYS = 30;
 
 const addDays = (date: string, days: number) => new Date(Date.parse(date + 'T00:00:00Z') + days * 86400000).toISOString().slice(0, 10);
 
@@ -107,6 +115,18 @@ export function loadModel(options: { dataDir: string; siteUrl: string; today?: s
   }
   jobs.sort((a, b) => Number(b.dateKnown) - Number(a.dateKnown) || b.date.localeCompare(a.date) || a.title.localeCompare(b.title) || a.path.localeCompare(b.path));
 
+  const areas: Area[] = AREAS.map((area: Area) => ({ id: area.id, name: area.name, short: area.short, regions: area.regions }));
+  const byArea = new Map(areas.map((area) => [area.id, jobs.filter((job) => area.regions.includes(job.place.region))]));
+  const events = store.readDailyEvents(addDays(today, -ACTIVITY_DAYS + 1));
+  const activity: DayActivity[] = [];
+  for (let i = ACTIVITY_DAYS - 1; i >= 0; i--) {
+    const date = addDays(today, -i);
+    const day = events.get(date);
+    activity.push({ date, opened: day?.opened ?? 0, closed: day?.closed ?? 0, ran: !!day });
+  }
+  // Leading days before the first run are not part of the record.
+  while (activity.length && !activity[0].ran) activity.shift();
+
   return {
     siteUrl: options.siteUrl.replace(/\/$/, ''),
     siteName: 'Public Jobs',
@@ -120,6 +140,9 @@ export function loadModel(options: { dataDir: string; siteUrl: string; today?: s
     byEmployer: group(jobs, (job) => job.employerId),
     byPlace: group(jobs, (job) => job.placeId),
     byRegion: group(jobs, (job) => job.place.region),
+    areas,
+    byArea,
+    activity,
     byCategory: group(jobs, (job) => job.category),
     bySector: group(jobs, (job) => job.employer.sector),
     gaz,

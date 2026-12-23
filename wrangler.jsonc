@@ -2,6 +2,8 @@
 {
   "name": "publiclyhiring",
   "compatibility_date": "2026-11-01",
+  // Pull requests get their own preview address (see .github/workflows/preview.yml).
+  "preview_urls": true,
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",

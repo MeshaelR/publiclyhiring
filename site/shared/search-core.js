@@ -1,7 +1,7 @@
 // Search over the compact index: decode, parse a query, filter and sort. Pure functions with no DOM,
 // so the same code runs in the browser and in the tests.
 
-import { CATEGORIES, JOB_TYPES, SECTORS } from './categories.js';
+import { AREAS, CATEGORIES, JOB_TYPES, SECTORS } from './categories.js';
 import { distanceKm, normalizeText, slugify, tokenize } from './text.js';
 
 export const INDEX_VERSION = 1;
@@ -53,7 +53,8 @@ export function decodeIndex(data, root = '') {
       hay: ' ' + [...titleTokens, ...tokenize(employer.name), ...tokenize(employer.short), ...tokenize(place.name), ...tokenize(category.name)].join(' '),
     };
   });
-  return { today: data.today, jobs, places, regions, employers };
+  const areas = AREAS.map((area) => ({ ...area, regionSet: new Set(regions.filter((region) => area.regions.includes(region.id))) }));
+  return { today: data.today, jobs, places, regions, employers, areas };
 }
 
 export const PARAMS = ['q', 'where', 'km', 'sector', 'cat', 'type', 'employer', 'min', 'days', 'student', 'french', 'remote', 'pay', 'sort', 'since'];
@@ -99,12 +100,14 @@ export function countFilters(state) {
   return ['sector', 'cat', 'type', 'employer', 'min', 'days', 'student', 'french', 'remote', 'pay', 'since'].filter((name) => state[name]).length;
 }
 
-/** Work out what the "where" box means: a town, a region, or nothing we know. */
+/** Work out what the "where" box means: a town, a region, an area like the GTA, or nothing we know. */
 export function resolveWhere(index, where) {
   const norm = normalizeText(where);
   if (!norm) return null;
   const exact = index.places.find((place) => place.norm === norm);
   if (exact) return { kind: 'place', place: exact };
+  const area = (index.areas ?? []).find((item) => item.aliases.includes(norm));
+  if (area) return { kind: 'area', area };
   const region = index.regions.find((item) => item.norm === norm || item.norm === norm + ' region' || item.norm === norm + ' county');
   if (region) return { kind: 'region', region };
   const starts = index.places.filter((place) => place.norm.startsWith(norm));
@@ -145,6 +148,9 @@ export function search(index, state, today = index.today) {
   } else if (where?.kind === 'region') {
     placeTest = (job) => job.place.region === where.region;
     if (state.km) note = `${where.region.name} is a whole region, so distance is not applied.`;
+  } else if (where?.kind === 'area') {
+    placeTest = (job) => where.area.regionSet.has(job.place.region);
+    if (state.km) note = `The ${where.area.short} is a whole area, so distance is not applied.`;
   } else if (where?.kind === 'unknown') {
     note = `We don’t know a place called “${state.where}”, so this is everywhere. Try the nearest town.`;
   }

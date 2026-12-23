@@ -5,6 +5,7 @@ import { CLOSING_SOON_DAYS, nearbyPlaces, type Model, type SiteJob } from '../mo
 import type { Place } from '../../scraper/normalize/place.ts';
 import type { Employer } from '../../scraper/types.ts';
 import { breadcrumbs, cards, compactList, hostOf, linkGrid, num, plural, torontoDateTime, type Crumb, type LinkCount } from './components.ts';
+import { activityChart, payBlock, placeMap } from './charts.ts';
 import { page, type PageMeta, type Shell } from './layout.ts';
 
 export interface Built { path: string; html: string; indexable: boolean; lastmod?: string; feed?: { path: string; title: string; jobs: SiteJob[] } }
@@ -31,7 +32,7 @@ function topCounts<T>(jobs: SiteJob[], key: (job: SiteJob) => string, limit: num
 
 export function placeOptions(model: Model): Safe {
   const places = model.gaz.places.filter((place) => model.byPlace.has(place.id)).sort((a, b) => a.name.localeCompare(b.name));
-  return html`<datalist id="places">${places.map((place) => html`<option value="${place.name}">`)}${model.regions
+  return html`<datalist id="places">${model.areas.map((area) => html`<option value="${area.short}" label="${area.name}">`)}${places.map((place) => html`<option value="${place.name}">`)}${model.regions
     .filter((region) => model.byRegion.has(region.id) && !model.gaz.byName.has(region.name.toLowerCase()))
     .map((region) => html`<option value="${region.name}">`)}</datalist>`;
 }
@@ -50,6 +51,8 @@ interface HubOptions {
   section?: PageMeta['section'];
   indexable: boolean;
   sections?: Safe[];
+  /** Shown between the heading and the list (a map, a row of figures). */
+  extra?: Safe;
   feedTitle?: string;
   emptyText?: string;
 }
@@ -66,6 +69,7 @@ ${crumbs.nav}
 <p class="lead">${options.intro}</p>
 <p class="hub-actions"><a class="btn btn-primary" href="${options.searchHref}">Search and filter these jobs</a>${feedPath ? html` <a class="btn" href="${feedPath}">RSS feed</a>` : ''}</p>
 </header>
+${options.extra ?? ''}
 <div class="hub-body">
 <section>
 <h2 class="list-title">${options.jobs.length > HUB_LIMIT ? `Latest ${HUB_LIMIT} of ${num(options.jobs.length)} postings` : 'Open postings'}</h2>
@@ -159,7 +163,52 @@ export function regionPage(model: Model, shell: Shell, regionId: string): Built 
     section: 'locations',
     indexable: jobs.length >= MIN_PLACE_JOBS,
     feedTitle: `Public-sector jobs in ${name}`,
-    sections: [side('Places', places), side('Categories', categories)],
+    sections: [
+      ...model.areas.filter((area) => area.regions.includes(regionId)).map((area) => side(`The rest of the ${area.short}`, [{ name: `All of the ${area.short}`, count: model.byArea.get(area.id)!.length, path: `/${area.id}/` }])),
+      side('Places', places), side('Categories', categories), payBlock(jobs, `Pay in ${name}`),
+    ],
+  });
+}
+
+export function areaPage(model: Model, shell: Shell, areaId: string): Built {
+  const area = model.areas.find((item) => item.id === areaId)!;
+  const jobs = model.byArea.get(areaId) ?? [];
+  const regionIds = new Set(area.regions);
+  const regions = area.regions.filter((id) => model.byRegion.has(id)).map((id) => ({ name: regionName(model, id), count: model.byRegion.get(id)!.length, path: `/regions/${id}/` }));
+  const categories = topCounts(jobs, (job) => job.category, 12).filter(([id]) => id !== 'other').map(([id, count]) => ({ name: categoryName(model, id), count, path: q({ where: area.short, cat: id }) }));
+  const employers = topCounts(jobs, (job) => job.employerId, 12).map(([id, count]) => ({ name: model.employerById.get(id)!.name, count, path: `/employers/${id}/` }));
+  const weekAgo = new Date(Date.parse(model.today + 'T00:00:00Z') - 7 * 86400000).toISOString().slice(0, 10);
+  const fresh = jobs.filter((job) => job.dateKnown && job.date >= weekAgo).length;
+  const closing = jobs.filter((job) => job.closingSoon).length;
+  const gov = jobs.filter((job) => model.sectors.find((sector) => sector.id === job.employer.sector)?.gov).length;
+  const extra = html`<div class="area-top">
+<ul class="stats">
+<li><a href="${q({ where: area.short })}"><b>${num(jobs.length)}</b><span>open postings</span></a></li>
+<li><a href="${q({ where: area.short, sector: 'gov' })}"><b>${num(gov)}</b><span>government only</span></a></li>
+<li><a href="${q({ where: area.short, days: '7' })}"><b>${num(fresh)}</b><span>new this week</span></a></li>
+<li><a href="${q({ where: area.short, sort: 'closing' })}"><b>${num(closing)}</b><span>closing soon</span></a></li>
+</ul>
+${placeMap(model, {
+    places: model.gaz.places.filter((place) => regionIds.has(place.region)),
+    highlight: regionIds, maxRadius: 34, labels: 10, width: 720,
+    label: `Map of open public-sector postings across the ${area.short}, by town`,
+    caption: html`Each circle is a town, sized by its open postings. ${regions.map((region, i) => html`${i ? ' · ' : ''}<a href="${region.path}">${region.name}</a> <span class="count">${num(region.count)}</span>`)}`,
+  })}
+</div>`;
+  return hub(model, shell, {
+    path: `/${area.id}/`,
+    title: `Public-sector jobs in the ${area.short} (${area.name})`,
+    description: `${plural(jobs.length, 'open public-sector job')} across Toronto, Peel, York, Durham and Halton from ${plural(employersIn(jobs), 'employer')}: cities, regions, hospitals, transit, colleges and agencies, straight from their career sites.`,
+    h1: `Public-sector jobs in the ${area.short}`,
+    intro: html`${plural(jobs.length, 'open job')} at ${plural(employersIn(jobs), 'public employer')} across Toronto, Peel, York, Durham and Halton. Same deal as everywhere else here: every posting links back to the employer, and you apply on their site.`,
+    jobs,
+    trail: [{ name: 'Locations', path: '/locations/' }, { name: area.name }],
+    searchHref: q({ where: area.short }),
+    section: 'gta',
+    indexable: jobs.length > 0,
+    feedTitle: `Public-sector jobs in the ${area.short}`,
+    extra,
+    sections: [side('Regions', regions), payBlock(jobs, `Pay in the ${area.short}`), side('Kinds of work', categories), side('Hiring the most', employers)],
   });
 }
 
@@ -182,7 +231,7 @@ export function categoryPage(model: Model, shell: Shell, categoryId: string): Bu
     section: 'categories',
     indexable: jobs.length > 0 && categoryId !== 'other',
     feedTitle: `${name} jobs · Public Jobs`,
-    sections: [side('Where the jobs are', places), side('Employers hiring', employers)],
+    sections: [payBlock(jobs, 'Pay in this category'), side('Where the jobs are', places), side('Employers hiring', employers)],
   });
 }
 
@@ -368,24 +417,36 @@ export function homePage(model: Model, shell: Shell): Built {
   const monthAgo = new Date(Date.parse(model.today + 'T00:00:00Z') - 45 * 86400000).toISOString().slice(0, 10);
   const addedByDay: Record<string, number> = {};
   for (const job of model.jobs) if (!job.bootstrap && job.firstSeen >= monthAgo) addedByDay[job.firstSeen] = (addedByDay[job.firstSeen] ?? 0) + 1;
+  const gta = model.areas.find((area) => area.id === 'gta')!;
+  const gtaJobs = model.byArea.get('gta') ?? [];
+  const gtaRegions = gta.regions.filter((id) => model.byRegion.has(id)).map((id) => ({ id, name: regionName(model, id), count: model.byRegion.get(id)!.length }));
+  const jump = [
+    { name: 'GTA', path: '/gta/', count: gtaJobs.length },
+    ...gtaRegions.map((region) => ({ name: region.name.replace(/ Region$/, ''), path: `/regions/${region.id}/`, count: region.count })),
+    ...['hamilton', 'waterloo-region', 'ottawa'].filter((id) => model.byRegion.has(id)).map((id) => ({ name: regionName(model, id).replace(/ Region$/, ''), path: `/regions/${id}/`, count: model.byRegion.get(id)!.length })),
+  ];
+  const widest = Math.max(1, ...gtaRegions.map((region) => region.count));
+  const gtaShare = model.jobs.length ? Math.round((gtaJobs.length / model.jobs.length) * 100) : 0;
   const body = html`<section class="hero">
 <div class="wrap">
-<p class="eyebrow">southern ontario · read 4 times a day</p>
-<h1>Public-sector jobs across southern Ontario, in one place.<span class="cursor" aria-hidden="true"></span></h1>
-<p class="lead">Cities, regions, hospitals, colleges, agencies and utilities, read straight from their own career sites. You still apply on the employer’s site, this just saves you checking a few hundred of them.</p>
+<p class="eyebrow">toronto + the gta · and the rest of southern ontario</p>
+<h1>Public-sector jobs in the GTA and southern Ontario, in one place.<span class="cursor" aria-hidden="true"></span></h1>
+<p class="lead">Cities, regions, hospitals, transit, colleges and agencies, read straight from their own career sites four times a day. You still apply on the employer’s site, this just saves you checking ${num(collected)} of them.</p>
 <form class="home-search" action="/jobs/" method="get" role="search">
 <label class="field grow"><span class="label">What</span><input type="search" name="q" placeholder="Job title or keyword" autocomplete="off"></label>
-<label class="field grow"><span class="label">Where</span><input type="text" name="where" list="places" placeholder="City, town or region" autocomplete="off"></label>
+<label class="field grow"><span class="label">Where</span><input type="text" name="where" list="places" placeholder="GTA, a city, town or region" autocomplete="off"></label>
 <button class="btn btn-primary" type="submit">Search jobs →</button>
 </form>
 ${placeOptions(model)}
+<nav class="jump" aria-label="Jump to an area"><span class="label">Jump to</span>${jump.map((item) => html`<a href="${item.path}">${item.name} <span class="count">${num(item.count)}</span></a>`)}</nav>
 <ul class="stats">
 <li><a href="/jobs/"><b>${num(model.jobs.length)}</b><span>open postings</span></a></li>
-<li><a href="${q({ sector: 'gov' })}"><b>${num(gov)}</b><span>government only</span></a></li>
+<li><a href="/gta/"><b>${num(gtaJobs.length)}</b><span>in the gta</span></a></li>
 <li><a href="/new/"><b>${num(fresh)}</b><span>new this week</span></a></li>
 <li><a href="/closing-soon/"><b>${num(closing)}</b><span>closing soon</span></a></li>
 </ul>
 <ul class="quick">
+<li><a href="${q({ sector: 'gov' })}">government only <span class="count">${num(gov)}</span></a></li>
 <li><a href="/students/">students &amp; co-op <span class="count">${num(students)}</span></a></li>
 <li><a href="/employers/">${num(model.employers.length)} employers</a></li>
 <li data-since data-added="${JSON.stringify(addedByDay)}" hidden><a href="/jobs/">new since your last visit <span class="count" data-since-count></span></a></li>
@@ -393,7 +454,25 @@ ${placeOptions(model)}
 </div>
 </section>
 <div class="wrap home">
+<section class="where">
+<div class="section-head"><h2>Where the jobs are</h2><a href="/locations/">All locations</a></div>
+<div class="where-grid">
+${placeMap(model, {
+    places: model.gaz.places,
+    highlight: new Set(gta.regions),
+    label: `Map of open public-sector postings across southern Ontario by town, with the GTA highlighted`,
+    caption: html`Each circle is a town, sized by its open postings. <span class="key-hot">Gold</span> is the GTA.`,
+  })}
+<div class="gta-card">
+<p class="gta-big"><b>${num(gtaJobs.length)}</b> open in the GTA</p>
+<p class="muted small">That is ${gtaShare}% of everything here, from ${plural(employersIn(gtaJobs), 'employer')}.</p>
+<ul class="region-bars">${gtaRegions.map((region) => html`<li><a href="/regions/${region.id}/"><span class="bar-name">${region.name}</span>${raw(`<svg class="bar-track" viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect class="bar-bg" width="100" height="8" rx="4"/><rect class="bar-fill" width="${Math.max(2, Math.round((region.count / widest) * 100))}" height="8" rx="4"/></svg>`)}<span class="bar-count">${num(region.count)}</span></a></li>`)}</ul>
+<p><a class="btn btn-primary" href="/gta/">Browse GTA jobs</a></p>
+</div>
+</div>
+</section>
 <section><div class="section-head"><h2>Just posted</h2><a href="/new/">All new jobs</a></div>${cards(latest)}</section>
+<section><div class="section-head"><h2>How busy it has been</h2><a href="/sources/">Sources</a></div>${activityChart(model)}</section>
 <section><div class="section-head"><h2>Browse by region</h2><a href="/locations/">All locations</a></div>${linkGrid(regions, 'tile-grid')}</section>
 <section><div class="section-head"><h2>Browse by category</h2><a href="/categories/">All categories</a></div>${linkGrid(categories, 'tile-grid')}</section>
 <section class="two-col">
