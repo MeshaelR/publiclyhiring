@@ -19,7 +19,7 @@ export interface PageMeta {
   /** Extra module scripts (paths under the assets directory). */
   scripts?: string[];
   /** Marks the current section in the main navigation. */
-  section?: 'jobs' | 'employers' | 'locations' | 'categories' | 'saved';
+  section?: 'jobs' | 'gta' | 'employers' | 'locations' | 'categories' | 'saved';
   ogType?: 'website' | 'article';
   bodyClass?: string;
 }
@@ -28,6 +28,7 @@ export interface Shell { assets: string }
 
 const NAV: [NonNullable<PageMeta['section']>, string, string][] = [
   ['jobs', '/jobs/', 'Jobs'],
+  ['gta', '/gta/', 'GTA'],
   ['employers', '/employers/', 'Employers'],
   ['locations', '/locations/', 'Locations'],
   ['categories', '/categories/', 'Categories'],
@@ -39,6 +40,7 @@ const basePath = (siteUrl: string) => new URL(siteUrl).pathname.replace(/\/+$/, 
 export function page(model: Model, shell: Shell, meta: PageMeta, body: Safe): string {
   const url = model.siteUrl + (meta.canonical ?? meta.path);
   const fullTitle = meta.path === '/' ? meta.title : `${meta.title} · ${model.siteName}`;
+  const collected = model.employers.filter((employer) => employer.adapter !== 'link-only').length;
   return html`<!doctype html>
 <html lang="en-CA"${raw(basePath(model.siteUrl) ? ` data-base="${basePath(model.siteUrl)}"` : '')}>
 <head>
@@ -87,7 +89,7 @@ ${body}
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-about">
-<p>Public Jobs is a side project by <a href="${model.owner.url}/">${model.owner.name}</a>. It reads the career sites of ${model.employers.length.toLocaleString('en-CA')} public employers in southern Ontario four times a day, and every posting links back to the employer, so you apply there.</p>
+<p>Public Jobs is a side project by <a href="${model.owner.url}/">${model.owner.name}</a>. It reads the career sites of ${collected.toLocaleString('en-CA')} public employers in the GTA and southern Ontario four times a day and links to ${(model.employers.length - collected).toLocaleString('en-CA')} more. Every posting links back to the employer, so you apply there.</p>
 <p>Independent. Not a government website, and not connected to any employer listed here.</p>
 </div>
 <nav class="footer-nav" aria-label="Footer">

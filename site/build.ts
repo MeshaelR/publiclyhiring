@@ -1,6 +1,6 @@
 // Static site generator: reads ./data and sources/, writes the whole site to ./dist.
 //   node site/build.ts [--data data] [--out dist] [--today YYYY-MM-DD]
-// Environment: SITE_URL (default https://publicjobs.meshrahman.com), CONTACT_URL (default the meshrahman.com contact page).
+// Environment: SITE_URL (default https://publicjobs.meshrahman.com), CONTACT_URL (default the owner's contact page).
 // SITE_URL may include a path (https://name.github.io/publiclyhiring): every link in the site then starts with it.
 
 import { createHash } from 'node:crypto';
@@ -101,6 +101,7 @@ for (const employer of model.employers) add(pages.employerPage(model, shell, emp
 for (const category of model.categories) add(pages.categoryPage(model, shell, category.id));
 for (const sector of model.sectors) add(pages.sectorPage(model, shell, sector.id));
 for (const region of model.regions) add(pages.regionPage(model, shell, region.id));
+for (const area of model.areas) add(pages.areaPage(model, shell, area.id));
 
 // A place gets a page when it has postings or is an employer's home town (so every link has somewhere to go).
 const homeTowns = new Set(model.employers.map((employer) => employer.place));
@@ -142,7 +143,7 @@ for (const page of built) write(page.path, page.html);
 const pageEntries = built.filter((page) => page.indexable).map((page) => ({ path: page.path, lastmod: page.lastmod }));
 for (const [path, content] of sitemaps(model, pageEntries, jobEntries)) write(path, content);
 write('/robots.txt', robotsTxt(model));
-// A small public summary for other sites to show a live count (the Public Jobs card on meshrahman.com reads it).
+// A small public summary other sites can read for a live count.
 // _headers lets any site fetch it from the browser. `site` lets the publish job recognise this site at an address.
 const weekAgo = new Date(Date.parse(model.today + 'T00:00:00Z') - 7 * 86400000).toISOString().slice(0, 10);
 write('/summary.json', JSON.stringify({

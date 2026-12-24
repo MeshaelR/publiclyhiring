@@ -56,3 +56,14 @@ export const JOB_TYPES = [
   { id: 'student', name: 'Student / co-op' },
   { id: 'volunteer', name: 'Volunteer' },
 ];
+
+/** Areas made of several regions. The GTA is the City of Toronto plus the four regions around it. */
+export const AREAS = [
+  {
+    id: 'gta',
+    name: 'Greater Toronto Area',
+    short: 'GTA',
+    regions: ['toronto', 'peel-region', 'york-region', 'durham-region', 'halton-region'],
+    aliases: ['gta', 'the gta', 'greater toronto area', 'greater toronto', 'toronto area'],
+  },
+];

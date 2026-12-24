@@ -4,8 +4,7 @@ name: Update jobs and publish
 # Where it publishes is decided by what is set up (see "Going live" in README.md):
 #   - Cloudflare, when the CLOUDFLARE_API_TOKEN secret is set (its workers.dev address is found by itself);
 #   - otherwise GitHub Pages, when the repository variable PUBLISH_TO_PAGES is "true" (public repositories);
-#   - otherwise nowhere: pushes and manual runs still test and build, and the scheduled collections are skipped
-#     so a private repository's free Actions minutes are not spent (run it at home instead).
+#   - otherwise nowhere: pushes and manual runs still test and build, and the scheduled collections are skipped.
 # A push of new code rebuilds from the saved postings without reading the career sites again.
 
 on:
@@ -201,7 +200,7 @@ jobs:
 
       - name: Not published
         if: env.TARGET == 'none'
-        run: echo "::notice::Built and checked, not published - no hosting is set up. See \"Going live\" in README.md, or run it at home."
+        run: echo "::notice::Built and checked, not published - no hosting is set up. See \"Going live\" in README.md."
 
       - name: Open or update the issue for sources that keep failing
         if: steps.collect.outcome == 'success'

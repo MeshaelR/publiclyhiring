@@ -48,6 +48,28 @@ export class Store {
     return this.write(join(this.dir, 'state', `${state.employerId}.json`), content);
   }
 
+  /** Postings opened and closed on each day from `from` (YYYY-MM-DD) onwards, read from the event log. */
+  readDailyEvents(from: string): Map<string, { opened: number; closed: number }> {
+    const out = new Map<string, { opened: number; closed: number }>();
+    const root = join(this.dir, 'events');
+    if (!existsSync(root)) return out;
+    for (const year of readdirSync(root).sort()) {
+      for (const month of readdirSync(join(root, year)).sort()) {
+        for (const file of readdirSync(join(root, year, month)).sort()) {
+          const date = `${year}-${month}-${file.slice(0, 2)}`;
+          if (!file.endsWith('.ndjson') || date < from) continue;
+          const day = { opened: 0, closed: 0 };
+          for (const line of readFileSync(join(root, year, month, file), 'utf8').split('\n')) {
+            if (line.includes('"type":"opened"')) day.opened++;
+            else if (line.includes('"type":"closed"')) day.closed++;
+          }
+          out.set(date, day);
+        }
+      }
+    }
+    return out;
+  }
+
   /** Every stored state, keyed by employer id. */
   readAllStates(): Map<string, EmployerState> {
     const out = new Map<string, EmployerState>();

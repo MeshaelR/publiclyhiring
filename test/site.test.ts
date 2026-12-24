@@ -79,6 +79,9 @@ test('search: filters, distance, sorting and the address-bar round trip', () => 
     assert.equal(run('where=Brampton&km=50').jobs.length, 5);
     assert.equal(run('where=Peel').where!.kind, 'region');
     assert.equal(run('where=Peel').jobs.length, 4);
+    assert.equal(run('where=GTA').where!.kind, 'area');
+    assert.equal(run('where=greater+toronto+area').jobs.length, model.byArea.get('gta')!.length);
+    assert.match(run('where=GTA&km=25').note, /whole area/);
     assert.match(run('where=Atlantis').note, /don’t know a place/);
     assert.equal(run('where=Atlantis').jobs.length, 5);
     assert.deepEqual(titles('sector=gov').includes('Registered Nurse'), false, 'a university is not government');
@@ -157,6 +160,9 @@ test('build: a sample site builds and passes every publish check', () => {
     assert.match(readFileSync(join(outDir, '_headers'), 'utf8'), /\/summary\.json\n  Access-Control-Allow-Origin: \*/);
     assert.match(readFileSync(join(outDir, 'index.html'), 'utf8'), /data-added="\{&quot;2026-12-07&quot;:1\}"/);
     assert.match(readFileSync(join(outDir, 'robots.txt'), 'utf8'), /Sitemap: https:\/\/example\.test\/sitemap\.xml/);
+    const gta = readFileSync(join(outDir, 'gta', 'index.html'), 'utf8');
+    assert.match(gta, /<h1>Public-sector jobs in the GTA<\/h1>/);
+    assert.match(gta, /<svg viewBox="0 0 640 \d+" role="img"/);
   } finally {
     rmSync(dataDir, { recursive: true, force: true });
     rmSync(outDir, { recursive: true, force: true });

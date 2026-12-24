@@ -18,7 +18,7 @@ import { normalizeJob } from './normalize/index.ts';
 import { loadGazetteer, resolvePlace } from './normalize/place.ts';
 import { reconcile } from './reconcile.ts';
 import { Store, type JobEvent } from './store.ts';
-import { ScrapeError, type Employer, type Job, type RawJob, type SourceHealth } from './types.ts';
+import { ScrapeError, type Employer, type Job, type SourceHealth } from './types.ts';
 
 const REFRESH_AFTER_DAYS = 10;
 
