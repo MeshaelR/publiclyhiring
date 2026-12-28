@@ -75,11 +75,12 @@ ${meta.structured ?? []}
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="wrap header-row">
-<p class="brand"><a class="brand-home" href="${model.owner.url}/">mesh rahman</a><span class="brand-sep" aria-hidden="true">/</span><a class="brand-site" href="/">public jobs</a></p>
+<p class="brand"><a class="brand-site" href="/">public jobs</a> <span class="brand-by">by</span> <a class="brand-home" href="${model.owner.url}/">mesh rahman</a></p>
 <nav class="nav" aria-label="Main">
 ${NAV.map(([id, href, label]) => html`<a href="${href}"${meta.section === id ? raw(' aria-current="page"') : ''}>${label}</a>`)}
 </nav>
 <a class="nav-saved" href="/saved/"${meta.section === 'saved' ? raw(' aria-current="page"') : ''}>saved<span class="count" data-saved-count hidden></span></a>
+<a class="nav-owner" href="${model.owner.url}/">meshrahman.com <span aria-hidden="true">↗</span></a>
 </div>
 </header>
 <main id="main">
@@ -89,7 +90,7 @@ ${body}
 <div class="wrap">
 <div class="footer-grid">
 <div class="footer-about">
-<p>Public Jobs is a side project by <a href="${model.owner.url}/">${model.owner.name}</a>. It reads the career sites of ${collected.toLocaleString('en-CA')} public employers in the GTA and southern Ontario four times a day and links to ${(model.employers.length - collected).toLocaleString('en-CA')} more. Every posting links back to the employer, so you apply there.</p>
+<p>Public Jobs is built and run by <a href="${model.owner.url}/">${model.owner.name}</a>, an engineer in Toronto. It reads the career sites of ${collected.toLocaleString('en-CA')} public employers in the GTA and southern Ontario four times a day and links to ${(model.employers.length - collected).toLocaleString('en-CA')} more. Every posting links back to the employer, so you apply there.</p>
 <p>Independent. Not a government website, and not connected to any employer listed here.</p>
 </div>
 <nav class="footer-nav" aria-label="Footer">
@@ -97,8 +98,15 @@ ${body}
 <a href="/new/">New this week</a><a href="/locations/">Locations</a><a href="/sources/">Sources</a>
 <a href="/closing-soon/">Closing soon</a><a href="/categories/">Categories</a><a href="/privacy/">Privacy</a>
 <a href="/students/">Students &amp; co-op</a><a href="/sectors/">Sectors</a><a href="/terms/">Terms</a>
+<a href="/gta/">Jobs in the GTA</a><a href="/saved/">Saved jobs</a><a href="/feeds/">RSS feeds</a>
 </nav>
-<p class="footer-mono"><a href="${model.owner.url}/">meshrahman.com</a> · <a href="/feeds/">RSS</a> · <a href="${model.contactUrl}">Contact</a></p>
+<nav class="footer-owner" aria-label="More from ${model.owner.name}">
+<a class="footer-owner-home" href="${model.owner.url}/">meshrahman.com <span aria-hidden="true">↗</span></a>
+<a href="${model.owner.story}">Why I built this</a>
+<a href="${model.owner.url}/projects/">My other projects</a>
+<a href="${model.owner.url}/essays/">Essays</a>
+<a href="${model.contactUrl}">Contact me</a>
+</nav>
 </div>
 <p class="dialup" data-dialup hidden><span aria-hidden="true">▸ CONNECTED 56.0 kbps · </span><span data-dialup-line></span></p>
 </div>

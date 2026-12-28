@@ -449,10 +449,13 @@ export function homePage(model: Model, shell: Shell): Built {
   ];
   const gtaShare = model.jobs.length ? Math.round((gtaJobs.length / model.jobs.length) * 100) : 0;
   const body = html`<section class="hero">
-<div class="wrap">
+<div class="wrap hero-grid">
+<div class="hero-intro">
 <p class="eyebrow">toronto + the gta · and the rest of southern ontario</p>
 <h1>Public-sector jobs in the GTA and southern Ontario, in one place.<span class="cursor" aria-hidden="true"></span></h1>
 <p class="lead">Cities, regions, hospitals, transit, colleges and agencies, read straight from their own career sites four times a day. You still apply on the employer’s site, this just saves you checking ${num(collected)} of them.</p>
+</div>
+<div class="hero-search">
 <form class="home-search" action="/jobs/" method="get" role="search">
 <label class="field grow"><span class="label">What</span><input type="search" name="q" placeholder="Job title or keyword" autocomplete="off"></label>
 <label class="field grow"><span class="label">Where</span><input type="text" name="where" list="places" placeholder="GTA, a city, town or region" autocomplete="off"></label>
@@ -460,6 +463,14 @@ export function homePage(model: Model, shell: Shell): Built {
 </form>
 ${placeOptions(model)}
 <nav class="jump" aria-label="Jump to an area"><span class="label">Jump to</span>${jump.map((item) => html`<a href="${item.path}">${item.name} <span class="count">${num(item.count)}</span></a>`)}</nav>
+</div>
+<aside class="hero-note" aria-labelledby="why">
+<h2 class="kicker" id="why">Why I built this</h2>
+<p>Hi, I’m <a href="${model.owner.url}/">Mesh</a>. Every city, hospital, college and agency in Ontario runs its own career site, and none of them talk to each other. If you wanted a public-sector job in the GTA you had to open a few dozen tabs, and then do it again next week.</p>
+<p>So I built this, and now it’s one search. It costs me $0 a month to run (it sits on a subdomain of my own site, which I was paying for anyway), and it still gets things wrong sometimes, so if you spot something, <a href="${model.contactUrl}">tell me</a>.</p>
+<p class="hero-note-links"><a href="${model.owner.story}">The longer story</a><a href="${model.owner.url}/projects/">My other projects</a></p>
+</aside>
+<div class="hero-stats">
 <ul class="stats">
 <li><a href="/jobs/"><b>${num(model.jobs.length)}</b><span>open postings</span></a></li>
 <li><a href="/gta/"><b>${num(gtaJobs.length)}</b><span>in the gta</span></a></li>
@@ -472,6 +483,7 @@ ${placeOptions(model)}
 <li><a href="/employers/">${num(model.employers.length)} employers</a></li>
 <li data-since data-added="${JSON.stringify(addedByDay)}" hidden><a href="/jobs/">new since your last visit <span class="count" data-since-count></span></a></li>
 </ul>
+</div>
 </div>
 </section>
 <div class="wrap home">
@@ -665,7 +677,7 @@ export function aboutPage(model: Model, shell: Shell): Built {
 <li>When a posting disappears from the employer’s site, it disappears from here within hours.</li>
 </ul>
 <p>The <a href="/sources/">sources page</a> shows every employer, where its postings come from and when it was last read.</p>
-<p>The longer story of why I built it, with the numbers, is <a href="${model.owner.url}/essays/why-i-built-public-jobs/">on my site</a>.</p>
+<p>The longer story of why I built it, with the numbers, is <a href="${model.owner.story}">on my site</a>.</p>
 <h2 id="bot">The crawler</h2>
 <p>The program calls itself <code>PublicJobsBot</code>. It follows each site’s <code>robots.txt</code>, makes at most one request a second to any one site, reads only public job postings, and never signs in, fills in forms or works around a block. Where a career site says no, the employer is listed with a link to its careers page and nothing else.</p>
 <h2 id="employers">For employers</h2>
