@@ -27,7 +27,7 @@ export interface DayActivity { date: string; opened: number; closed: number; ran
 export interface SectorInfo extends Named { short: string; gov: boolean }
 
 /** Whose project this is: the header, footer and structured data point back to the owner's own site. */
-export const OWNER = { name: 'Mesh Rahman', url: 'https://meshrahman.com' } as const;
+export const OWNER = { name: 'Mesh Rahman', url: 'https://meshrahman.com', story: 'https://meshrahman.com/essays/why-i-built-public-jobs/' } as const;
 
 export interface Model {
   siteUrl: string;
