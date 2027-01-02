@@ -32,3 +32,245 @@
 {"type":"opened","date":"2027-01-01","key":"experienced-police-constable-j11260249","employerId":"peterborough-police-service","title":"Experienced Police Constable"}
 {"type":"closed","date":"2027-01-01","key":"registered-nurse-st-john-s-rehab-a3-neurology-and-oncology-16253","employerId":"sunnybrook","title":"Registered Nurse - St. John's Rehab: A3 Neurology/ and Oncology Rehab Programs"}
 {"type":"opened","date":"2027-01-01","key":"police-constable-cadet-in-training-1-1291903047","employerId":"york-regional-police","title":"Police Constable - Cadet in Training 1"}
+{"type":"closed","date":"2027-01-01","key":"nuclear-medicine-technologist-35-000-signing-bonus-j07250352","employerId":"bluewater-health","title":"Nuclear Medicine Technologist - $35,000 Signing Bonus"}
+{"type":"closed","date":"2027-01-01","key":"assistant-instructor-sports-117ac6bfe5","employerId":"city-of-barrie","title":"Assistant Instructor (Sports)"}
+{"type":"closed","date":"2027-01-01","key":"facility-services-custodian-pt-b4f19f9354","employerId":"city-of-barrie","title":"Facility Services Custodian (PT)"}
+{"type":"closed","date":"2027-01-01","key":"fitness-attendant-part-time-8005d18f43","employerId":"city-of-barrie","title":"Fitness Attendant (Part-time)"}
+{"type":"closed","date":"2027-01-01","key":"group-fitness-instructor-db09b12507","employerId":"city-of-barrie","title":"Group Fitness Instructor"}
+{"type":"closed","date":"2027-01-01","key":"horticulture-labourer-pt-8f801dde08","employerId":"city-of-barrie","title":"Horticulture Labourer (PT)"}
+{"type":"closed","date":"2027-01-01","key":"instructor-sports-part-time-0497ca2cc9","employerId":"city-of-barrie","title":"Instructor (Sports)"}
+{"type":"closed","date":"2027-01-01","key":"personal-trainer-part-time-204516a12a","employerId":"city-of-barrie","title":"Personal Trainer (Part-time)"}
+{"type":"closed","date":"2027-01-01","key":"program-monitor-sports-gym-aa4c9f59a3","employerId":"city-of-barrie","title":"Program Monitor (Sports/Gym)"}
+{"type":"closed","date":"2027-01-01","key":"recreation-client-services-representative-7ccef5288a","employerId":"city-of-barrie","title":"Recreation Client Services Representative"}
+{"type":"closed","date":"2027-01-01","key":"recreation-facility-attendant-ce0e48a049","employerId":"city-of-barrie","title":"Recreation Facility Attendant"}
+{"type":"closed","date":"2027-01-01","key":"letter-carrier-delivery-agent-607415317","employerId":"canada-post","title":"Letter Carrier - Delivery Agent"}
+{"type":"closed","date":"2027-01-01","key":"post-office-assistant-term-608195417","employerId":"canada-post","title":"Post Office Assistant - Term"}
+{"type":"closed","date":"2027-01-01","key":"postal-clerk-retail-counter-clerk-605703717","employerId":"canada-post","title":"Postal Clerk - Retail Counter Clerk"}
+{"type":"closed","date":"2027-01-01","key":"postal-clerk-retail-counter-clerk-609066117","employerId":"canada-post","title":"Postal Clerk - Retail Counter Clerk"}
+{"type":"closed","date":"2027-01-01","key":"rural-and-suburban-mail-carrier-on-call-relief-604785717","employerId":"canada-post","title":"Rural and Suburban Mail Carrier, On-call Relief"}
+{"type":"closed","date":"2027-01-01","key":"rural-and-suburban-mail-carrier-on-call-relief-607243217","employerId":"canada-post","title":"Rural and Suburban Mail Carrier, On-call Relief"}
+{"type":"closed","date":"2027-01-01","key":"rural-and-suburban-mail-carrier-on-call-relief-607402117","employerId":"canada-post","title":"Rural and Suburban Mail Carrier, On-call Relief"}
+{"type":"closed","date":"2027-01-01","key":"rural-and-suburban-mail-carrier-on-call-relief-607407017","employerId":"canada-post","title":"Rural and Suburban Mail Carrier, On-call Relief"}
+{"type":"closed","date":"2027-01-01","key":"fitness-instructor-3157","employerId":"city-of-kawartha-lakes","title":"Fitness Instructor"}
+{"type":"closed","date":"2027-01-01","key":"skill-specific-trainer-3156","employerId":"city-of-kawartha-lakes","title":"Skill Specific Trainer"}
+{"type":"closed","date":"2027-01-01","key":"early-childhood-educator-early-learning-development-7233152","employerId":"holland-bloorview","title":"Early Childhood Educator - Early Learning Development"}
+{"type":"closed","date":"2027-01-01","key":"vice-chair-research-ethics-board-7217989","employerId":"holland-bloorview","title":"Vice-Chair, Research Ethics Board"}
+{"type":"closed","date":"2027-01-01","key":"fencing-program-instructor-i-599240","employerId":"city-of-markham","title":"Fencing Program Instructor I"}
+{"type":"closed","date":"2027-01-01","key":"learn-to-skate-program-instructor-thornhill-community-centre-599694","employerId":"city-of-markham","title":"Learn to Skate Program Instructor – Thornhill Community Centre"}
+{"type":"closed","date":"2027-01-01","key":"operations-associate-286976","employerId":"city-of-waterloo","title":"Operations Associate"}
+{"type":"closed","date":"2027-01-01","key":"program-instructor-group-movement-i-e-youth-strength-266839","employerId":"city-of-waterloo","title":"Program Instructor - Group Movement (i.e. youth, strength training, group fitness)"}
+{"type":"closed","date":"2027-01-01","key":"medical-laboratory-assistant-anatomical-pathology-3743990017622396","employerId":"halton-healthcare","title":"Medical Laboratory Assistant - Anatomical Pathology"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapy-assistant-physiotherapy-assistant-ota-3743990017622156","employerId":"halton-healthcare","title":"Occupational Therapy Assistant/Physiotherapy Assistant (OTA/PTA)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-3743990017622006","employerId":"halton-healthcare","title":"Registered Nurse"}
+{"type":"closed","date":"2027-01-01","key":"registered-practical-nurse-3743990017622476","employerId":"halton-healthcare","title":"Registered Practical Nurse"}
+{"type":"closed","date":"2027-01-01","key":"registered-practical-nurse-3743990017622556","employerId":"halton-healthcare","title":"Registered Practical Nurse"}
+{"type":"closed","date":"2027-01-01","key":"registered-practical-nurse-hemodialysis-3743990017622186","employerId":"halton-healthcare","title":"Registered Practical Nurse - Hemodialysis"}
+{"type":"closed","date":"2027-01-01","key":"retail-associate-3743990017622086","employerId":"halton-healthcare","title":"Retail Associate"}
+{"type":"closed","date":"2027-01-01","key":"secretary-3743990017622224","employerId":"halton-healthcare","title":"Secretary"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-000000054489","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-000000054526","employerId":"lakeridge-health","title":"Registered Nurse"}
+{"type":"closed","date":"2027-01-01","key":"registered-respiratory-therapist-000000054672","employerId":"lakeridge-health","title":"Registered Respiratory Therapist"}
+{"type":"closed","date":"2027-01-01","key":"data-platform-solution-architect-744000165371094","employerId":"university-health-network","title":"Data Platform Solution Architect"}
+{"type":"closed","date":"2027-01-01","key":"disability-case-coordinator-i-744000166494219","employerId":"university-health-network","title":"Disability Case Coordinator I"}
+{"type":"closed","date":"2027-01-01","key":"medical-laboratory-technologist-genetics-744000153240199","employerId":"university-health-network","title":"Medical Laboratory Technologist, Genetics"}
+{"type":"closed","date":"2027-01-01","key":"medical-laboratory-technologist-genetics-744000155812410","employerId":"university-health-network","title":"Medical Laboratory Technologist, Genetics"}
+{"type":"closed","date":"2027-01-01","key":"neurophysiology-technologist-744000166457249","employerId":"university-health-network","title":"Neurophysiology Technologist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-744000168309603","employerId":"university-health-network","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"personal-support-worker-brain-program-744000168918109","employerId":"university-health-network","title":"Personal Support Worker - Brain Program"}
+{"type":"closed","date":"2027-01-01","key":"pharmacy-technician-talent-pool-744000157534119","employerId":"university-health-network","title":"Pharmacy Technician - Talent Pool"}
+{"type":"closed","date":"2027-01-01","key":"physiotherapist-744000169406759","employerId":"university-health-network","title":"Physiotherapist"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-malignant-hematology-oncology-talent-pool-744000114747187","employerId":"university-health-network","title":"Registered Nurse, Malignant Hematology/Oncology - Talent Pool"}
+{"type":"closed","date":"2027-01-01","key":"sterilizer-technician-medical-device-reprocessing-744000165080432","employerId":"university-health-network","title":"Sterilizer Technician - Medical Device Reprocessing"}
+{"type":"closed","date":"2027-01-01","key":"technical-specialist-744000166489960","employerId":"university-health-network","title":"Technical Specialist"}
+{"type":"closed","date":"2027-01-01","key":"administrator-pension-608920617","employerId":"city-of-brampton","title":"Administrator, Pension"}
+{"type":"closed","date":"2027-01-01","key":"clinical-extern-303001","employerId":"guelph-general-hospital","title":"Clinical Extern"}
+{"type":"closed","date":"2027-01-01","key":"operations-manager-pharmacy-744000166584939","employerId":"william-osler-health-system","title":"Operations Manager - Pharmacy"}
+{"type":"closed","date":"2027-01-01","key":"physician-assistant-emergency-services-administration-744000145812334","employerId":"william-osler-health-system","title":"Physician Assistant - Emergency Services Administration"}
+{"type":"closed","date":"2027-01-01","key":"organizational-development-associate-j12260018","employerId":"brant-community-healthcare-system","title":"Organizational Development Associate"}
+{"type":"closed","date":"2027-01-01","key":"co-generation-building-operator-128347","employerId":"hamilton-health-sciences","title":"Co-generation-Building Operator"}
+{"type":"closed","date":"2027-01-01","key":"dispatcher-609067817","employerId":"city-of-kitchener","title":"Dispatcher"}
+{"type":"closed","date":"2027-01-01","key":"utilities-planning-and-design-technologist-i-609091417","employerId":"city-of-kitchener","title":"Utilities Planning and Design Technologist I"}
+{"type":"closed","date":"2027-01-01","key":"administrative-services-clerk-part-time-m-n-and-f-admin-9726","employerId":"trillium-health-partners","title":"Administrative Services Clerk | Part Time | M N&F - Admin"}
+{"type":"closed","date":"2027-01-01","key":"clinic-clerical-assistant-part-time-cvh-renal-dialysis-9478","employerId":"trillium-health-partners","title":"Clinic Clerical Assistant - (Part Time) CVH Renal Dialysis"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-diagnostic-imaging-temporary-part-time-8735","employerId":"trillium-health-partners","title":"Registered Nurse - Diagnostic Imaging (Temporary Part-Time)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-full-time-m-1j-orthopaedics-9646","employerId":"trillium-health-partners","title":"Registered Nurse- (Full Time) M 1J Orthopaedics"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-full-time-mh-cardiac-surgery-intensive-9769","employerId":"trillium-health-partners","title":"Registered Nurse- (Full-Time) MH Cardiac Surgery Intensive Care Unit - Critical Care Certificate Sponsored Program (Michener Institute)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-full-time-mh-coronary-care-unit-critical-9704","employerId":"trillium-health-partners","title":"Registered Nurse - (Full-Time) MH Coronary Care Unit - Critical Care Certificate Sponsored Program (Michener Institute)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-full-time-mh-intensive-care-unit-critical-9706","employerId":"trillium-health-partners","title":"Registered Nurse -(Full-Time) MH Intensive Care Unit - Critical Care Certificate Sponsored Program (Michener Institute)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-m-emergency-full-time-9620","employerId":"trillium-health-partners","title":"Registered Nurse - M Emergency (Full-Time)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-mccall-4th-fl-part-time-9666","employerId":"trillium-health-partners","title":"Registered Nurse - McCall 4th FL (Part-Time)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-part-time-m-3a-medicine-9456","employerId":"trillium-health-partners","title":"Registered Nurse | Part Time | M 3A Medicine"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-part-time-m-4d-medicine-9731","employerId":"trillium-health-partners","title":"Registered Nurse | Part Time | M 4D Medicine"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-part-time-mh-gb-mental-health-9436","employerId":"trillium-health-partners","title":"Registered Nurse - (Part-Time) MH GB Mental Health"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-temporary-full-time-m-1j-orthopaedics-9647","employerId":"trillium-health-partners","title":"Registered Nurse- (Temporary Full Time) M 1J Orthopaedics"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-temporary-part-time-m-1j-orthopaedics-9648","employerId":"trillium-health-partners","title":"Registered Nurse- (Temporary Part Time)M 1J Orthopaedics"}
+{"type":"closed","date":"2027-01-01","key":"rpn-perioperative-part-time-m-operating-room-9641","employerId":"trillium-health-partners","title":"RPN Perioperative| Part-time-M Operating Room"}
+{"type":"closed","date":"2027-01-01","key":"senior-administrative-clerk-m-emergency-temporary-part-time-9649","employerId":"trillium-health-partners","title":"Senior Administrative Clerk -M Emergency (Temporary Part-Time)"}
+{"type":"closed","date":"2027-01-01","key":"assistant-facility-maintenance-part-time-jr0000000821","employerId":"city-of-burlington","title":"Assistant, Facility Maintenance"}
+{"type":"closed","date":"2027-01-01","key":"attendant-facility-operations-part-time-jr0000000822","employerId":"city-of-burlington","title":"Attendant, Facility Operations"}
+{"type":"closed","date":"2027-01-01","key":"mechanic-310t-truck-and-coach-technician-3-vacancies-jr0000001103","employerId":"city-of-burlington","title":"Mechanic (310T Truck and Coach Technician) – 3 Vacancies"}
+{"type":"closed","date":"2027-01-01","key":"program-staff-for-child-youth-and-family-programs-part-time-jr0000000952","employerId":"city-of-burlington","title":"Program Staff for Child, Youth and Family Programs (Part Time) - Fall, Winter, Spring 2026-2027"}
+{"type":"closed","date":"2027-01-01","key":"temporary-arena-pool-operator-jr0000000820","employerId":"city-of-burlington","title":"Temporary Arena/Pool Operator"}
+{"type":"closed","date":"2027-01-01","key":"anesthesia-assistant-25-000-signing-bonus-296209","employerId":"windsor-regional-hospital","title":"Anesthesia Assistant - $25,000 Signing Bonus"}
+{"type":"closed","date":"2027-01-01","key":"anesthesia-assistant-training-opportunity-temporary-full-296208","employerId":"windsor-regional-hospital","title":"Anesthesia Assistant (Training Opportunity) - Temporary Full Time - MET"}
+{"type":"closed","date":"2027-01-01","key":"chaplain-299882","employerId":"windsor-regional-hospital","title":"Chaplain"}
+{"type":"closed","date":"2027-01-01","key":"manager-radiation-program-296311","employerId":"windsor-regional-hospital","title":"Manager, Radiation Program"}
+{"type":"closed","date":"2027-01-01","key":"medical-physics-resident-full-time-2-year-residency-cancer-297122","employerId":"windsor-regional-hospital","title":"Medical Physics Resident - Full Time - 2-Year Residency - Cancer Centre"}
+{"type":"closed","date":"2027-01-01","key":"nurse-practitioner-rnec-299556","employerId":"windsor-regional-hospital","title":"Nurse Practitioner (RNEC)"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-291472","employerId":"windsor-regional-hospital","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-291473","employerId":"windsor-regional-hospital","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiological-technologist-temporary-part-time-met-oue-home-292307","employerId":"windsor-regional-hospital","title":"Radiological Technologist - Temporary Part Time - MET / OUE (Home Base MET)"}
+{"type":"closed","date":"2027-01-01","key":"speech-language-pathologist-299883","employerId":"windsor-regional-hospital","title":"Speech Language Pathologist"}
+{"type":"closed","date":"2027-01-01","key":"unifor-gs-painter-met-oue-home-base-met-300891","employerId":"windsor-regional-hospital","title":"UNIFOR GS - Painter - MET/OUE - Home Base MET"}
+{"type":"closed","date":"2027-01-01","key":"registered-technologist-di-eeg-cas-422a105c00","employerId":"joseph-brant-hospital","title":"Registered Technologist - DI - EEG - CAS"}
+{"type":"closed","date":"2027-01-01","key":"lifeguards-and-swim-instructors-summer-and-year-round-jr100119","employerId":"city-of-niagara-falls","title":"Lifeguards and Swim Instructors (Summer and Year-Round Opportunities)"}
+{"type":"closed","date":"2027-01-01","key":"program-monitor-jr100444","employerId":"city-of-niagara-falls","title":"Program Monitor"}
+{"type":"closed","date":"2027-01-01","key":"mechanic-transit-602051917","employerId":"city-of-mississauga","title":"Mechanic, Transit"}
+{"type":"closed","date":"2027-01-01","key":"supervisor-transit-vehicle-maintenance-605440317","employerId":"city-of-mississauga","title":"Supervisor, Transit Vehicle Maintenance"}
+{"type":"closed","date":"2027-01-01","key":"regular-full-time-hvac-skilled-trades-313a-g1-j09260004","employerId":"city-of-oshawa","title":"Regular Full-Time HVAC Skilled Trades (313A, G1)"}
+{"type":"closed","date":"2027-01-01","key":"building-technical-clerk-1291870747","employerId":"city-of-ottawa","title":"Building Technical Clerk"}
+{"type":"closed","date":"2027-01-01","key":"customer-service-agent-1291362047","employerId":"city-of-ottawa","title":"Customer Service Agent"}
+{"type":"closed","date":"2027-01-01","key":"diesel-rail-operator-1291359047","employerId":"city-of-ottawa","title":"Diesel Rail Operator"}
+{"type":"closed","date":"2027-01-01","key":"electric-rail-operator-1291355947","employerId":"city-of-ottawa","title":"Electric Rail Operator"}
+{"type":"closed","date":"2027-01-01","key":"industrial-electrician-operator-1291402947","employerId":"city-of-ottawa","title":"Industrial Electrician/Operator"}
+{"type":"closed","date":"2027-01-01","key":"industrial-millwright-operator-1291402847","employerId":"city-of-ottawa","title":"Industrial Millwright/Operator"}
+{"type":"closed","date":"2027-01-01","key":"licensed-mechanic-truck-and-coach-310t-1291390647","employerId":"city-of-ottawa","title":"Licensed Mechanic (Truck & Coach - 310T)"}
+{"type":"closed","date":"2027-01-01","key":"waste-collection-operator-1291457147","employerId":"city-of-ottawa","title":"Waste Collection Operator"}
+{"type":"closed","date":"2027-01-01","key":"waste-collection-operator-trainee-1291457347","employerId":"city-of-ottawa","title":"Waste Collection Operator Trainee"}
+{"type":"closed","date":"2027-01-01","key":"police-constable-new-recruit-j01260246","employerId":"greater-sudbury-police-service","title":"Police Constable - New Recruit"}
+{"type":"closed","date":"2027-01-01","key":"aquafitness-instructor-599709417","employerId":"city-of-richmond-hill","title":"Aquafitness Instructor"}
+{"type":"closed","date":"2027-01-01","key":"facility-attendant-ii-community-centres-599001017","employerId":"city-of-richmond-hill","title":"Facility Attendant II - Community Centres"}
+{"type":"closed","date":"2027-01-01","key":"fitness-coach-599709717","employerId":"city-of-richmond-hill","title":"Fitness Coach"}
+{"type":"closed","date":"2027-01-01","key":"fitness-consultant-599709517","employerId":"city-of-richmond-hill","title":"Fitness Consultant"}
+{"type":"closed","date":"2027-01-01","key":"fitness-instructor-599709617","employerId":"city-of-richmond-hill","title":"Fitness Instructor"}
+{"type":"closed","date":"2027-01-01","key":"school-crossing-guard-536982517","employerId":"city-of-richmond-hill","title":"School Crossing Guard"}
+{"type":"closed","date":"2027-01-01","key":"skating-instructor-604652017","employerId":"city-of-richmond-hill","title":"Skating Instructor"}
+{"type":"closed","date":"2027-01-01","key":"accessibility-advisory-committee-567541","employerId":"municipality-of-port-hope","title":"Accessibility Advisory Committee"}
+{"type":"closed","date":"2027-01-01","key":"police-constable-experienced-j01260564","employerId":"kingston-police","title":"Police Constable - Experienced"}
+{"type":"closed","date":"2027-01-01","key":"solid-waste-collection-operator-dz-licence-required-598508217","employerId":"city-of-toronto","title":"Solid Waste Collection Operator (DZ Licence Required)"}
+{"type":"closed","date":"2027-01-01","key":"box-office-clerk-4741","employerId":"town-of-oakville","title":"Box Office Clerk"}
+{"type":"closed","date":"2027-01-01","key":"ceramic-studio-technician-4733","employerId":"town-of-oakville","title":"Ceramic Studio Technician"}
+{"type":"closed","date":"2027-01-01","key":"customer-service-representative-4810","employerId":"town-of-oakville","title":"Customer Service Representative"}
+{"type":"closed","date":"2027-01-01","key":"drop-in-monitor-recreational-skating-4731","employerId":"town-of-oakville","title":"Drop-In Monitor (Recreational Skating)"}
+{"type":"closed","date":"2027-01-01","key":"fitness-centre-monitor-4811","employerId":"town-of-oakville","title":"Fitness Centre Monitor"}
+{"type":"closed","date":"2027-01-01","key":"maintenance-attendant-4667","employerId":"town-of-oakville","title":"Maintenance Attendant"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-arts-and-culture-ceramics-4696","employerId":"town-of-oakville","title":"Master Instructor Arts and Culture - Ceramics"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-arts-and-culture-woodworking-4694","employerId":"town-of-oakville","title":"Master Instructor Arts and Culture - Woodworking"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-cooking-4698","employerId":"town-of-oakville","title":"Master Instructor – Cooking"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-digital-arts-4697","employerId":"town-of-oakville","title":"Master Instructor - Digital Arts"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-drawing-and-painting-4699","employerId":"town-of-oakville","title":"Master Instructor - Drawing and Painting"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-fitness-4713","employerId":"town-of-oakville","title":"Master Instructor - Fitness"}
+{"type":"closed","date":"2027-01-01","key":"master-instructor-general-programs-chess-4790","employerId":"town-of-oakville","title":"Master Instructor - General Programs - Chess"}
+{"type":"closed","date":"2027-01-01","key":"personal-trainer-4712","employerId":"town-of-oakville","title":"Personal Trainer"}
+{"type":"closed","date":"2027-01-01","key":"school-crossing-guards-4662","employerId":"town-of-oakville","title":"School Crossing Guards"}
+{"type":"closed","date":"2027-01-01","key":"specialized-instructor-general-programs-chess-4791","employerId":"town-of-oakville","title":"Specialized Instructor - General Programs - Chess"}
+{"type":"closed","date":"2027-01-01","key":"temporary-facility-operator-4668","employerId":"town-of-oakville","title":"Temporary Facility Operator"}
+{"type":"closed","date":"2027-01-01","key":"theatre-technician-part-time-ocpa-4722","employerId":"town-of-oakville","title":"Theatre Technician - Part-Time - OCPA"}
+{"type":"closed","date":"2027-01-01","key":"ticket-taker-and-or-bartender-4721","employerId":"town-of-oakville","title":"Ticket Taker and/or Bartender"}
+{"type":"closed","date":"2027-01-01","key":"ticket-taker-usher-4740","employerId":"town-of-oakville","title":"Ticket Taker / Usher"}
+{"type":"closed","date":"2027-01-01","key":"timekeeper-4730","employerId":"town-of-oakville","title":"Timekeeper"}
+{"type":"closed","date":"2027-01-01","key":"waterfit-instructor-4444","employerId":"town-of-oakville","title":"Waterfit Instructor"}
+{"type":"closed","date":"2027-01-01","key":"housing-advocate-follow-up-support-worker-578936","employerId":"native-child-family-services","title":"Housing Advocate Follow up Support Worker"}
+{"type":"closed","date":"2027-01-01","key":"indigenous-child-and-family-wellness-worker-576222","employerId":"native-child-family-services","title":"Indigenous Child & Family Wellness Worker"}
+{"type":"closed","date":"2027-01-01","key":"supervisor-bekaadendang-program-577076","employerId":"native-child-family-services","title":"Supervisor, Bekaadendang Program"}
+{"type":"closed","date":"2027-01-01","key":"zhishay-576221","employerId":"native-child-family-services","title":"Zhishay"}
+{"type":"closed","date":"2027-01-01","key":"cook-casual-599031317","employerId":"halton-region","title":"Cook (Casual)"}
+{"type":"closed","date":"2027-01-01","key":"dietary-aide-casual-598963817","employerId":"halton-region","title":"Dietary Aide (Casual)"}
+{"type":"closed","date":"2027-01-01","key":"motor-vehicle-mechanic-604761217","employerId":"halton-region","title":"Motor Vehicle Mechanic"}
+{"type":"closed","date":"2027-01-01","key":"administrative-secretary-1291755947","employerId":"health-sciences-north","title":"Administrative Secretary"}
+{"type":"closed","date":"2027-01-01","key":"administrative-secretary-1291756047","employerId":"health-sciences-north","title":"Administrative Secretary"}
+{"type":"closed","date":"2027-01-01","key":"anaesthesia-assistant-728990847","employerId":"health-sciences-north","title":"Anaesthesia Assistant"}
+{"type":"closed","date":"2027-01-01","key":"anaesthesia-assistant-728990947","employerId":"health-sciences-north","title":"Anaesthesia Assistant"}
+{"type":"closed","date":"2027-01-01","key":"anaesthesia-assistant-728991047","employerId":"health-sciences-north","title":"Anaesthesia Assistant"}
+{"type":"closed","date":"2027-01-01","key":"anaesthesia-assistant-728991147","employerId":"health-sciences-north","title":"Anaesthesia Assistant"}
+{"type":"closed","date":"2027-01-01","key":"clerk-typist-1291554047","employerId":"health-sciences-north","title":"Clerk Typist"}
+{"type":"closed","date":"2027-01-01","key":"commis-dactylo-1291553947","employerId":"health-sciences-north","title":"Commis-dactylo"}
+{"type":"closed","date":"2027-01-01","key":"communicative-disorders-assistant-1291302147","employerId":"health-sciences-north","title":"Communicative Disorders Assistant"}
+{"type":"closed","date":"2027-01-01","key":"communicative-disorders-assistant-1291302247","employerId":"health-sciences-north","title":"Communicative Disorders Assistant"}
+{"type":"closed","date":"2027-01-01","key":"counsellor-best-1291424947","employerId":"health-sciences-north","title":"Counsellor (BEST)"}
+{"type":"closed","date":"2027-01-01","key":"counsellor-best-1291425047","employerId":"health-sciences-north","title":"Counsellor (BEST)"}
+{"type":"closed","date":"2027-01-01","key":"debouches-infirmier-auxiliaire-autorise-infirmiere-726984647","employerId":"health-sciences-north","title":"Débouchés - infirmier auxiliaire autorisé/ infirmière auxiliaire autorisée"}
+{"type":"closed","date":"2027-01-01","key":"debouches-infirmieres-infirmiers-autorises-726984447","employerId":"health-sciences-north","title":"Débouchés - infirmières/infirmiers autorisés"}
+{"type":"closed","date":"2027-01-01","key":"dietitian-729498047","employerId":"health-sciences-north","title":"Dietitian"}
+{"type":"closed","date":"2027-01-01","key":"dietitian-729498147","employerId":"health-sciences-north","title":"Dietitian"}
+{"type":"closed","date":"2027-01-01","key":"electrician-1291671847","employerId":"health-sciences-north","title":"Electrician"}
+{"type":"closed","date":"2027-01-01","key":"electrician-1291671947","employerId":"health-sciences-north","title":"Electrician"}
+{"type":"closed","date":"2027-01-01","key":"intake-worker-1291779447","employerId":"health-sciences-north","title":"Intake Worker"}
+{"type":"closed","date":"2027-01-01","key":"intake-worker-1291779547","employerId":"health-sciences-north","title":"Intake Worker"}
+{"type":"closed","date":"2027-01-01","key":"medical-secretary-1291751147","employerId":"health-sciences-north","title":"Medical Secretary"}
+{"type":"closed","date":"2027-01-01","key":"medical-secretary-1291751247","employerId":"health-sciences-north","title":"Medical Secretary"}
+{"type":"closed","date":"2027-01-01","key":"nurse-practitioner-1290872947","employerId":"health-sciences-north","title":"Nurse Practitioner"}
+{"type":"closed","date":"2027-01-01","key":"nurse-practitioner-1290873047","employerId":"health-sciences-north","title":"Nurse Practitioner"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-1290959647","employerId":"health-sciences-north","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-1290959747","employerId":"health-sciences-north","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-1291160747","employerId":"health-sciences-north","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-1291160847","employerId":"health-sciences-north","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-1291212247","employerId":"health-sciences-north","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-1291212347","employerId":"health-sciences-north","title":"Occupational Therapist"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-alternate-health-care-facility-729420547","employerId":"health-sciences-north","title":"Occupational Therapist (Alternate Health Care Facility, Amberwood)"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-alternate-health-care-facility-729420647","employerId":"health-sciences-north","title":"Occupational Therapist (Alternate Health Care Facility, Amberwood)"}
+{"type":"closed","date":"2027-01-01","key":"occupational-therapist-opportunities-1290015947","employerId":"health-sciences-north","title":"Occupational Therapist Opportunities"}
+{"type":"closed","date":"2027-01-01","key":"open-affiliation-1291020447","employerId":"health-sciences-north","title":"Open Affiliation"}
+{"type":"closed","date":"2027-01-01","key":"open-affiliation-1291020547","employerId":"health-sciences-north","title":"Open Affiliation"}
+{"type":"closed","date":"2027-01-01","key":"open-affiliation-1291020647","employerId":"health-sciences-north","title":"Open Affiliation"}
+{"type":"closed","date":"2027-01-01","key":"open-affiliation-1291020747","employerId":"health-sciences-north","title":"Open Affiliation"}
+{"type":"closed","date":"2027-01-01","key":"orthopaedic-technologist-1291726047","employerId":"health-sciences-north","title":"Orthopaedic Technologist"}
+{"type":"closed","date":"2027-01-01","key":"orthopaedic-technologist-1291726147","employerId":"health-sciences-north","title":"Orthopaedic Technologist"}
+{"type":"closed","date":"2027-01-01","key":"payroll-administrator-1291100947","employerId":"health-sciences-north","title":"Payroll Administrator"}
+{"type":"closed","date":"2027-01-01","key":"payroll-administrator-1291101047","employerId":"health-sciences-north","title":"Payroll Administrator"}
+{"type":"closed","date":"2027-01-01","key":"pharmacy-technician-tech-iii-x4-1290858647","employerId":"health-sciences-north","title":"Pharmacy Technician (Tech III) x4"}
+{"type":"closed","date":"2027-01-01","key":"pharmacy-technician-tech-iii-x4-1290858747","employerId":"health-sciences-north","title":"Pharmacy Technician (Tech III) x4"}
+{"type":"closed","date":"2027-01-01","key":"polysomnographic-technologist-1291400247","employerId":"health-sciences-north","title":"Polysomnographic Technologist"}
+{"type":"closed","date":"2027-01-01","key":"polysomnographic-technologist-1291400347","employerId":"health-sciences-north","title":"Polysomnographic Technologist"}
+{"type":"closed","date":"2027-01-01","key":"possibilites-d-emplois-pour-ergotherapeutes-1290522647","employerId":"health-sciences-north","title":"Possibilités d'emplois pour ergothérapeutes"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-1290752347","employerId":"health-sciences-north","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-1290781247","employerId":"health-sciences-north","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-1290795747","employerId":"health-sciences-north","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-1290795847","employerId":"health-sciences-north","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-1290796647","employerId":"health-sciences-north","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-1290796747","employerId":"health-sciences-north","title":"Radiation Therapist"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-sah-1290751047","employerId":"health-sciences-north","title":"Radiation Therapist (SAH)"}
+{"type":"closed","date":"2027-01-01","key":"radiation-therapist-sah-1290751147","employerId":"health-sciences-north","title":"Radiation Therapist (SAH)"}
+{"type":"closed","date":"2027-01-01","key":"registered-nurse-various-opportunities-726962447","employerId":"health-sciences-north","title":"Registered Nurse - Various Opportunities"}
+{"type":"closed","date":"2027-01-01","key":"registered-practical-nurse-kapuskasing-1290338247","employerId":"health-sciences-north","title":"Registered Practical Nurse - Kapuskasing"}
+{"type":"closed","date":"2027-01-01","key":"registered-practical-nurse-kapuskasing-1290338347","employerId":"health-sciences-north","title":"Registered Practical Nurse - Kapuskasing"}
+{"type":"closed","date":"2027-01-01","key":"registered-practical-nurse-various-opportunities-726962547","employerId":"health-sciences-north","title":"Registered Practical Nurse - Various Opportunities"}
+{"type":"closed","date":"2027-01-01","key":"respiratory-therapist-1291547247","employerId":"health-sciences-north","title":"Respiratory Therapist"}
+{"type":"closed","date":"2027-01-01","key":"respiratory-therapist-1291601647","employerId":"health-sciences-north","title":"Respiratory Therapist"}
+{"type":"closed","date":"2027-01-01","key":"respiratory-therapist-1291601747","employerId":"health-sciences-north","title":"Respiratory Therapist"}
+{"type":"closed","date":"2027-01-01","key":"respiratory-therapist-respiratory-therapy-1291547347","employerId":"health-sciences-north","title":"Respiratory Therapist (Respiratory Therapy)"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-1291678347","employerId":"health-sciences-north","title":"Social Worker Bachelors"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-1291678447","employerId":"health-sciences-north","title":"Social Worker Bachelors"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-crisis-intervention-1291366747","employerId":"health-sciences-north","title":"Social Worker Bachelors (Crisis Intervention)"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-crisis-intervention-1291366847","employerId":"health-sciences-north","title":"Social Worker Bachelors (Crisis Intervention)"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-crisis-intervention-1291579247","employerId":"health-sciences-north","title":"Social Worker Bachelors (Crisis Intervention)"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-crisis-intervention-1291579347","employerId":"health-sciences-north","title":"Social Worker Bachelors (Crisis Intervention)"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-osp-1291580547","employerId":"health-sciences-north","title":"Social Worker Bachelors (OSP)"}
+{"type":"closed","date":"2027-01-01","key":"social-worker-bachelors-osp-1291580647","employerId":"health-sciences-north","title":"Social Worker Bachelors (OSP)"}
+{"type":"closed","date":"2027-01-01","key":"ward-clerk-1291711347","employerId":"health-sciences-north","title":"Ward Clerk"}
+{"type":"closed","date":"2027-01-01","key":"ward-clerk-1291724647","employerId":"health-sciences-north","title":"Ward Clerk"}
+{"type":"closed","date":"2027-01-01","key":"environmental-services-attendant-cupe-part-time-temporary-jr104610","employerId":"oak-valley-health","title":"Environmental Services Attendant (CUPE) - Part Time Temporary (Until Approx. March 2027) - Markham Stouffville Hospital"}
+{"type":"closed","date":"2027-01-01","key":"experienced-police-constable-j06260125","employerId":"peterborough-police-service","title":"Experienced Police Constable"}
+{"type":"closed","date":"2027-01-01","key":"police-constable-new-recruit-future-openings-j06260124","employerId":"peterborough-police-service","title":"Police Constable - New Recruit Future Openings"}
+{"type":"closed","date":"2027-01-01","key":"part-time-library-services-associate-pdf-opens-a-new-window-b8216410ac","employerId":"markham-public-library","title":"Part-Time Library Services Associate [PDF], opens a new window"}
+{"type":"closed","date":"2027-01-01","key":"recruitment-and-accounts-assistant-temporary-contract-for-4edd7d6962","employerId":"markham-public-library","title":"Recruitment & Accounts Assistant (Temporary contract for Approx. 12 months) [PDF]"}
+{"type":"closed","date":"2027-01-01","key":"weekend-part-time-library-services-associate-pdf-opens-a-e87e33aaca","employerId":"markham-public-library","title":"Weekend Part-Time Library Services Associate [PDF], opens a new window"}
+{"type":"closed","date":"2027-01-01","key":"operations-supervisor-w-and-ww-jr6061","employerId":"ontario-clean-water-agency","title":"Operations Supervisor, W & WW"}
+{"type":"closed","date":"2027-01-01","key":"aquatic-leadership-trainer-590174","employerId":"town-of-east-gwillimbury","title":"Aquatic Leadership Trainer"}
+{"type":"closed","date":"2027-01-01","key":"lead-data-and-ai-governance-analyst-608895017","employerId":"ontario-power-generation","title":"Lead Data & AI Governance Analyst"}
+{"type":"closed","date":"2027-01-01","key":"senior-financial-processing-analyst-607539817","employerId":"ontario-power-generation","title":"Senior Financial Processing Analyst"}
+{"type":"closed","date":"2027-01-01","key":"police-communicator-1291448947","employerId":"ottawa-police-service","title":"Police Communicator"}
+{"type":"closed","date":"2027-01-01","key":"program-delivery-group-administrator-609039317","employerId":"toronto-hydro","title":"Program Delivery Group Administrator"}
+{"type":"closed","date":"2027-01-01","key":"director-campaign-strategy-and-engagement-jr107894","employerId":"scarborough-health-network","title":"Director, Campaign Strategy and Engagement"}
+{"type":"closed","date":"2027-01-01","key":"repost-applicant-processing-coordinator-undergraduate-and-1291856947","employerId":"university-of-guelph","title":"REPOST: Applicant Processing Coordinator - Undergraduate and Professional Programs"}
+{"type":"closed","date":"2027-01-01","key":"assistant-associate-professor-academic-respirologist-608018417","employerId":"university-of-toronto","title":"Assistant / Associate Professor - Academic Respirologist"}
+{"type":"closed","date":"2027-01-01","key":"lecturer-assistant-associate-full-professor-staff-592740017","employerId":"university-of-toronto","title":"Lecturer / Assistant / Associate / Full Professor -Staff Anesthesiologist / UHN"}
+{"type":"closed","date":"2027-01-01","key":"aquafit-instructor-part-time-jr261103","employerId":"town-of-milton","title":"Aquafit Instructor (Part-time)"}
+{"type":"closed","date":"2027-01-01","key":"camp-coordinator-summer-camps-2027-jr261440","employerId":"town-of-milton","title":"Camp Coordinator – Summer Camps 2027"}
+{"type":"closed","date":"2027-01-01","key":"manager-service-planning-and-business-analytics-jr261403","employerId":"town-of-milton","title":"Manager, Service Planning and Business Analytics"}
+{"type":"closed","date":"2027-01-01","key":"recruit-constable-598503517","employerId":"waterloo-regional-police","title":"Recruit Constable"}
+{"type":"closed","date":"2027-01-01","key":"wrps-business-analyst-permanent-ft-607997717","employerId":"waterloo-regional-police","title":"WRPS Business Analyst (Permanent FT)"}
+{"type":"closed","date":"2027-01-01","key":"food-service-associate-part-time-1291390747","employerId":"wilfrid-laurier-university","title":"Food Service Associate (Part-Time)"}
+{"type":"closed","date":"2027-01-01","key":"executive-assistant-executive-leadership-team-1291879047","employerId":"york-regional-police","title":"Executive Assistant, Executive Leadership Team"}
+{"type":"closed","date":"2027-01-01","key":"manager-business-intelligence-and-data-analytics-1291880847","employerId":"york-regional-police","title":"Manager, Business Intelligence & Data Analytics"}
+{"type":"closed","date":"2027-01-01","key":"police-constable-cadet-in-training-1290548247","employerId":"york-regional-police","title":"Police Constable - Cadet in Training"}
